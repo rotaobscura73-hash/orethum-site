@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORETHUM — 오레툼 스튜디오</title>
+<meta name="description" content="ORETHUM(오레툼 스튜디오) — 완벽한 정답이 아니라, 16세기 지도에 ‘아마도(fortè)’ 하고 남은 흔적에서 시작된 독립 창작 스튜디오. 제주.">
+<meta name="theme-color" content="#0F1110">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F1110'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23C7A252' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23C7A252'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --dark:#0F1110;
+    --paper:#F3EDE0; --paper-2:#EAE2CE; --paper-3:#F8F3E8;
+    --ink:#1B1A17; --ink-2:#35322C; --ink-3:#6A6458;
+    --rule:rgba(27,26,23,.36); --rule-2:rgba(27,26,23,.15);
+    --teal:#2B5B56; --terra:#9E4A36;
+    --ink-w:#ECE4D0; --ink-w-soft:rgba(236,228,208,.80); --muted-w:rgba(236,228,208,.58);
+    --gold:#C7A252; --gold-soft:rgba(199,162,82,.62); --gold-line:rgba(199,162,82,.22);
+    --serif: Georgia, 'Times New Roman', 'Liberation Serif', Batang, 'AppleMyungjo', 'Noto Serif CJK KR', serif;
+    --sans: 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif;
+    --gut: clamp(20px, 4.4vw, 56px);
+    --hdr: 64px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; background:var(--dark)}
+  body{
+    margin:0; background:transparent; color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.7;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    overflow-x:clip;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; z-index:90; pointer-events:none;
+    opacity:.06; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+  }
+  img{display:block; max-width:100%; height:auto}
+  a{color:inherit; text-decoration:none}
+  h1,h2,h3,h4,p,figure,blockquote,ol,ul{margin:0; padding:0}
+  ol,ul{list-style:none}
+  ::selection{background:rgba(199,162,82,.38)}
+  .wrap{width:min(calc(100% - var(--gut) * 2), 1240px); margin-inline:auto}
+  .nw{white-space:nowrap}
+
+  /* ================= Head (dark hero → parchment → dark colophon) ================= */
+  .site-head{
+    position:fixed; top:0; left:0; right:0; z-index:80; height:var(--hdr);
+    color:var(--ink-w); background:transparent; border-bottom:1px solid transparent;
+    transition:background-color .55s ease, color .55s ease, border-color .55s ease;
+  }
+  .site-head::before{
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:linear-gradient(180deg, rgba(15,17,16,.76) 0%, rgba(15,17,16,.30) 55%, rgba(15,17,16,0) 100%);
+    opacity:1; transition:opacity .55s ease;
+  }
+  .site-head.is-paper{
+    background:rgba(243,237,224,.90);
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    color:var(--ink); border-bottom-color:rgba(27,26,23,.30);
+  }
+  .site-head.is-dark{
+    background:rgba(15,17,16,.88);
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    color:var(--ink-w); border-bottom-color:var(--gold-line);
+  }
+  .site-head.is-scrolled:not(.is-paper):not(.is-dark){
+    background:rgba(15,17,16,.80);
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  }
+  .site-head.is-paper::before, .site-head.is-dark::before, .site-head.is-scrolled::before{opacity:0}
+  .site-head__in{display:flex; align-items:center; justify-content:space-between; height:100%}
+  .brand{display:inline-flex; align-items:baseline; gap:12px; white-space:nowrap}
+  .brand__en{font-family:var(--serif); font-size:15px; letter-spacing:.32em; color:inherit; transition:color .55s ease}
+  .brand__kr{font-family:var(--sans); font-size:10.5px; letter-spacing:.3em; color:var(--gold-soft); transition:color .55s ease}
+  .site-head.is-paper .brand__kr{color:var(--ink-3)}
+  .site-nav{display:flex; align-items:center; gap:clamp(16px, 2.2vw, 30px)}
+  .site-nav a{
+    font-family:var(--sans); font-size:10.5px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--muted-w); transition:color .3s ease;
+  }
+  .site-nav a:hover{color:var(--gold)}
+  .site-head.is-paper .site-nav a{color:var(--ink-3)}
+  .site-head.is-paper .site-nav a:hover{color:var(--teal)}
+  .site-head.is-dark .site-nav a{color:var(--muted-w)}
+  .site-head.is-dark .site-nav a:hover{color:var(--gold)}
+
+  /* ================= Hero (A · dark atlas) ================= */
+  .hero{
+    position:relative; min-height:100vh; min-height:100svh; background:var(--dark); color:var(--ink-w);
+    display:flex; flex-direction:column; padding-top:var(--hdr); overflow:hidden; isolation:isolate;
+  }
+  .hero__map{
+    position:absolute; inset:-2%; z-index:-2;
+    background:url('assets/ortelius_map_plate_2400.jpg') 50% 46% / cover no-repeat;
+    filter:brightness(.45) saturate(.55) contrast(1.12) sepia(.34);
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 44%, rgba(15,17,16,.10) 0%, rgba(15,17,16,.62) 72%, rgba(15,17,16,.88) 100%),
+      linear-gradient(180deg, rgba(15,17,16,.82) 0%, rgba(15,17,16,.28) 30%, rgba(15,17,16,.42) 62%, var(--dark) 100%);
+  }
+  .hero__inner{
+    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding-top:28px;
+  }
+  .hero__kicker{
+    font-family:var(--sans); font-size:11px; letter-spacing:.36em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:clamp(20px, 3vh, 34px);
+  }
+  .hero__title{
+    font-family:var(--serif); font-weight:400;
+    font-size:clamp(52px, 12.6vw, 190px); line-height:.94; letter-spacing:.15em; margin-right:-.15em;
+    color:var(--ink-w); text-shadow:0 2px 40px rgba(0,0,0,.45); white-space:nowrap;
+  }
+  .hero__sub{display:flex; align-items:center; gap:18px; margin-top:clamp(18px, 2.6vh, 30px)}
+  .hero__sub .rule{display:block; width:44px; height:1px; background:var(--gold-soft)}
+  .hero__kr{
+    font-family:var(--serif); font-size:clamp(13px, 1.25vw, 16px); letter-spacing:.52em; margin-right:-.52em;
+    color:var(--gold); white-space:nowrap;
+  }
+  .hero__lede{
+    margin-top:clamp(24px, 3.4vh, 40px); max-width:31em; padding-inline:4px;
+    font-family:var(--serif); font-size:clamp(17px, 1.55vw, 22px); line-height:1.78; color:var(--ink-w-soft);
+    word-break:keep-all; text-wrap:balance;
+  }
+  .hero__foot{
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    padding-bottom:26px; padding-top:18px;
+  }
+  .hero__latin{font-family:var(--serif); font-style:italic; font-size:13.5px; letter-spacing:.04em; color:var(--gold-soft)}
+  .hero__meta{font-family:var(--sans); font-size:10.5px; letter-spacing:.26em; text-transform:uppercase; color:var(--muted-w)}
+
+  /* ================= Seam (gold hairline between dark & parchment) ================= */
+  .seam{position:relative; background:var(--dark)}
+  .seam__dark{
+    background:var(--dark); padding:0 24px clamp(30px, 4.2vw, 54px);
+    display:flex; justify-content:center;
+  }
+  .seam__orn{display:flex; align-items:center; gap:16px; padding-top:clamp(18px, 2.8vw, 34px)}
+  .seam__rule{display:block; width:clamp(34px, 5vw, 64px); height:1px; background:linear-gradient(90deg, rgba(199,162,82,0), var(--gold-soft))}
+  .seam__rule:last-child{background:linear-gradient(90deg, var(--gold-soft), rgba(199,162,82,0))}
+  .seam__gem{font-size:8px; line-height:1; color:var(--gold); opacity:.9}
+  .seam__hair{
+    height:1px; width:100%;
+    background:linear-gradient(90deg, rgba(199,162,82,.45) 0%, var(--gold) 20%, #E7C988 50%, var(--gold) 80%, rgba(199,162,82,.45) 100%);
+  }
+
+  /* ================= Paper zone (B · editorial parchment) ================= */
+  .paper{
+    position:relative;
+    background:linear-gradient(180deg, #F6F1E6 0%, var(--paper) 16%, #EFE7D5 100%);
+    padding:clamp(60px, 8vw, 114px) 0 clamp(72px, 9vw, 122px);
+  }
+  .fig{min-width:0}
+  .fig__img{border:1px solid var(--ink); background:#FBF7EE; overflow:hidden}
+  .fig__img img{width:100%; height:auto}
+  .fig figcaption{
+    display:flex; gap:12px; align-items:baseline; margin-top:10px;
+    font-family:var(--sans); font-size:11.5px; line-height:1.75; color:var(--ink-3); word-break:keep-all;
+  }
+  .fig figcaption b{
+    flex:0 0 auto; font-family:var(--sans); font-weight:600; font-size:10px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--terra); white-space:nowrap;
+  }
+  .fig figcaption em{font-family:var(--serif); font-style:italic; color:var(--ink-2)}
+  .fig figcaption a{color:var(--ink-2); border-bottom:1px solid var(--rule); padding-bottom:1px}
+  .fig figcaption a:hover{color:var(--teal); border-color:var(--teal)}
+
+  .section{position:relative; padding:clamp(72px, 9vw, 128px) 0 0; scroll-margin-top:calc(var(--hdr) + 16px - clamp(72px, 9vw, 128px))}
+  .section--first{padding-top:0; scroll-margin-top:calc(var(--hdr) + 26px)}
+  .sec-head{
+    display:grid; grid-template-columns:clamp(46px, 5.4vw, 86px) minmax(0,1fr);
+    gap:clamp(10px, 2vw, 28px); border-top:1px solid var(--ink); padding-top:22px;
+  }
+  .sec-head__num{
+    font-family:var(--serif); font-style:italic; font-size:clamp(38px, 4.5vw, 64px); line-height:.86;
+    color:var(--terra); letter-spacing:-.02em;
+  }
+  .sec-kicker{font-family:var(--sans); font-size:10.5px; font-weight:600; letter-spacing:.28em; text-transform:uppercase; color:var(--teal)}
+  .sec-title{
+    font-family:var(--serif); font-weight:400; font-size:clamp(30px, 3.9vw, 52px); line-height:1.28;
+    letter-spacing:-.012em; margin-top:10px; color:var(--ink); word-break:keep-all; text-wrap:balance;
+  }
+  .sec-sub{font-family:var(--serif); font-size:clamp(15px,1.25vw,17px); line-height:1.75; color:var(--ink-3); margin-top:10px; word-break:keep-all}
+
+  /* ---------- I. Origin ---------- */
+  .origin__grid{
+    display:grid; grid-template-columns:minmax(0, 7fr) minmax(0, 5fr);
+    gap:clamp(30px, 5vw, 76px); margin-top:clamp(34px, 4vw, 56px); align-items:start;
+  }
+  .prose p{font-family:var(--serif); font-size:clamp(16px, 1.22vw, 17.5px); line-height:2.04; color:var(--ink-2); word-break:keep-all}
+  .prose p + p{margin-top:20px}
+  .prose .lat{font-style:italic; color:var(--terra); letter-spacing:.01em}
+  .dropcap{
+    float:left; font-family:var(--serif); font-size:4.1em; line-height:.8; padding:.09em .14em 0 0; color:var(--teal);
+  }
+  .latin{
+    margin:30px 0 28px; padding:2px 0 4px 22px; border-left:2px solid var(--teal);
+  }
+  .latin__line{font-family:var(--serif); font-style:italic; font-size:clamp(20px, 2.1vw, 28px); line-height:1.42; color:var(--teal); letter-spacing:.02em}
+  .latin__gloss{font-family:var(--serif); font-size:clamp(14px,1.1vw,15.5px); line-height:1.8; color:var(--ink-2); margin-top:8px; word-break:keep-all}
+  .origin__side{display:flex; flex-direction:column; gap:clamp(22px, 2.6vw, 34px)}
+  .zoom-fig{display:flex; gap:18px; align-items:flex-start}
+  .zoom-fig .fig__img{flex:0 0 auto; width:clamp(92px, 8vw, 116px)}
+  .zoom-fig figcaption{display:block; margin-top:0; padding-top:2px}
+  .zoom-fig figcaption b{display:block; margin-bottom:6px}
+  .zoom-fig .z-lat{display:block; font-family:var(--serif); font-style:italic; font-size:19px; color:var(--teal); line-height:1.3; margin-bottom:4px}
+  .zoom-fig p{font-family:var(--sans); font-size:12.5px; line-height:1.8; color:var(--ink-3); word-break:keep-all}
+
+  .chron{margin-top:clamp(44px, 5vw, 76px); border-top:2px solid var(--ink); border-bottom:2px solid var(--ink)}
+  .chron__row{
+    display:grid; grid-template-columns:clamp(84px, 11vw, 168px) minmax(0,1fr); gap:clamp(12px, 2vw, 24px);
+    padding:15px 2px; border-top:1px solid var(--rule-2); align-items:baseline;
+  }
+  .chron__row--head{
+    font-family:var(--sans); font-size:10px; font-weight:600; letter-spacing:.26em; text-transform:uppercase; color:var(--ink-3);
+    padding:10px 2px; border-top:none;
+  }
+  .chron__year{font-family:var(--serif); font-size:clamp(17px, 1.5vw, 21px); line-height:1.7; color:var(--teal); white-space:nowrap; letter-spacing:.01em}
+  .chron__row p{font-family:var(--serif); font-size:clamp(14.5px, 1.12vw, 16px); line-height:1.85; color:var(--ink-2); word-break:keep-all}
+  .chron__row p .lat{font-style:italic; color:var(--terra)}
+
+  /* ---------- II. Bridge ---------- */
+  .bridge__grid{
+    display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr);
+    gap:clamp(30px, 5vw, 76px); margin-top:clamp(34px, 4vw, 56px); align-items:start;
+  }
+  .bridge .fig__img img{filter:saturate(.8) sepia(.16) contrast(1.02)}
+  .pull{
+    margin-top:30px; padding-top:20px; border-top:1px solid var(--rule);
+    font-family:var(--serif); font-style:italic; font-size:clamp(19px, 1.9vw, 25px); line-height:1.55; color:var(--teal);
+    word-break:keep-all;
+  }
+
+  /* ---------- III. Manifesto ---------- */
+  .manifesto .sec-head{grid-template-columns:1fr; text-align:center; border-top:1px solid var(--ink); padding-top:24px}
+  .quote{
+    font-family:var(--serif); font-weight:400; color:var(--ink); text-align:center;
+    font-size:clamp(25px, 3.35vw, 47px); line-height:1.54; letter-spacing:-.008em;
+    max-width:22em; margin:clamp(30px, 3.6vw, 52px) auto 0; word-break:keep-all; text-wrap:balance;
+  }
+  .quote-mark{display:block; font-family:var(--serif); font-size:clamp(54px, 5vw, 78px); line-height:.5; color:var(--terra); margin-bottom:clamp(10px, 1.2vw, 18px); font-style:italic}
+  .tenets{
+    display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(20px, 3vw, 52px);
+    margin-top:clamp(46px, 5.4vw, 84px);
+  }
+  .tenet{border-top:1px solid var(--ink); padding-top:20px}
+  .tenet__num{font-family:var(--serif); font-style:italic; font-size:17px; color:var(--terra); letter-spacing:.05em}
+  .tenet h3{font-family:var(--serif); font-weight:400; font-size:clamp(20px, 1.8vw, 25px); line-height:1.4; margin-top:8px; color:var(--ink); word-break:keep-all}
+  .tenet p{font-family:var(--serif); font-size:clamp(14.5px, 1.12vw, 16px); line-height:1.95; color:var(--ink-2); margin-top:10px; word-break:keep-all}
+
+  /* ---------- IV. Works ---------- */
+  .works__plates{
+    display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(18px, 2.4vw, 36px);
+    margin-top:clamp(34px, 4vw, 56px);
+  }
+  .work{min-width:0}
+  .work .fig__img{background:#FBF7EE}
+  .work__cap{padding-top:14px}
+  .work__meta{
+    display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+    font-family:var(--sans); font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--terra);
+  }
+  .work__meta .wt{color:var(--teal)}
+  .work__title{font-family:var(--serif); font-weight:400; font-size:clamp(19px, 1.62vw, 25px); line-height:1.4; color:var(--ink); margin-top:9px; word-break:keep-all; text-wrap:balance}
+  .work__desc{font-family:var(--sans); font-size:14px; line-height:1.75; color:var(--ink-3); margin-top:6px; word-break:keep-all}
+
+  .work-index{
+    margin-top:clamp(40px, 4.6vw, 66px); border-top:1px solid var(--ink); border-bottom:1px solid var(--ink);
+  }
+  .work-index li{
+    display:grid; grid-template-columns:46px minmax(0,1.15fr) minmax(0,1.4fr) auto;
+    gap:clamp(12px, 2.4vw, 32px); align-items:baseline; padding:19px 2px; border-top:1px solid var(--rule-2);
+    transition:background .25s;
+  }
+  .work-index li:first-child{border-top:none}
+  .work-index li:hover{background:rgba(43,91,86,.055)}
+  .wi-no{font-family:var(--serif); font-style:italic; font-size:16px; color:var(--terra)}
+  .wi-title{font-family:var(--serif); font-weight:400; font-size:clamp(19px, 1.62vw, 25px); line-height:1.4; color:var(--ink); word-break:keep-all}
+  .wi-title a{border-bottom:1px solid var(--teal); padding-bottom:2px; transition:color .25s}
+  .wi-title a:hover{color:var(--teal)}
+  .wi-desc{font-family:var(--sans); font-size:14px; line-height:1.7; color:var(--ink-3); word-break:keep-all}
+  .wi-type{font-family:var(--sans); font-size:10px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--teal); white-space:nowrap; text-align:right}
+
+  /* ---------- V. Labels ---------- */
+  .label-table{margin-top:clamp(34px, 4vw, 56px); border-top:2px solid var(--ink); border-bottom:2px solid var(--ink)}
+  .label-table li{
+    display:grid; grid-template-columns:46px minmax(0, 1fr) minmax(0, 1.4fr) auto;
+    gap:clamp(12px, 2.4vw, 32px); align-items:baseline; padding:19px 2px; border-top:1px solid var(--rule-2);
+    transition:background .25s;
+  }
+  .label-table li:first-child{border-top:none}
+  .label-table li:not(.label-head):hover{background:rgba(43,91,86,.055)}
+  .label-head{font-family:var(--sans); font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--ink-3); padding:10px 2px}
+  .lt-no{font-family:var(--serif); font-style:italic; font-size:14px; color:var(--terra)}
+  .lt-name{font-family:var(--serif); font-size:clamp(22px, 2.3vw, 31px); line-height:1.25; color:var(--ink); word-break:keep-all; transition:color .25s}
+  .label-table li:not(.label-head):hover .lt-name{color:var(--teal)}
+  .lt-desc{font-family:var(--sans); font-size:14.5px; line-height:1.7; color:var(--ink-3); word-break:keep-all}
+  .lt-type{font-family:var(--sans); font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--teal); white-space:nowrap; text-align:right}
+
+  /* ================= Colophon (dark, bookend to hero) ================= */
+  .colophon{
+    position:relative; background:var(--dark); color:var(--ink-w);
+    padding:clamp(56px, 7vw, 104px) 0 34px; scroll-margin-top:var(--hdr);
+  }
+  .colophon::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:1px;
+    background:linear-gradient(90deg, rgba(199,162,82,.45) 0%, var(--gold) 20%, #E7C988 50%, var(--gold) 80%, rgba(199,162,82,.45) 100%);
+  }
+  .colophon .colophon__word{
+    font-family:var(--serif); font-weight:400; font-size:clamp(46px, 13.4vw, 200px); line-height:.9;
+    letter-spacing:.16em; margin-right:-.16em; color:transparent; -webkit-text-stroke:1px rgba(199,162,82,.42);
+    user-select:none; white-space:nowrap;
+  }
+  .colophon__grid{
+    display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1.6fr);
+    gap:clamp(24px, 3.4vw, 52px); margin-top:clamp(44px, 5vw, 68px); padding-top:30px; border-top:1px solid var(--gold-line);
+  }
+  .colophon h4{
+    font-family:var(--sans); font-weight:500; font-size:10.5px; letter-spacing:.26em; text-transform:uppercase; color:var(--gold); margin-bottom:16px;
+  }
+  .colophon p, .colophon li{font-family:var(--sans); font-size:13.5px; line-height:1.85; color:var(--muted-w); word-break:keep-all; overflow-wrap:anywhere}
+  .colophon li + li{margin-top:6px}
+  .colophon a{color:var(--ink-w-soft); border-bottom:1px solid var(--gold-line); padding-bottom:1px; transition:color .25s,border-color .25s}
+  .colophon a:hover{color:var(--gold); border-color:var(--gold-soft)}
+  .colophon__sub{font-family:var(--serif) !important; font-size:16px !important; line-height:1.8 !important; color:var(--ink-w-soft) !important; margin-bottom:8px}
+  .colophon__base{
+    display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+    margin-top:clamp(40px, 5vw, 64px); padding-top:22px; border-top:1px solid var(--gold-line);
+    font-family:var(--sans); font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:rgba(236,228,208,.42);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1180px){
+    .colophon__grid{grid-template-columns:1fr 1fr}
+    .colophon__grid > div:last-child{grid-column:1 / -1}
+  }
+  @media (max-width: 1024px){
+    .origin__grid{grid-template-columns:1fr; gap:40px}
+    .origin__side{display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start}
+    .bridge__grid{grid-template-columns:1fr; gap:34px}
+  }
+  @media (max-width: 820px){
+    .works__plates{grid-template-columns:1fr 1fr}
+    .tenets{grid-template-columns:1fr; gap:26px}
+    .site-nav a.nav-optional{display:none}
+  }
+  @media (max-width: 640px){
+    :root{--hdr:58px}
+    .brand__kr{display:none}
+    .hero__foot{flex-direction:column; align-items:center; gap:8px; text-align:center}
+    .hero__sub .rule{width:26px}
+    .origin__side{grid-template-columns:1fr}
+    .works__plates{grid-template-columns:1fr; gap:34px}
+    .chron__row{grid-template-columns:84px minmax(0,1fr); gap:12px}
+    .work-index li{
+      grid-template-columns:30px minmax(0,1fr) auto;
+      grid-template-areas:"no title type" ". desc desc";
+      gap:6px 12px; padding:18px 2px;
+    }
+    .wi-no{grid-area:no}
+    .wi-title{grid-area:title}
+    .wi-desc{grid-area:desc}
+    .wi-type{grid-area:type; padding-top:3px}
+    .label-table li.label-head{display:none}
+    .label-table li{
+      grid-template-columns:30px minmax(0,1fr) auto;
+      grid-template-areas:"no name type" ". desc desc";
+      gap:6px 12px; padding:18px 2px;
+    }
+    .lt-no{grid-area:no}
+    .lt-name{grid-area:name}
+    .lt-desc{grid-area:desc}
+    .lt-type{grid-area:type; padding-top:4px}
+    .colophon__grid{grid-template-columns:1fr; gap:26px}
+  }
+  @media (max-width: 480px){
+    .hero__kicker{letter-spacing:.2em; font-size:10px}
+    .zoom-fig{gap:14px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="site-head" id="site-head" data-mode="hero">
+  <div class="wrap site-head__in">
+    <a class="brand" href="#top" aria-label="ORETHUM — 처음으로">
+      <span class="brand__en">ORETHUM</span><span class="brand__kr">오레툼 스튜디오</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 머리글">
+      <a href="#origin" class="nav-optional">Origin</a>
+      <a href="#works">Works</a>
+      <a href="#labels">Labels</a>
+      <a href="#colophon" class="nav-optional">Colophon</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO (A · dark atlas) ================= -->
+  <section class="hero" aria-label="표지">
+    <div class="hero__map" role="img" aria-label="16세기 오르텔리우스의 고대 시칠리아 지도, Siciliae Veteris Typus, 1584"></div>
+    <div class="hero__inner wrap">
+      <p class="hero__kicker">Independent Creative Studio · Jeju</p>
+      <h1 class="hero__title">ORETHUM</h1>
+      <div class="hero__sub">
+        <span class="rule" aria-hidden="true"></span>
+        <span class="hero__kr">오레툼 스튜디오</span>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <p class="hero__lede">완벽한 정답이 아니라, 16세기 지도에 ‘아마도(fortè)’ 하고 남은 흔적에서 시작된 스튜디오.</p>
+    </div>
+    <div class="wrap hero__foot">
+      <p class="hero__latin">Eleutherus flu. Ore:thum Vibij fortè</p>
+      <p class="hero__meta">Siciliae Veteris Typus · 1584 — Jeju</p>
+    </div>
+  </section>
+
+  <!-- ================= SEAM (dark → gold hairline → parchment) ================= -->
+  <div class="seam" aria-hidden="true">
+    <div class="seam__dark">
+      <div class="seam__orn"><span class="seam__rule"></span><span class="seam__gem">◆</span><span class="seam__rule"></span></div>
+    </div>
+    <div class="seam__hair" id="seam-hair"></div>
+  </div>
+
+  <!-- ================= PAPER ZONE (B · editorial parchment) ================= -->
+  <div class="paper" id="paper">
+
+    <!-- ---------- I. ORIGIN ---------- -->
+    <section class="section section--first origin" id="origin" aria-labelledby="origin-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-head__num" aria-hidden="true">I</p>
+          <div>
+            <p class="sec-kicker">Chapter I — Origin · 이름의 뿌리</p>
+            <h2 class="sec-title" id="origin-title">지도에 남은 ‘아마도’</h2>
+          </div>
+        </header>
+
+        <div class="origin__grid">
+          <div class="prose">
+            <p><span class="dropcap">이</span>름은 지도 위에 먼저 있었다. 1584년, 아브라함 오르텔리우스는 고대 시칠리아를 그린 지도 《Siciliae Veteris Typus》를 《Parergon》에 실었다. 팔레르모(Panormus) 동쪽, 강이 바다로 드는 어귀에 그는 두 줄을 새겼다.</p>
+
+            <blockquote class="latin">
+              <p class="latin__line">Eleutherus flu. Ore:thum Vibij fortè</p>
+              <p class="latin__gloss">“엘레우테루스 강. 어쩌면 비비우스가 말하는 Orethum일지도.”</p>
+            </blockquote>
+
+            <p>fortè는 ‘아마도’. 오르텔리우스는 프톨레마이오스가 적은 엘레우테루스 강과, <span class="nw">4–5세기</span> 라틴 작가 비비우스 셰퀘스테르가 《De fluminibus…》에 한 줄로 남긴 <span class="lat">Orethus, Panhormi, Siciliae.</span>를 같은 강으로 짐작했지만 확신하지 못했다. 1619년 필리프 클루베리우스는 《Sicilia antiqua》에서 오레투스 ‘다음으로’ 엘레우테루스 강이 이어진다고 적어, 둘을 다른 강으로 갈랐다. 그래도 이름은 400년 넘게 지도 위에 남았다.</p>
+
+            <p>그 강은 오늘의 오레토(Oreto) 강이다. 팔레르모 남쪽을 흐르는 22 km의 강. 1131년 그 위에 Ponte dell’Ammiraglio(제독의 다리)가 놓였고, 1938년 강이 우회한 뒤로 다리 밑에 물길은 흐르지 않는다.</p>
+
+            <p>이름의 강이 흐르던 곳은 섬 시칠리아. 스튜디오가 뿌리내린 곳은 섬 제주다.</p>
+          </div>
+
+          <aside class="origin__side" aria-label="도판">
+            <figure class="fig">
+              <div class="fig__img">
+                <img src="assets/ortelius_B2_eleutherus_orethum_detail.jpg" width="1150" height="900" alt="고대 시칠리아 지도 B2 사분면 확대 — 팔레르모 항구 옆에 Eleutherus flu. Ore:thum Vibij fortè 각인이 세로 두 줄로 새겨져 있다." loading="lazy">
+              </div>
+              <figcaption><b>Plate II</b><span>B2 사분면 — Panormus(팔레르모) 옆의 각인. Abraham Ortelius, 《Siciliae Veteris Typus》, 1584. BNU Strasbourg / BnF Gallica.</span></figcaption>
+            </figure>
+
+            <figure class="fig zoom-fig">
+              <div class="fig__img">
+                <img src="assets/ortelius_forte_zoom.jpg" width="460" height="900" alt="각인의 마지막 단어 fortè 확대 — 1584년 판각 위에 ‘아마도’라고 새겨진 라틴어" loading="lazy">
+              </div>
+              <figcaption>
+                <b>Detail — fortè</b>
+                <span class="z-lat">fortè</span>
+                <p>‘아마도, 어쩌면’. 16세기 라틴어 인쇄에서 부사 forte의 강세를 표시한 강조 부호까지 그대로 남아 있다. 오르텔리우스가 확신 없이 붙인 마지막 한 단어다.</p>
+              </figcaption>
+            </figure>
+          </aside>
+        </div>
+
+        <div class="chron" role="table" aria-label="오레툼 연표">
+          <div class="chron__row chron__row--head" role="row"><span role="columnheader">연대</span><span role="columnheader">기록</span></div>
+          <div class="chron__row" role="row"><span class="chron__year" role="cell">4–5세기</span><p role="cell">비비우스 셰퀘스테르, 《De fluminibus…》에 한 줄 — <span class="lat">Orethus, Panhormi, Siciliae.</span></p></div>
+          <div class="chron__row" role="row"><span class="chron__year" role="cell">1131</span><p role="cell">오레토 강 위에 Ponte dell’Ammiraglio(제독의 다리) 완공. 노르만 총사령관 안티오키아의 요르요스.</p></div>
+          <div class="chron__row" role="row"><span class="chron__year" role="cell">1584</span><p role="cell">오르텔리우스, 《Siciliae Veteris Typus》. B2 사분면에 <span class="lat">Eleutherus flu. Ore:thum Vibij fortè</span></p></div>
+          <div class="chron__row" role="row"><span class="chron__year" role="cell">1619</span><p role="cell">필리프 클루베리우스, 《Sicilia antiqua》 — 오레투스와 엘레우테루스를 서로 다른 강으로 분리. 오르텔리우스의 fortè는 받아들여지지 않았다.</p></div>
+          <div class="chron__row" role="row"><span class="chron__year" role="cell">1938</span><p role="cell">강이 우회·직강화되어 다리 밑에 물길이 사라지다.</p></div>
+          <div class="chron__row" role="row"><span class="chron__year" role="cell">2015</span><p role="cell">유네스코 세계유산 「아랍-노르만 팔레르모」(ref. 1487)의 아홉 구성요소 가운데 하나.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- II. BRIDGE ---------- -->
+    <section class="section bridge" id="bridge" aria-labelledby="bridge-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-head__num" aria-hidden="true">II</p>
+          <div>
+            <p class="sec-kicker">Chapter II — The Bridge · 돌다리</p>
+            <h2 class="sec-title" id="bridge-title">물길이 사라진 돌다리</h2>
+          </div>
+        </header>
+
+        <div class="bridge__grid">
+          <div class="prose">
+            <p>1131년, 노르만 시칠리아 왕 루지에로 2세의 해군 총사령관 안티오키아의 요르요스가 오레토 강 위에 다리를 놓았다. Ponte dell’Ammiraglio — 제독의 다리. 도성과 강 건너 왕실 정원을 잇는 다리였다.</p>
+            <p>1938년 강이 우회한 뒤로 다리 밑에 물은 흐르지 않는다. 아치 아래에는 지금 풀이 자란다. 2015년 유네스코 세계유산 「아랍-노르만 팔레르모」의 아홉 구성요소 가운데 하나로 남았다.</p>
+            <p class="pull">물이 떠난 자리에도<br>이름은 남는다.</p>
+          </div>
+
+          <figure class="fig">
+            <div class="fig__img">
+              <img src="assets/ponte_1600.jpg" width="1600" height="1067" alt="팔레르모의 폰테 델암미랄리오 — 구름 낀 하늘 아래 아치가 이어진 고풍스러운 돌다리, 아치 아래 잔디밭에 용설란이 서 있다." loading="lazy">
+            </div>
+            <figcaption><b>Plate III</b><span>Ponte dell’Ammiraglio, Palermo — 아치 아래에 물 대신 풀이 자란다. Photo: <a href="https://commons.wikimedia.org/wiki/File:Ponte_dell%27Ammiraglio_(Palermo)-msu-0649.jpg" target="_blank" rel="noopener">Matthias Süßen, CC BY-SA 4.0</a>, via Wikimedia Commons (색조 조정).</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- III. MANIFESTO ---------- -->
+    <section class="section manifesto" id="manifesto" aria-labelledby="manifesto-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <p class="sec-kicker">Chapter III — Manifesto</p>
+            <h2 class="sec-title" id="manifesto-title">fortè, 섬, 톱밥</h2>
+          </div>
+        </header>
+
+        <blockquote class="quote">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          완벽한 정답이 아니라, 16세기 지도에 ‘아마도(fortè)’ 하고 남은 흔적에서 시작된 스튜디오.
+        </blockquote>
+
+        <div class="tenets">
+          <article class="tenet">
+            <p class="tenet__num">I</p>
+            <h3>fortè — 흔적</h3>
+            <p>오르텔리우스는 ‘엘레우테루스 강이 어쩌면 오레툼일지도’라고, 확신 없이 적었다. 그 추측은 틀린 쪽으로 기울었지만 이름만은 400년 넘게 고지도에 남았다.</p>
+          </article>
+          <article class="tenet">
+            <p class="tenet__num">II</p>
+            <h3>섬 — 시칠리아에서 제주로</h3>
+            <p>오레투스 강이 흐른 시칠리아도, 스튜디오가 자리한 제주도 섬이다. 고지도 위의 섬과 지금의 섬 사이에서 작업이 시작된다.</p>
+          </article>
+          <article class="tenet">
+            <p class="tenet__num">III</p>
+            <h3>톱밥 — 만들지 않은 것들</h3>
+            <p>《톱밥의 가치》는 만들지 않기로 한 것들, 버려진 선택지의 가치를 살핀다. 확신 없는 흔적이 오래 남는다는 사실이 이 이름과 닿아 있다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- IV. WORKS ---------- -->
+    <section class="section works" id="works" aria-labelledby="works-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-head__num" aria-hidden="true">IV</p>
+          <div>
+            <p class="sec-kicker">Chapter IV — Works · Release</p>
+            <h2 class="sec-title" id="works-title">세상에 나간 것들</h2>
+            <p class="sec-sub">게임 넷, 에세이 하나, 디지털 도안 한 권. 모두 이 스튜디오에서 나왔다.</p>
+          </div>
+        </header>
+
+        <div class="works__plates">
+          <article class="work">
+            <figure class="fig">
+              <div class="fig__img">
+                <img src="assets/key_nameless36.jpg" width="756" height="1344" alt="《삼국지: 이름 없는 자의 36년》 키비주얼 — 한지 위 수묵 산수, 길 위의 나그네와 먼 진영의 깃발" loading="lazy">
+              </div>
+            </figure>
+            <div class="work__cap">
+              <p class="work__meta"><span>01</span><span class="wt">Game</span></p>
+              <h3 class="work__title">《삼국지: 이름 없는 자의 36년》</h3>
+              <p class="work__desc">한지·먹·나무패 로그라이크 RPG</p>
+            </div>
+          </article>
+
+          <article class="work">
+            <figure class="fig">
+              <div class="fig__img">
+                <img src="assets/key_danta_v4_salaryman.jpg" width="756" height="1344" alt="《천하제일 단타대회》 키비주얼 — 비 오는 시장 위로 초록·빨강 캔들 차트가 솟고, 정장 차림의 인물들이 ‘01 파란불’을 가운데 두고 늘어서 있다" loading="lazy">
+              </div>
+            </figure>
+            <div class="work__cap">
+              <p class="work__meta"><span>02</span><span class="wt">Game</span></p>
+              <h3 class="work__title">《천하제일 단타대회》</h3>
+              <p class="work__desc">CRT 오락실 1:1 60초 수익률 대전 (32인)</p>
+            </div>
+          </article>
+
+          <article class="work">
+            <figure class="fig">
+              <div class="fig__img">
+                <img src="assets/key_hackberry_v2.jpg" width="756" height="1344" alt="《팽나무의 기록》 키비주얼 — 해질녘 제주 해안마을, 현무암 돌담과 초가, 큰 팽나무, 물속의 해녀와 주황색 테왁" loading="lazy">
+              </div>
+            </figure>
+            <div class="work__cap">
+              <p class="work__meta"><span>03</span><span class="wt">Game</span></p>
+              <h3 class="work__title">《팽나무의 기록》</h3>
+              <p class="work__desc">제주 해풍 마을 시간 디오라마</p>
+            </div>
+          </article>
+        </div>
+
+        <ol class="work-index" aria-label="다른 작업">
+          <li>
+            <span class="wi-no">04</span>
+            <h3 class="wi-title">《심해 해녀 RPG》</h3>
+            <p class="wi-desc">제주 깊은 바다 탐험</p>
+            <span class="wi-type">Game</span>
+          </li>
+          <li>
+            <span class="wi-no">05</span>
+            <h3 class="wi-title"><a href="https://noctjeju.substack.com/p/slop-and-sawdust" target="_blank" rel="noopener">《Slop and Sawdust》 ↗</a></h3>
+            <p class="wi-desc">AI 부산물과 버려진 선택지 에세이 — Substack에서 읽기</p>
+            <span class="wi-type">Essay</span>
+          </li>
+          <li>
+            <span class="wi-no">06</span>
+            <h3 class="wi-title">《창작자 작업 일지 VOL. 01》</h3>
+            <p class="wi-desc">디지털 도안 &amp; 스티커</p>
+            <span class="wi-type">Digital goods</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ---------- V. LABELS ---------- -->
+    <section class="section labels" id="labels" aria-labelledby="labels-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-head__num" aria-hidden="true">V</p>
+          <div>
+            <p class="sec-kicker">Chapter V — Labels &amp; Ventures</p>
+            <h2 class="sec-title" id="labels-title">각자의 이름으로 자라는 것들</h2>
+            <p class="sec-sub">하나의 스튜디오 아래 다섯 갈래. 저마다의 이름은 그대로 둔다.</p>
+          </div>
+        </header>
+
+        <ul class="label-table" aria-label="레이블과 벤처">
+          <li class="label-head" aria-hidden="true">
+            <span>No.</span><span>Name</span><span>What it is</span><span>Field</span>
+          </li>
+          <li>
+            <span class="lt-no">01</span>
+            <span class="lt-name">빛살문</span>
+            <span class="lt-desc">제주 천연염색 · 지의류</span>
+            <span class="lt-type">Brand</span>
+          </li>
+          <li>
+            <span class="lt-no">02</span>
+            <span class="lt-name">RO</span>
+            <span class="lt-desc">제주 자원순환 데이터</span>
+            <span class="lt-type">Venture</span>
+          </li>
+          <li>
+            <span class="lt-no">03</span>
+            <span class="lt-name">LO</span>
+            <span class="lt-desc">빛살문어 부표</span>
+            <span class="lt-type">Brand</span>
+          </li>
+          <li>
+            <span class="lt-no">04</span>
+            <span class="lt-name">차꾸</span>
+            <span class="lt-desc">모듈형 카데코</span>
+            <span class="lt-type">Brand</span>
+          </li>
+          <li>
+            <span class="lt-no">05</span>
+            <span class="lt-name">《치수 너머의 방》</span>
+            <span class="lt-desc">건축 에세이 · 개론서</span>
+            <span class="lt-type">Book</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ================= COLOPHON (back to dark · bookend) ================= -->
+<footer class="colophon" id="colophon">
+  <div class="wrap">
+    <p class="colophon__word" aria-hidden="true">ORETHUM</p>
+    <div class="colophon__grid">
+      <div>
+        <h4>Studio</h4>
+        <p class="colophon__sub">ORETHUM — 오레툼 스튜디오</p>
+        <p>제주, 대한민국<br>아카이브 — Rota Obscura</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:studio.orethum@gmail.com">studio.orethum@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://noctjeju.substack.com/" target="_blank" rel="noopener">Substack — noctjeju ↗</a></li>
+          <li><a href="https://noctjeju.substack.com/p/slop-and-sawdust" target="_blank" rel="noopener">《Slop and Sawdust》 — 읽기 ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sources &amp; Credits</h4>
+        <p>지도 — Abraham Ortelius, 《Siciliae Veteris Typus》, 1584. BNU Strasbourg / BnF Gallica, ark:/12148/btv1b101014392. Public domain.</p>
+        <p style="margin-top:10px">다리 사진 — <a href="https://commons.wikimedia.org/wiki/File:Ponte_dell%27Ammiraglio_(Palermo)-msu-0649.jpg" target="_blank" rel="noopener">Matthias Süßen, CC BY-SA 4.0</a>, via Wikimedia Commons (색조 조정).</p>
+      </div>
+    </div>
+    <div class="colophon__base">
+      <span>© 2026 ORETHUM — 오레툼 스튜디오</span>
+      <span>제1판 · 제주 · 2026년 12월</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var head = document.getElementById('site-head');
+  var hair = document.getElementById('seam-hair');
+  var colophon = document.getElementById('colophon');
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    var hh = head.offsetHeight;
+    var hairTop = hair.getBoundingClientRect().top;
+    var colTop = colophon.getBoundingClientRect().top;
+    var mode = 'hero';
+    if (hairTop <= hh * 0.5) mode = 'paper';
+    if (colTop <= hh * 0.5) mode = 'dark';
+    head.classList.toggle('is-paper', mode === 'paper');
+    head.classList.toggle('is-dark', mode === 'dark');
+    head.classList.toggle('is-scrolled', window.scrollY > 12);
+    head.setAttribute('data-mode', mode);
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('pageshow', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script>
+
+</body>
+</html>

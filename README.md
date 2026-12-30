@@ -27,7 +27,7 @@
 3. **본문 (양피지 에디토리얼)** — 크림 양피지(`#F3EDE0`) 바탕, 딥 잉크(`#1B1A17`) 활자
    - Chapter I `Origin` — 지도에 남은 ‘아마도’ · 연표(4–5세기→2015) · `fortè` 확대 도판
    - Chapter II `The Bridge` — 물길이 사라진 돌다리 (Ponte dell’Ammiraglio, Palermo)
-   - Chapter III `Manifesto` — fortè · 섬 · 변화의 고고학
+   - Chapter III `Manifesto` — fortè · 섬 · 미지 도록
    - Chapter IV `Works` — 게임 4종 · 에세이 · 디지털 도안
    - Chapter V `Labels & Ventures` — 빛살문 · RO · LO · 차꾸 · 《치수 너머의 방》
 4. **Colophon (다크)** — 스크롤 시 헤더가 다크 → 양피지 → 다크로 자동 전환, 외곽선 골드 `ORETHUM` 워드마크와 크레딧

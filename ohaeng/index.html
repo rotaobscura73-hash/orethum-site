@@ -1,0 +1,2830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ORETHUM — Five Element Face Studio</title>
+<meta name="description" content="Compose a hanji-and-ink profile portrait from the five elements and the Three Courts — get an MBTI-style archetype title, a minhwa · hwatu theme, and Today's K-Mood. No photo upload, no account — everything stays in your browser.">
+<meta name="theme-color" content="#EFE7D6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ORETHUM Face">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23EFE6D3'/%3E%3Crect x='12' y='12' width='40' height='40' rx='5' fill='%23A8321F'/%3E%3Crect x='16.5' y='16.5' width='31' height='31' rx='3' fill='none' stroke='%23F6EEDC' stroke-opacity='.55' stroke-width='1.4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='27' fill='%23F6EEDC'%3E%E4%BA%94%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{
+    --paper:#EFE7D6; --paper-2:#E4D8BF; --paper-3:#F7F2E5; --paper-4:#FBF7EC;
+    --ink:#1B1A17; --ink-2:#3A352C; --ink-3:#6E6555;
+    --rule:rgba(27,26,23,.34); --rule-2:rgba(27,26,23,.14); --rule-3:rgba(27,26,23,.08);
+    --el:#316349; --el-d:#1E3F2E; --el-w:#D4E0D1;
+    --el-font: var(--serif); --el-font-label: var(--sans);
+    --el-fstyle: normal; --el-fw: 500; --el-ls: .02em; --el-ls-label: .14em; --el-lh: 1.07; --el-tt: none;
+    --seal:#A8321F;
+    --serif: Georgia, 'Iowan Old Style', 'Times New Roman', 'Liberation Serif', Batang, 'AppleMyungjo', 'Noto Serif CJK KR', serif;
+    --sans: 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif;
+    --gut: clamp(16px, 3.4vw, 48px);
+    --hdr: 54px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--paper)}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.62;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    overflow-x:clip;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; z-index:70; pointer-events:none;
+    opacity:.055; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+  }
+  img,svg{display:block; max-width:100%}
+  a{color:inherit; text-decoration:none}
+  h1,h2,h3,h4,p,ol,ul,figure{margin:0; padding:0}
+  ol,ul{list-style:none}
+  button,input{font:inherit; color:inherit}
+  button{cursor:pointer; background:none; border:0; padding:0; -webkit-tap-highlight-color:transparent}
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible{outline:2px solid var(--el); outline-offset:2px}
+  ::selection{background:var(--el-w)}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+  /* ---------- top bar ---------- */
+  .top{position:sticky; top:0; z-index:50; background:rgba(239,231,214,.88); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid var(--rule-2)}
+  .top-in{max-width:1320px; margin:0 auto; padding:0 var(--gut); height:var(--hdr); display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .brand{display:inline-flex; align-items:center; gap:10px; min-width:0}
+  .brand-mark{flex:none; width:26px; height:26px; border-radius:4px; background:var(--seal); color:#F6EEDC; font-family:var(--serif); font-weight:700; font-size:15px; line-height:1; display:grid; place-items:center; transform:rotate(-2deg); box-shadow:inset 0 0 0 1.5px rgba(246,238,220,.42)}
+  .brand-name{font-family:var(--serif); font-size:14px; letter-spacing:.34em; white-space:nowrap}
+  .brand-sub{font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-3); border-left:1px solid var(--rule); padding-left:12px; margin-left:6px; white-space:nowrap}
+  .lang{flex:none; display:inline-flex; border:1px solid var(--rule); border-radius:999px; overflow:hidden; background:rgba(247,242,229,.6)}
+  .lang button{padding:6px 12px; font-size:10.5px; letter-spacing:.16em; font-weight:600; color:var(--ink-3); transition:background-color .2s, color .2s}
+  .lang button+button{border-left:1px solid var(--rule-2)}
+  .lang button.on{background:var(--ink); color:var(--paper-4)}
+
+  /* ---------- hero ---------- */
+  .hero{max-width:1320px; margin:0 auto; padding:clamp(18px,2.4vw,30px) var(--gut) clamp(10px,1.6vw,18px); display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr); gap:clamp(16px,3vw,48px); align-items:end}
+  .eyebrow{display:flex; align-items:center; gap:10px; font-size:10.5px; font-family:var(--el-font-label); letter-spacing:var(--el-ls-label); text-transform:uppercase; color:var(--ink-3)}
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--el)}
+  h1{font-family:var(--el-font); font-style:var(--el-fstyle); font-weight:var(--el-fw); font-size:clamp(29px,4.2vw,48px); line-height:var(--el-lh); letter-spacing:var(--el-ls); text-transform:var(--el-tt); margin-top:10px; text-wrap:balance; word-break:keep-all; overflow-wrap:break-word; transition:letter-spacing .2s, color .2s}
+  .hero-side{display:flex; flex-direction:column; gap:12px; padding-bottom:4px}
+  .lede{font-size:13.5px; line-height:1.68; color:var(--ink-2); max-width:46ch}
+  .mock{display:inline-flex; align-items:center; gap:8px; align-self:flex-start; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-3); border:1px solid var(--rule-2); border-radius:999px; padding:4px 10px}
+  .mock i{width:6px; height:6px; border-radius:50%; background:var(--el); display:inline-block}
+
+  /* ---------- studio grid ---------- */
+  .studio{max-width:1320px; margin:0 auto; padding:0 var(--gut) clamp(40px,6vw,90px); display:grid; grid-template-columns:minmax(320px, 400px) minmax(0, 1fr); column-gap:clamp(24px,4vw,64px); row-gap:0}
+  .preview-col{grid-column:1; grid-row:1 / span 40; position:sticky; top:calc(var(--hdr) + 18px); align-self:start; padding-top:6px}
+  .blk{grid-column:2; padding:22px 0 4px; border-top:1px solid var(--rule-2)}
+  .blk:first-of-type{border-top:0; padding-top:6px}
+
+  .tabs{display:inline-flex; gap:4px; padding:3px; border:1px solid var(--rule-2); border-radius:999px; background:rgba(247,242,229,.65); margin-bottom:10px}
+  .tabs button{padding:6px 13px; border-radius:999px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--ink-3)}
+  .tabs button.on{background:var(--ink); color:var(--paper-4)}
+
+  .frame{position:relative; background:var(--paper-3); border:1px solid var(--rule); border-radius:16px; padding:9px; box-shadow:0 22px 44px -30px rgba(27,26,23,.55), 0 2px 0 rgba(27,26,23,.05)}
+  .frame-in{border-radius:9px; overflow:hidden; background:#E7DBC2; line-height:0}
+  .frame-in svg{width:100%; height:auto}
+  .frame.is-new .frame-in{animation:pop .42s cubic-bezier(.2,.8,.25,1)}
+  @keyframes pop{0%{opacity:.35; transform:scale(.985)}100%{opacity:1; transform:scale(1)}}
+  .caption{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:10px; padding:0 4px}
+  .caption-main{font-family:var(--el-font); font-style:var(--el-fstyle); font-weight:var(--el-fw); font-size:14px; letter-spacing:var(--el-ls)}
+  .caption-main b{font-weight:600; color:var(--el-d)}
+  .caption-rarity{display:flex; align-items:center; gap:7px; margin-top:5px; padding:0 4px; font-family:var(--el-font-label); font-size:10px; letter-spacing:var(--el-ls-label); text-transform:uppercase; color:var(--el-d); line-height:1.45; min-width:0}
+  .caption-rarity .cr-dot{flex:none; width:6px; height:6px; background:var(--el); transform:rotate(45deg); display:inline-block}
+  .caption-rarity span:last-child{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .caption-side{font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); white-space:nowrap; display:inline-flex; align-items:center; gap:6px}
+  .seal-dot{width:16px; height:16px; border-radius:3px; background:var(--seal); color:#F6EEDC; font-family:var(--serif); font-size:10px; line-height:16px; text-align:center; display:inline-block; transform:rotate(-3deg)}
+
+  .actions{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px}
+  .btn{display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; min-height:48px; padding:8px 14px; border-radius:10px; border:1px solid var(--rule); background:var(--paper-4); color:var(--ink); text-align:left; transition:transform .15s, background-color .2s, border-color .2s, box-shadow .2s}
+  .btn b{font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; line-height:1.3}
+  .btn small{font-size:10px; letter-spacing:.08em; color:var(--ink-3)}
+  .btn:hover{transform:translateY(-1px); box-shadow:0 8px 16px -12px rgba(27,26,23,.6)}
+  .btn:active{transform:translateY(0)}
+  .btn.primary{background:var(--ink); border-color:var(--ink); color:var(--paper-4)}
+  .btn.primary small{color:rgba(251,247,236,.62)}
+  .btn.wide{grid-column:1 / -1; flex-direction:row; align-items:center; justify-content:space-between; min-height:44px}
+  .btn.wide b{letter-spacing:.14em}
+  .btn[disabled]{opacity:.5; pointer-events:none}
+  .btn .cnt{font-size:10.5px; letter-spacing:.1em; color:var(--ink-3)}
+
+  /* ---------- blocks ---------- */
+  .blk-head{display:flex; align-items:baseline; gap:12px; margin-bottom:12px}
+  .blk-num{font-family:var(--el-font-label); font-size:12px; letter-spacing:var(--el-ls-label); color:var(--el); font-weight:600}
+  .blk-head h2{font-family:var(--el-font); font-style:var(--el-fstyle); font-weight:var(--el-fw); font-size:19px; letter-spacing:var(--el-ls); line-height:1.25}
+  .blk-hint{font-size:12px; color:var(--ink-3); line-height:1.55; margin:-4px 0 12px}
+
+  .pips{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:8px}
+  .pip{position:relative; display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 4px 8px; border:1px solid var(--rule-2); border-radius:12px; background:var(--paper-4); transition:border-color .18s, background-color .18s, transform .15s, box-shadow .18s}
+  .pip .k{font-family:var(--serif); font-size:24px; line-height:1.15; font-weight:600}
+  .pip .n{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); font-weight:600}
+  .pip .s{font-size:9.5px; letter-spacing:.04em; color:var(--ink-3); text-align:center; line-height:1.3}
+  .pip:hover{transform:translateY(-1px)}
+  .pip.on{border-color:var(--el); box-shadow:inset 0 0 0 1px var(--el)}
+  .pip.on::after{content:""; position:absolute; top:7px; right:7px; width:6px; height:6px; border-radius:50%; background:var(--el)}
+  .pip .n{font-family:var(--el-font-label)}
+
+  .gen-row{display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin-top:12px}
+  .btn.gen{flex-direction:row; align-items:center; justify-content:space-between; min-height:54px; padding:10px 16px 10px 18px}
+  .btn.gen b{font-size:12.5px; letter-spacing:.16em}
+  .btn.gen .spark{font-family:var(--serif); font-size:20px; line-height:1; color:var(--el-w)}
+  .btn.gen small{letter-spacing:.02em; text-transform:none; font-size:11px}
+
+  /* v0.4 — MBTI-style archetype title card */
+  .arch{margin-bottom:12px; padding:16px 18px 15px; border-radius:14px; background:var(--el-w); border:1px solid var(--el); position:relative; overflow:hidden}
+  .arch::after{content:""; position:absolute; right:-34px; top:-34px; width:118px; height:118px; border-radius:50%; border:1.5px solid var(--el); opacity:.22; pointer-events:none}
+  .arch .micro{color:var(--el-d); opacity:.86}
+  .arch-title{font-family:var(--el-font); font-style:var(--el-fstyle); font-weight:var(--el-fw); font-size:clamp(25px,3.2vw,34px); line-height:1.16; letter-spacing:var(--el-ls); text-transform:var(--el-tt); color:var(--el-d); margin-top:5px; word-break:keep-all; overflow-wrap:break-word; text-wrap:balance}
+  .arch-sub{font-family:var(--serif); font-size:12.5px; letter-spacing:.05em; color:var(--ink-2); opacity:.82; margin-top:3px; font-style:italic}
+  .arch-desc{font-size:13px; line-height:1.62; color:var(--ink); margin-top:8px; max-width:56ch; word-break:keep-all}
+  .arch-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+  .arch-tags .kw{background:rgba(255,255,255,.42)}
+
+  /* v0.4 — today's K-mood (match / avoid) */
+  .kmood{margin-top:12px; padding:14px 16px 12px; border:1px solid var(--rule-2); border-radius:14px; background:var(--paper-3); position:relative; overflow:hidden}
+  .kmood::before{content:""; position:absolute; inset:0 auto 0 0; width:4px; background:var(--el)}
+  .kmood .micro{color:var(--el-d); opacity:.86}
+  .km-row{display:grid; grid-template-columns:86px minmax(0,1fr); gap:10px; align-items:baseline; margin-top:8px}
+  .km-tag{font-family:var(--el-font-label); font-size:10px; letter-spacing:var(--el-ls-label); text-transform:uppercase; font-weight:700; white-space:nowrap}
+  .km-tag.yes{color:var(--el-d)}
+  .km-tag.no{color:var(--ink-3)}
+  .km-txt{font-size:13px; line-height:1.55; color:var(--ink); word-break:keep-all; overflow-wrap:break-word}
+
+  /* minhwa theme: crimson hwatu card frame in the UI */
+  html[data-theme="minhwa"] .frame{border:2px solid #8E1F16; box-shadow:0 0 0 3px #C89B3C, 0 0 0 4.5px #8E1F16, 0 22px 44px -30px rgba(60,16,10,.6)}
+  html[data-theme="minhwa"] .frame-in{border-radius:4px}
+  html[data-theme="minhwa"] .brand-mark{background:#8E1F16}
+
+  /* element card + courts */
+  .elcard{display:flex; gap:16px; align-items:flex-start; padding:16px; border-radius:14px; background:var(--paper-3); border:1px solid var(--rule-2); position:relative; overflow:hidden}
+  .elcard::before{content:""; position:absolute; inset:0 auto 0 0; width:4px; background:var(--el)}
+  .elcard-glyph{flex:none; width:74px; height:74px; border-radius:12px; background:var(--el-w); display:grid; place-items:center; font-family:var(--el-font); font-style:var(--el-fstyle); font-size:42px; font-weight:600; color:var(--el-d); border:1px solid rgba(27,26,23,.12)}
+  .elcard-copy{min-width:0}
+  .micro{font-size:9.5px; font-family:var(--el-font-label); letter-spacing:var(--el-ls-label); text-transform:uppercase; color:var(--ink-3)}
+  .elcard-title{font-family:var(--el-font); font-style:var(--el-fstyle); font-weight:var(--el-fw); font-size:22px; line-height:1.24; letter-spacing:var(--el-ls); margin-top:2px; word-break:keep-all}
+  .elcard-title em{font-family:var(--el-font); font-style:italic; font-weight:400; color:var(--ink-2); font-size:17px; letter-spacing:.01em}
+  .elcard-line{font-size:13px; line-height:1.65; color:var(--ink-2); margin-top:6px; max-width:52ch}
+  .kws{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+  .kw{font-size:10.5px; font-family:var(--el-font-label); letter-spacing:var(--el-ls-label); text-transform:uppercase; font-weight:600; padding:3px 10px; border-radius:999px; border:1px solid var(--el); color:var(--el-d); background:rgba(255,255,255,.28)}
+
+  /* rarity card */
+  .rarity{margin-top:12px; padding:14px 16px 12px; border:1px solid var(--rule-2); border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,0)); position:relative; overflow:hidden}
+  .rarity::before{content:""; position:absolute; inset:0 auto 0 0; width:4px; background:var(--el)}
+  .rarity-top{display:flex; align-items:flex-end; justify-content:space-between; gap:6px 14px; flex-wrap:wrap}
+  .rarity-tier{font-family:var(--el-font); font-style:var(--el-fstyle); font-weight:var(--el-fw); font-size:19px; line-height:1.25; letter-spacing:var(--el-ls); color:var(--el-d); margin-top:2px; word-break:keep-all}
+  .rarity-freq{text-align:right; min-width:0}
+  .rarity-freq b{display:block; font-family:var(--el-font-label); font-size:15px; font-weight:700; letter-spacing:.01em; color:var(--el-d); line-height:1.3; white-space:nowrap}
+  .rarity-freq span{display:block; font-size:10.5px; letter-spacing:.08em; color:var(--ink-3); line-height:1.4}
+  .rarity-desc{font-size:12.5px; line-height:1.6; color:var(--ink-2); margin-top:8px; max-width:54ch}
+  .rarity-scale{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin-top:10px}
+  .rarity-scale li{position:relative; text-align:center; font-family:var(--el-font-label); font-size:8.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); padding:5px 2px 4px; border-top:2px solid var(--rule); line-height:1.3; transition:color .2s, border-color .2s, background-color .2s}
+  .rarity-scale li.on{color:var(--el-d); border-top-color:var(--el); background:var(--el-w); font-weight:700}
+  .rarity-note{margin-top:8px; font-size:10px; letter-spacing:.02em; color:var(--ink-3); line-height:1.5}
+
+  .courts{margin-top:14px; border-top:1px solid var(--rule-2)}
+  .court{display:grid; grid-template-columns:158px minmax(0,1fr); gap:14px; align-items:baseline; padding:11px 2px; border-bottom:1px solid var(--rule-3)}
+  .court-k{font-family:var(--el-font-label); font-size:9.5px; letter-spacing:var(--el-ls-label); text-transform:uppercase; font-weight:700; color:var(--el-d); line-height:1.5}
+  .court-t{font-size:13.5px; line-height:1.6; color:var(--ink)}
+  .reads-note{margin-top:10px; font-size:10.5px; letter-spacing:.06em; color:var(--ink-3)}
+
+  /* themes + seal */
+  .theme-row{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px}
+  .tcard{display:flex; flex-direction:column; gap:0; border:1px solid var(--rule-2); border-radius:12px; overflow:hidden; background:var(--paper-4); text-align:left; transition:transform .15s, border-color .18s, box-shadow .18s}
+  .tcard .sw{height:66px; display:block; overflow:hidden; background:#E7DBC2; border-bottom:1px solid var(--rule-3)}
+  .tcard .sw svg{width:100%; height:100%; display:block}
+  .tcard .tx{padding:7px 10px 8px}
+  .tcard .tx b{display:block; font-family:var(--serif); font-size:12.5px; font-weight:600; line-height:1.25}
+  .tcard .tx span{display:block; font-size:10px; color:var(--ink-3); letter-spacing:.02em; line-height:1.35; margin-top:2px}
+  .tcard:hover{transform:translateY(-1px)}
+  .tcard.on{border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink)}
+
+  .seal-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center; margin-top:16px}
+  .seal-field{display:flex; align-items:center; gap:10px; border:1px solid var(--rule-2); background:var(--paper-4); border-radius:10px; padding:6px 10px 6px 12px}
+  .seal-field label{font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); white-space:nowrap}
+  .seal-field input{flex:1; min-width:0; border:0; background:transparent; font-family:var(--serif); font-size:20px; font-weight:600; letter-spacing:.04em; padding:4px 2px; text-align:center; color:var(--ink)}
+  .seal-field input::placeholder{color:var(--ink-3); opacity:.55; font-size:15px; font-weight:400; letter-spacing:.02em}
+  .seal-field input:focus{outline:none}
+  .seal-prev{flex:none; width:38px; height:38px; border-radius:5px; background:var(--seal); color:#F6EEDC; display:grid; place-items:center; font-family:var(--serif); font-size:17px; font-weight:700; line-height:1; transform:rotate(-3deg); box-shadow:inset 0 0 0 1.5px rgba(246,238,220,.42); white-space:pre}
+  .seal-hint{grid-column:1 / -1; font-size:11px; color:var(--ink-3); line-height:1.5; margin-top:-2px}
+
+  /* chips */
+  .prow{display:grid; grid-template-columns:96px minmax(0,1fr); gap:10px; align-items:center; padding:5px 0}
+  .prow-k{font-size:10px; font-family:var(--el-font-label); letter-spacing:var(--el-ls-label); text-transform:uppercase; color:var(--ink-3); font-weight:600; line-height:1.4}
+  .chips{display:flex; gap:6px; overflow-x:auto; padding:2px 14px 2px 0; scrollbar-width:none; -ms-overflow-style:none; min-width:0; -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 16px),transparent 100%); mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 16px),transparent 100%)}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none; white-space:nowrap; font-size:11.5px; letter-spacing:.02em; padding:6px 11px; border-radius:999px; border:1px solid var(--rule-2); background:var(--paper-4); color:var(--ink-2); transition:background-color .15s, color .15s, border-color .15s}
+  .chip:hover{border-color:var(--rule)}
+  .chip.on{background:var(--ink); border-color:var(--ink); color:var(--paper-4)}
+
+  /* gallery */
+  .gal-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+  .gal-count{font-size:10.5px; letter-spacing:.1em; color:var(--ink-3)}
+  .gal{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:8px; margin-top:10px}
+  .gitem{position:relative; border-radius:10px; overflow:hidden; border:1px solid var(--rule-2); background:var(--paper-4); aspect-ratio:1; padding:0; line-height:0; transition:transform .15s, border-color .15s}
+  .gitem:hover{transform:translateY(-2px); border-color:var(--rule)}
+  .gitem svg{width:100%; height:100%}
+  .gitem .del{position:absolute; top:4px; right:4px; width:20px; height:20px; border-radius:50%; background:rgba(27,26,23,.78); color:#F7F2E5; font-size:12px; line-height:20px; text-align:center; z-index:2; padding:0}
+  .gitem .del:hover{background:var(--seal)}
+  .gal-empty{font-size:12px; color:var(--ink-3); line-height:1.6; margin-top:10px; padding:14px; border:1px dashed var(--rule); border-radius:12px; text-align:center}
+
+  /* footer colophon */
+  .colophon{background:#0F1110; color:#ECE4D0; margin-top:clamp(20px,4vw,50px)}
+  .colophon-in{max-width:1320px; margin:0 auto; padding:clamp(26px,4vw,48px) var(--gut) clamp(30px,4vw,46px); display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:clamp(18px,3vw,56px)}
+  .colophon .brand-name{color:#ECE4D0; font-size:15px}
+  .colophon .brand-mark{box-shadow:none}
+  .colophon p{font-size:12px; line-height:1.7; color:rgba(236,228,208,.72)}
+  .colophon .stamp{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+  .colophon .k{font-size:9.5px; letter-spacing:.24em; text-transform:uppercase; color:rgba(199,162,82,.85); margin-bottom:6px}
+  .colophon .naming{font-size:12px; line-height:1.65; color:#D9D0B8; border-left:1px solid rgba(199,162,82,.35); padding-left:12px; margin-top:12px}
+  .colophon .disc{font-size:11px; color:rgba(236,228,208,.52); line-height:1.65; margin-top:12px}
+
+  .toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%, 16px); background:var(--ink); color:var(--paper-4); font-size:12px; letter-spacing:.04em; padding:10px 18px; border-radius:999px; z-index:90; opacity:0; pointer-events:none; transition:opacity .22s, transform .22s; box-shadow:0 12px 26px -14px rgba(0,0,0,.6); white-space:nowrap; max-width:calc(100vw - 32px); overflow:hidden; text-overflow:ellipsis}
+  .toast.on{opacity:1; transform:translate(-50%, 0)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 960px){
+    .hero{grid-template-columns:1fr; gap:12px; align-items:start}
+    .hero-side{flex-direction:row; flex-wrap:wrap; align-items:center; gap:8px 14px}
+    .lede{max-width:none; font-size:12.5px; flex-basis:100%; order:2}
+    .mock{order:1}
+    .studio{grid-template-columns:1fr; row-gap:0}
+    .preview-col{grid-column:1; grid-row:auto; position:static; padding-top:0}
+    .blk{grid-column:1; padding:20px 0 4px}
+    .blk:first-of-type{padding-top:18px}
+    .brand-sub{display:none}
+  }
+  @media (max-width: 560px){
+    :root{--hdr:50px}
+    body{font-size:14px}
+    .hero{padding-top:14px; padding-bottom:10px}
+    h1{margin-top:8px}
+    .lede{font-size:12px; line-height:1.6}
+    .mock{display:none}
+    .frame{padding:7px; border-radius:13px}
+    .frame-in{border-radius:7px}
+    .caption{flex-direction:row; margin-top:8px}
+    .caption-main{font-size:13px}
+    .actions{gap:7px}
+    .btn{min-height:46px; padding:7px 11px}
+    .btn b{font-size:10.5px; letter-spacing:.1em}
+    .btn small{font-size:9.5px}
+    .pip{padding:8px 2px 7px; border-radius:10px}
+    .pip .k{font-size:21px}
+    .pip .n{font-size:9.5px}
+    .pip .s{display:none}
+    .elcard{padding:13px; gap:12px}
+    .elcard-glyph{width:58px; height:58px; font-size:33px; border-radius:10px}
+    .elcard-title{font-size:19px}
+    .elcard-title em{font-size:14.5px}
+    .court{grid-template-columns:1fr; gap:2px; padding:10px 2px}
+    .court-t{font-size:13px}
+    .prow{grid-template-columns:1fr; gap:4px; padding:6px 0}
+    .theme-row{grid-template-columns:repeat(2, minmax(0,1fr))}
+    .tcard .tx b{font-size:11.5px}
+    .tcard .tx span{font-size:9.5px}
+    .arch{padding:14px 14px 13px}
+    .arch-title{font-size:24px}
+    .km-row{grid-template-columns:1fr; gap:2px; margin-top:9px}
+    .km-txt{font-size:12.5px}
+    .colophon-in{grid-template-columns:1fr; gap:20px}
+    .seal-field label{font-size:9px; letter-spacing:.1em}
+    .rarity{padding:12px 13px 10px}
+    .rarity-tier{font-size:17px}
+    .rarity-freq b{font-size:13.5px}
+    .rarity-scale li{font-size:8px; letter-spacing:.02em}
+    .caption-rarity{font-size:9.5px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; transition-duration:.001s !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">五</span>
+      <span class="brand-name">ORETHUM</span>
+      <span class="brand-sub" data-i18n="brandSub">Five Element Face Studio · working title</span>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-act="lang" data-lang="en" class="on" lang="en">EN</button>
+      <button type="button" data-act="lang" data-lang="ko" lang="ko">KO</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow" data-i18n="eyebrow">ORETHUM · Five Element Face Studio</div>
+    <h1 data-i18n="h1">A portrait of your elements.</h1>
+  </div>
+  <div class="hero-side">
+    <p class="lede" data-i18n="lede">Compose a hanji-and-ink profile portrait from the five elements and the Three Courts — then download it at full size. No photo upload, no account: everything stays in this browser.</p>
+    <span class="mock"><i></i><span data-i18n="mock">Mockup v0.4 · working title</span></span>
+  </div>
+</section>
+
+<main class="studio">
+  <aside class="preview-col" aria-label="Preview">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-act="view" data-view="square" class="on" data-i18n="tabSquare">Portrait · 1:1</button>
+      <button type="button" role="tab" data-act="view" data-view="card" data-i18n="tabCard">Share card · 4:5</button>
+    </div>
+    <div class="frame" id="frame">
+      <div class="frame-in" id="preview"></div>
+    </div>
+    <div class="caption">
+      <span class="caption-main" id="captionMain"></span>
+      <span class="caption-side"><span class="seal-dot" id="sealDot">木</span><span id="captionSeal"></span></span>
+    </div>
+    <div class="caption-rarity" id="captionRarity"><span class="cr-dot" aria-hidden="true"></span><span id="captionRarityTxt"></span></div>
+    <div class="actions">
+      <button type="button" class="btn primary" data-act="dl-square"><b data-i18n="expSquare">Download 1:1 PNG</b><small>1024 × 1024</small></button>
+      <button type="button" class="btn primary" data-act="dl-card"><b data-i18n="expCard">Download 4:5 card</b><small>1024 × 1280</small></button>
+      <button type="button" class="btn wide" data-act="save"><b data-i18n="save">Save to gallery</b><span class="cnt" id="saveCnt">0 / 5</span></button>
+    </div>
+  </aside>
+
+  <section class="blk" id="blkElement">
+    <div class="blk-head"><span class="blk-num">01</span><h2 data-i18n="sec1">Your element</h2></div>
+    <p class="blk-hint" data-i18n="elHint">Pick the element that sets the palette and the harmonious features.</p>
+    <div class="pips" id="pips" role="group" aria-label="Five elements"></div>
+    <div class="gen-row">
+      <button type="button" class="btn primary gen" data-act="gen">
+        <span><b data-i18n="gen">Generate New</b><br><small data-i18n="genSub">One tap: a new element and a harmonious face.</small></span>
+        <span class="spark" aria-hidden="true">✦</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="blk" id="blkReading">
+    <div class="blk-head"><span class="blk-num">02</span><h2 data-i18n="sec2">Three Courts</h2></div>
+    <div class="arch" id="archCard" aria-live="polite">
+      <div class="micro" data-i18n="archEyebrow">Archetype title · 60 combinations</div>
+      <div class="arch-title" id="archTitle">The Warm Lantern Mediator</div>
+      <div class="arch-sub" id="archSub" lang="en"></div>
+      <p class="arch-desc" id="archDesc"></p>
+      <div class="arch-tags" id="archTags"></div>
+    </div>
+    <div class="elcard">
+      <div class="elcard-glyph" id="elGlyph">木</div>
+      <div class="elcard-copy">
+        <div class="micro" data-i18n="elCardEyebrow">Element card</div>
+        <div class="elcard-title"><span id="elName">Wood</span> <em id="elEpithet">· The Rising Grove</em></div>
+        <p class="elcard-line" id="elLine"></p>
+        <div class="kws" id="elKw"></div>
+      </div>
+    </div>
+    <div class="kmood" id="kmoodCard" aria-live="polite">
+      <div class="micro" data-i18n="kmoodEyebrow">Today’s K-Mood</div>
+      <div class="km-row"><span class="km-tag yes" id="kmYesTag">✓ Match</span><span class="km-txt" id="kmMatch"></span></div>
+      <div class="km-row"><span class="km-tag no" id="kmNoTag">× Avoid</span><span class="km-txt" id="kmAvoid"></span></div>
+    </div>
+    <div class="rarity" id="rarityCard" aria-live="polite">
+      <div class="rarity-top">
+        <div>
+          <div class="micro" data-i18n="rarityEyebrow">Archetype rarity</div>
+          <div class="rarity-tier" id="rarityTier">Uncommon Balance</div>
+        </div>
+        <div class="rarity-freq">
+          <div class="micro" data-i18n="rarityFreqLabel">Estimated frequency</div>
+          <b id="rarityN">~1 in 400</b>
+          <span id="rarityPct">≈ 0.25%</span>
+        </div>
+      </div>
+      <p class="rarity-desc" id="rarityDesc"></p>
+      <ol class="rarity-scale" id="rarityScale" aria-label="Rarity tiers"></ol>
+      <p class="rarity-note" id="rarityNote" data-i18n="rarityNote">Calculated from design weights — not live user data.</p>
+    </div>
+    <ol class="courts">
+      <li class="court"><span class="court-k" data-i18n="court1">Upper Court · Forehead &amp; Brows</span><span class="court-t" id="courtUpper"></span></li>
+      <li class="court"><span class="court-k" data-i18n="court2">Middle Court · Eyes &amp; Nose</span><span class="court-t" id="courtMiddle"></span></li>
+      <li class="court"><span class="court-k" data-i18n="court3">Lower Court · Jaw &amp; Mouth</span><span class="court-t" id="courtLower"></span></li>
+    </ol>
+    <p class="reads-note" data-i18n="readsNote">ORETHUM · For self-expression &amp; design, not predictive advice.</p>
+  </section>
+
+  <section class="blk" id="blkStyle">
+    <div class="blk-head"><span class="blk-num">03</span><h2 data-i18n="sec3">Style &amp; seal</h2></div>
+    <div class="micro" style="margin-bottom:6px" data-i18n="themeLabel">Theme</div>
+    <div class="theme-row" id="themeRow" role="group" aria-label="Theme"></div>
+    <div class="seal-row">
+      <div class="seal-field">
+        <label for="sealInput" data-i18n="sealLabel">Red seal — 1 to 2 characters</label>
+        <input id="sealInput" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="木 · YJ" aria-describedby="sealHint">
+      </div>
+      <span class="seal-prev" id="sealPrev" aria-hidden="true">木</span>
+      <p class="seal-hint" id="sealHint" data-i18n="sealHint">Initials, a word, or one of 木 火 土 金 水. Leave empty to use the element character.</p>
+    </div>
+  </section>
+
+  <section class="blk" id="blkParts">
+    <div class="blk-head"><span class="blk-num">04</span><h2 data-i18n="sec4">Fine-tune the face</h2></div>
+    <div class="prow">
+      <span class="prow-k" data-i18n="rowPreset">Gender preset</span>
+      <div class="chips" id="presetRow" role="group"></div>
+    </div>
+    <div id="partRows"></div>
+  </section>
+
+  <section class="blk" id="blkGallery">
+    <div class="blk-head" style="margin-bottom:4px"><span class="blk-num">05</span><h2 data-i18n="sec5">My gallery</h2></div>
+    <div class="gal-head"><span class="gal-count" id="galCount"></span></div>
+    <div class="gal" id="gal"></div>
+    <div class="gal-empty" id="galEmpty" data-i18n="galEmpty">Nothing saved yet.</div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="colophon-in">
+    <div>
+      <div class="stamp"><span class="brand-mark" aria-hidden="true">五</span><span class="brand-name">ORETHUM</span></div>
+      <div class="k" data-i18n="footK1">Privacy by design</div>
+      <p data-i18n="footPrivacy">0-PII · No photo upload · No account · No network requests — nothing leaves this device.</p>
+      <p class="disc" data-i18n="footRarity">Rarity badges are theoretical estimates computed from the design weights — not live user statistics.</p>
+      <p class="disc" data-i18n="footDisc">A design toy for self-expression — not fortune-telling, medical, employment, or legal advice, and not affiliated with any real person or celebrity.</p>
+    </div>
+    <div>
+      <div class="k" data-i18n="footK2">Naming · working note</div>
+      <p class="naming" data-i18n="footNaming">Launch naming note (working title only) — global shortlist: OHAENG · FIVE COURTS · ORETHUM ELEMENTS.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><div style="padding:24px;text-align:center">This studio is drawn with JavaScript and SVG. Please enable JavaScript to compose a portrait.</div></noscript>
+
+<script>
+(function(){
+'use strict';
+
+/* ================================================================
+   0. helpers
+   ================================================================ */
+var $ = function(sel, root){ return (root||document).querySelector(sel); };
+var $$ = function(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); };
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function n1(v){ return Math.round(v*10)/10; }
+function uidc(){ return 'u' + (++_uid); }
+var _uid = 0;
+var _mc = document.createElement('canvas').getContext('2d');
+
+var SERIF = "Georgia, 'Iowan Old Style', 'Times New Roman', 'Liberation Serif', Batang, 'AppleMyungjo', 'Apple SD Gothic Neo', 'Noto Serif CJK KR', serif";
+var SANS  = "'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif";
+
+/* v0.3 — element typography (system stacks only: zero external requests) */
+var STACK_WOOD  = "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', 'Liberation Serif', Batang, 'AppleMyungjo', 'Noto Serif CJK KR', serif";
+var STACK_FIRE  = "Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Times New Roman', 'Liberation Serif', Batang, 'AppleMyungjo', 'Noto Serif CJK KR', serif";
+var STACK_EARTH = "'Avenir Next', 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif";
+var STACK_METAL = "ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Noto Sans Mono CJK KR', monospace";
+var STACK_WATER = "'Noto Serif CJK KR', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', 'Liberation Serif', Batang, 'AppleMyungjo', serif";
+
+/* Per-element colour comes from THEMES[theme].el; typography is theme-independent. */
+var ELEMENT_TYPE = {
+  wood:  { stack: STACK_WOOD,  style:'normal', fw:600, lsHead:'.02em',  lsLabel:'.14em', lh:1.10, tt:'none',
+           svg:{ top:6,  sub:2.2, bottom:8,  rarity:2.4, label:2.4, pill:1.2, head:1.5, courtK:2.2, kicker:4.6 },
+           sig:{ en:'Upright serif · moss teal', ko:'곧고 단아한 명조 · 이끼 청록' } },
+  fire:  { stack: STACK_FIRE,  style:'italic', fw:500, lsHead:'.008em', lsLabel:'.09em', lh:1.05, tt:'none',
+           svg:{ top:2.5, sub:1.4, bottom:5,  rarity:2.0, label:2.0, pill:1.1, head:0.8, courtK:1.8, kicker:4.0 },
+           sig:{ en:'Lit italic · cinnabar', ko:'생동하는 이탤릭 · 주사' } },
+  earth: { stack: STACK_EARTH, style:'normal', fw:700, lsHead:'.008em', lsLabel:'.10em', lh:1.14, tt:'none',
+           svg:{ top:4.5, sub:1.0, bottom:6,  rarity:2.2, label:2.2, pill:1.1, head:0.5, courtK:2.0, kicker:4.6 },
+           sig:{ en:'Broad bold sans · ochre', ko:'단단하고 넓은 고딕 · 황토' } },
+  metal: { stack: STACK_METAL, style:'normal', fw:500, lsHead:'.11em',  lsLabel:'.22em', lh:1.16, tt:'uppercase',
+           svg:{ top:8.5, sub:2.2, bottom:12, rarity:3.4, label:3.2, pill:1.8, head:8.0, courtK:3.0, kicker:6.0 },
+           sig:{ en:'Mono geometry · silver-blue', ko:'정교한 모노 기하 · 은청' } },
+  water: { stack: STACK_WATER, style:'normal', fw:500, lsHead:'.075em', lsLabel:'.17em', lh:1.30, tt:'none',
+           svg:{ top:10,  sub:2.2, bottom:12, rarity:3.4, label:3.0, pill:1.8, head:5.0, courtK:2.8, kicker:5.4 },
+           sig:{ en:'Loose serif · deep indigo', ko:'부드러운 세리프 · 깊은 쪽빛' } }
+};
+
+/* ================================================================
+   1. content data (EN / KO)
+   ================================================================ */
+var ELEMENT_IDS = ['wood','fire','earth','metal','water'];
+var ELEMENT_META = {
+  wood:  { kanji:'木', idx:1,
+    en:{ name:'Wood',  epithet:'The Rising Grove', line:'A mind that grows upward — sketch first, then let it branch. Speaks in plans and early starts.', kw:['Vision','Growth','Initiative'] },
+    ko:{ name:'목',    epithet:'솟아나는 숲',       line:'위로 자라나는 결 — 밑그림을 먼저 그리고 가지를 뻗는다. 긴 생각을 키우고, 누구보다 먼저 시작한다.', kw:['비전','성장','시작'] } },
+  fire:  { kanji:'火', idx:2,
+    en:{ name:'Fire',  epithet:'The Kindled Lamp', line:'A face that lights the room — feels first and says it sooner. Warmth arrives before the words do.', kw:['Warmth','Expression','Spark'] },
+    ko:{ name:'화',    epithet:'피어오르는 등불',   line:'방 안을 밝히는 결 — 먼저 느끼고, 더 먼저 표현한다. 말보다 온기가 먼저 닿는다.', kw:['온기','표현','불씨'] } },
+  earth: { kanji:'土', idx:3,
+    en:{ name:'Earth', epithet:'The Steady Field', line:'Ground that holds — plain words, steady hands, and a trust that takes years and keeps.', kw:['Trust','Patience','Balance'] },
+    ko:{ name:'토',    epithet:'흔들리지 않는 들',  line:'자리를 지키는 결 — 담백한 말, 단단한 손. 오래 쌓아 신뢰가 되는 사람.', kw:['신뢰','인내','균형'] } },
+  metal: { kanji:'金', idx:4,
+    en:{ name:'Metal', epithet:'The Clear Blade',  line:'An edge kept clean — decides without noise, keeps what matters, lets the rest go.', kw:['Clarity','Focus','Order'] },
+    ko:{ name:'금',    epithet:'맑게 선 칼날',      line:'맑게 선 결 — 소란 없이 결정하고, 중요한 것만 남기고 나머지를 놓아 준다.', kw:['명료','집중','질서'] } },
+  water: { kanji:'水', idx:5,
+    en:{ name:'Water', epithet:'The Deep Current', line:'Water finding its way — listens for the current and turns around obstacles without breaking.', kw:['Insight','Adaptability','Depth'] },
+    ko:{ name:'수',    epithet:'깊이 흐르는 물',    line:'길을 찾는 물 — 흐름을 먼저 듣고, 장애물을 부수지 않고 돌아간다.', kw:['통찰','유연','깊이'] } }
+};
+
+var THEMES = {
+  hanji: {
+    id:'hanji', name:{en:'Hanji Ink', ko:'한지 · 먹'}, sub:{en:'Warm paper, deep ink', ko:'따뜻한 종이, 짙은 먹'},
+    ink:'#1B1A17', ink2:'#3A342B', ink3:'#72685A',
+    tile1:'#F7F1E3', tile2:'#E3D5B8',
+    skin:'#F2E0C5', skinShade:'#DBC19C', line:'#2B221B', hair:'#231C16', lip:'#9E4A36', blush:'#D8927E', eyeW:'#FCF7EC',
+    seal:'#A8321F', sealT:'#F6EEDC', hl:'0.34', noiseRGB:[0.10,0.08,0.05], noiseOp:'0.12', hairRim:null,
+    el:{ wood:{c:'#316349', d:'#1E3F2E', w:'#D4E0D1'}, fire:{c:'#B2432B', d:'#6C271B', w:'#EFD1C3'}, earth:{c:'#95702A', d:'#5A4218', w:'#EAD9B0'}, metal:{c:'#566476', d:'#323C49', w:'#DBE0E5'}, water:{c:'#2A5687', d:'#183358', w:'#CBD9E9'} }
+  },
+  midnight: {
+    id:'midnight', name:{en:'Midnight Constellation', ko:'한밤 별자리'}, sub:{en:'Night sky, brass light', ko:'밤하늘, 황동빛'},
+    ink:'#EDE4CC', ink2:'#C9C0A6', ink3:'#9A927C',
+    tile1:'#1E2638', tile2:'#0E121B',
+    skin:'#E9D4B8', skinShade:'#C9AE8D', line:'#0B0806', hair:'#0A0C12', lip:'#B65A44', blush:'#C77A6A', eyeW:'#F7EEDD',
+    seal:'#BE3B28', sealT:'#F4E9D2', hl:'0.10', noiseRGB:[0.95,0.90,0.80], noiseOp:'0.09', hairRim:'#FFFFFF',
+    el:{ wood:{c:'#80B290', d:'#2E5440', w:'#2A4336'}, fire:{c:'#E27B5F', d:'#6A2C22', w:'#472B26'}, earth:{c:'#D6AA5E', d:'#6E5326', w:'#463720'}, metal:{c:'#B6C2D6', d:'#4C5668', w:'#2E3545'}, water:{c:'#78A8D6', d:'#2A527E', w:'#233A52'} }
+  },
+  lichen: {
+    id:'lichen', name:{en:'Jeju Lichen', ko:'제주 지의류'}, sub:{en:'Basalt teal, stone grey', ko:'돌담 청록, 회백'},
+    ink:'#1C2623', ink2:'#3B4744', ink3:'#66726E',
+    tile1:'#EEF1EA', tile2:'#CFD6CB',
+    skin:'#EFDFC8', skinShade:'#D5BFA2', line:'#1D2523', hair:'#1B2422', lip:'#9A4A3D', blush:'#CF8D80', eyeW:'#F8F4E9',
+    seal:'#A53A2B', sealT:'#F2F1E7', hl:'0.28', noiseRGB:[0.08,0.10,0.08], noiseOp:'0.12', hairRim:null,
+    el:{ wood:{c:'#3F7156', d:'#274534', w:'#C4D3C6'}, fire:{c:'#B04B36', d:'#6C2C20', w:'#E5CCC4'}, earth:{c:'#90753F', d:'#584829', w:'#DDD5BE'}, metal:{c:'#566873', d:'#33434C', w:'#CED6DA'}, water:{c:'#305C86', d:'#1C3A58', w:'#C2D4E4'} }
+  },
+  /* v0.4 — Minhwa · Hwatu: folk-painting scenes inside the medallion + hwatu-card frame */
+  minhwa: {
+    id:'minhwa', hwatu:true,
+    name:{en:'Minhwa · Hwatu', ko:'민화 · 화투'}, sub:{en:'Folk painting, hwatu card', ko:'민화 병풍, 화투패'},
+    ink:'#22120C', ink2:'#4A2A1E', ink3:'#7A5442',
+    tile1:'#F7EAC9', tile2:'#E6CD9C',
+    skin:'#F2DFC2', skinShade:'#D9BD96', line:'#2A150E', hair:'#1C120E', lip:'#A63A28', blush:'#D98A6E', eyeW:'#FCF5E6',
+    seal:'#B3261C', sealT:'#F7E9CB', hl:'0.26', noiseRGB:[0.12,0.08,0.04], noiseOp:'0.10', hairRim:null,
+    hwatu:{ crimson:'#8E1F16', gold:'#C89B3C', paper:'#FFF6DE' },
+    el:{ wood:{c:'#1F6B54', d:'#0F4033', w:'#CFE3D3'}, fire:{c:'#C0301F', d:'#7C1A11', w:'#F5D3BE'}, earth:{c:'#A9741B', d:'#66450D', w:'#F1DDB1'}, metal:{c:'#3F5069', d:'#1F2B3F', w:'#D9DFE9'}, water:{c:'#1D4F88', d:'#0E2A4F', w:'#C7DAED'} }
+  }
+};
+var THEME_IDS = ['hanji','midnight','lichen','minhwa'];
+
+var PART_KEYS = ['shape','forehead','jaw','eyes','brows','nose','mouth','hair','hairColor','skin','eyeColor','glasses','beard','mark','build','aura'];
+var PART_OPTIONS = {
+  shape:   ['oval','round','square','slender','angular','long'],
+  forehead:['wide','balanced','high','narrow'],
+  jaw:     ['soft','defined','square','pointed'],
+  eyes:    ['calm','bright','sharp','soft','narrow'],
+  brows:   ['soft','straight','strong','arched','thin'],
+  nose:    ['straight','round','long','short'],
+  mouth:   ['smile','calm','lips','firm','serene'],
+  hair:    ['crop','sidepart','flow','bob','long','bun','pony','wave','curly','coily','braids','fade','buzz','bald'],
+  hairColor:['ink','espresso','auburn','blonde','silver'],
+  skin:    ['porcelain','fair','olive','tan','amber','umber'],
+  eyeColor:['obsidian','umber','hazel','sage','slate'],
+  glasses: ['none','round','square'],
+  beard:   ['none','stubble','short','mustache'],
+  mark:    ['none','mole','browDot','freckles','dimples','blush'],
+  build:   ['slim','regular','broad'],
+  aura:    ['halo','rings','mist','sparkle']
+};
+var PART_LABELS = {
+  shape:   { oval:{en:'Oval',ko:'계란형'}, round:{en:'Round',ko:'둥근'}, square:{en:'Square',ko:'반듯한'}, slender:{en:'Slender',ko:'갸름한'}, angular:{en:'Angular',ko:'각진'}, long:{en:'Long',ko:'긴 얼굴'} },
+  forehead:{ wide:{en:'Wide',ko:'넓은'}, balanced:{en:'Balanced',ko:'고른'}, high:{en:'High',ko:'높은'}, narrow:{en:'Narrow',ko:'좁은'} },
+  jaw:     { soft:{en:'Soft',ko:'부드러운'}, defined:{en:'Defined',ko:'또렷한'}, square:{en:'Square',ko:'네모'}, pointed:{en:'Pointed',ko:'오므라든'} },
+  eyes:    { calm:{en:'Calm',ko:'고요한'}, bright:{en:'Bright',ko:'밝은'}, sharp:{en:'Sharp',ko:'날카로운'}, soft:{en:'Soft',ko:'부드러운'}, narrow:{en:'Narrow',ko:'가는'} },
+  brows:   { soft:{en:'Soft',ko:'부드러운'}, straight:{en:'Straight',ko:'곧은'}, strong:{en:'Strong',ko:'굵은'}, arched:{en:'Arched',ko:'아치형'}, thin:{en:'Thin',ko:'가는'} },
+  nose:    { straight:{en:'Straight',ko:'곧은'}, round:{en:'Round',ko:'둥근'}, long:{en:'Long',ko:'긴'}, short:{en:'Short',ko:'짧은'} },
+  mouth:   { smile:{en:'Smile',ko:'미소'}, calm:{en:'Calm',ko:'차분한'}, lips:{en:'Full lips',ko:'도톰한 입술'}, firm:{en:'Firm',ko:'단단한'}, serene:{en:'Serene',ko:'평온한'} },
+  hair:    { crop:{en:'Crop',ko:'짧은 머리'}, sidepart:{en:'Side part',ko:'옆 가르마'}, flow:{en:'Flow',ko:'흐르는 머리'}, bob:{en:'Bob',ko:'단발'}, long:{en:'Long',ko:'긴 머리'}, bun:{en:'Top bun',ko:'위로 묶은 상투'}, pony:{en:'Ponytail',ko:'뒤로 묶은 머리'}, wave:{en:'Wavy',ko:'웨이브'}, curly:{en:'Curly',ko:'곱슬'}, coily:{en:'Coily · Afro',ko:'아프로'}, braids:{en:'Braids',ko:'브레이드'}, fade:{en:'Short fade',ko:'숏 페이드'}, buzz:{en:'Buzz',ko:'짧게 깎은 머리'}, bald:{en:'Shaved',ko:'민머리'} },
+  hairColor:{ ink:{en:'Ink black',ko:'먹흑'}, espresso:{en:'Espresso',ko:'진갈색'}, auburn:{en:'Auburn',ko:'적갈색'}, blonde:{en:'Warm blonde',ko:'차분한 금발'}, silver:{en:'Silver',ko:'은발'} },
+  skin:    { porcelain:{en:'Porcelain',ko:'도자기빛'}, fair:{en:'Warm fair',ko:'따뜻한 밝음'}, olive:{en:'Golden olive',ko:'황금 올리브'}, tan:{en:'Honey tan',ko:'허니 탠'}, amber:{en:'Rich amber',ko:'깊은 앰버'}, umber:{en:'Deep umber',ko:'짙은 엄버'} },
+  eyeColor:{ obsidian:{en:'Obsidian',ko:'흑요석'}, umber:{en:'Umber',ko:'엄버'}, hazel:{en:'Hazel',ko:'헤이즐'}, sage:{en:'Sage',ko:'세이지'}, slate:{en:'Slate blue',ko:'슬레이트 블루'} },
+  glasses: { none:{en:'None',ko:'없음'}, round:{en:'Thin round',ko:'가는 원형'}, square:{en:'Classic square',ko:'클래식 사각'} },
+  beard:   { none:{en:'None',ko:'없음'}, stubble:{en:'Stubble',ko:'옅은 수염'}, short:{en:'Short beard',ko:'짧은 수염'}, mustache:{en:'Mustache',ko:'콧수염'} },
+  mark:    { none:{en:'None',ko:'없음'}, mole:{en:'Beauty mark',ko:'눈 아래 점'}, browDot:{en:'Brow dot',ko:'눈썹 위 점'}, freckles:{en:'Freckles',ko:'주근깨'}, dimples:{en:'Dimples',ko:'보조개'}, blush:{en:'Blush',ko:'홍조'} },
+  build:   { slim:{en:'Slim',ko:'홀쭉'}, regular:{en:'Regular',ko:'보통'}, broad:{en:'Broad',ko:'넓은 어깨'} },
+  aura:    { halo:{en:'Halo',ko:'고리'}, rings:{en:'Rings',ko:'쌍고리'}, mist:{en:'Mist',ko:'안개'}, sparkle:{en:'Starlight',ko:'별빛'} }
+};
+var ROW_LABELS = {
+  preset:{en:'Gender preset',ko:'성별 프리셋'}, shape:{en:'Face shape',ko:'얼굴형'}, forehead:{en:'Forehead',ko:'이마'}, jaw:{en:'Jawline',ko:'턱선'},
+  eyes:{en:'Eyes',ko:'눈'}, brows:{en:'Brows',ko:'눈썹'}, nose:{en:'Nose',ko:'코'}, mouth:{en:'Mouth',ko:'입'}, hair:{en:'Hair',ko:'머리'},
+  hairColor:{en:'Hair colour',ko:'머리색'}, skin:{en:'Skin tone',ko:'피부 톤'}, eyeColor:{en:'Eye colour',ko:'눈동자 색'}, glasses:{en:'Glasses',ko:'안경'}, beard:{en:'Beard',ko:'수염'},
+  mark:{en:'Mark',ko:'표식'}, build:{en:'Build',ko:'체형'}, aura:{en:'Aura',ko:'기색'}
+};
+var PRESET_LABELS = { any:{en:'Any',ko:'무관'}, male:{en:'Male',ko:'남'}, female:{en:'Female',ko:'여'} };
+
+var COURT = {
+  forehead: {
+    wide:    {en:'A broad forehead', ko:'넓은 이마에'},
+    balanced:{en:'A balanced forehead', ko:'고른 이마에'},
+    high:    {en:'A lofty forehead', ko:'높은 이마에'},
+    narrow:  {en:'A focused forehead', ko:'단정히 좁힌 이마에'}
+  },
+  brows: {
+    soft:    {en:'with soft brows — reads as a gentle first impression that invites people in.', ko:'부드러운 눈썹 — 사람을 먼저 반기는 온화한 첫인상의 결.'},
+    straight:{en:'with straight brows — reads as an even temper and an unhurried, clear mind.', ko:'곧은 눈썹 — 서두르지 않는 고른 마음과 맑은 생각의 결.'},
+    strong:  {en:'with bold brows — reads as quiet conviction that steadies a room.', ko:'굵은 눈썹 — 방 안을 단단히 잡아 주는 의지의 결.'},
+    arched:  {en:'with arched brows — reads as an expressive spark that catches ideas early.', ko:'도드라진 눈썹 — 좋은 생각을 일찍 낚아채는 표현의 결.'},
+    thin:    {en:'with fine brows — reads as a delicate eye for small details.', ko:'가는 눈썹 — 작은 결을 살피는 섬세한 눈의 결.'}
+  },
+  eyes: {
+    calm:  {en:'Calm, settled eyes', ko:'고요히 가라앉은 눈'},
+    bright:{en:'Bright, open eyes', ko:'반짝 열린 눈'},
+    sharp: {en:'Narrow, keen eyes', ko:'날카롭게 좁혀진 눈'},
+    soft:  {en:'Soft, kind eyes', ko:'부드러운 눈'},
+    narrow:{en:'Fine, steady eyes', ko:'가늘고 흔들림 없는 눈'}
+  },
+  nose: {
+    straight:{en:'with a straight nose — reads as a clear, level head that says what it means.', ko:'에 곧은 코 — 생각을 곧게 말로 옮기는 결.'},
+    round:   {en:'with a rounded nose — reads as an easy approachability that makes room for others.', ko:'에 둥근 코 — 사람을 편히 들이는 온기의 결.'},
+    long:    {en:'with a long nose — reads as a considered patience that looks further ahead.', ko:'에 긴 코 — 먼 곳을 내다보는 인내의 결.'},
+    short:   {en:'with a short, neat nose — reads as a light, practical sense that keeps things moving.', ko:'에 짧고 단정한 코 — 가볍게 풀어 가는 실용의 결.'}
+  },
+  jaw: {
+    soft:   {en:'A soft jawline', ko:'부드러운 턱선에'},
+    defined:{en:'A clean jawline', ko:'또렷한 턱선에'},
+    square: {en:'A square, grounded jaw', ko:'반듯한 네모 턱에'},
+    pointed:{en:'A tapered chin', ko:'오므라든 턱에'}
+  },
+  mouth: {
+    smile: {en:'with an easy smile — reads as warmth that opens doors before you knock.', ko:'미소 띤 입 — 노크하기 전에 문을 열어 주는 온기의 결.'},
+    calm:  {en:'with a composed mouth — reads as steady ground; few words, all kept.', ko:'다문 입 — 말은 적어도 지켜지는 단단한 땅의 결.'},
+    lips:  {en:'with a full, generous mouth — reads as warmth shared freely; people stay longer.', ko:'도톰한 입술 — 온기를 아낌없이 나누어 사람이 머무는 결.'},
+    firm:  {en:'with a firm mouth — reads as quiet resolve that finishes what it begins.', ko:'힘 있는 입 — 마음먹은 일을 끝까지 마무리하는 결.'},
+    serene:{en:'with a serene mouth — reads as an easy inner room that lets you breathe.', ko:'편안한 입 — 숨을 쉬게 하는 방 같은 안쪽의 여유.'}
+  }
+};
+function courtLines(parts, lang){
+  return {
+    upper: COURT.forehead[parts.forehead][lang] + ' ' + COURT.brows[parts.brows][lang],
+    middle: lang === 'ko' ? (COURT.eyes[parts.eyes].ko + COURT.nose[parts.nose].ko) : (COURT.eyes[parts.eyes].en + ' ' + COURT.nose[parts.nose].en),
+    lower: COURT.jaw[parts.jaw][lang] + ' ' + COURT.mouth[parts.mouth][lang]
+  };
+}
+
+/* ================================================================
+   1b. v0.4 — MBTI-style archetype titles: 5 elements × 3 courts × 4 aura modifiers = 60
+   ================================================================ */
+var COURT_IDS = ['upper','middle','lower'];
+var COURT_PARTS = { upper:['forehead','brows'], middle:['eyes','nose'], lower:['jaw','mouth'] };
+var COURT_NAMES = {
+  upper:{ en:'Upper Court', ko:'상정' },
+  middle:{ en:'Middle Court', ko:'중정' },
+  lower:{ en:'Lower Court', ko:'하정' }
+};
+/* Design weights (1–5) for how strongly an option speaks in its court. Used only to name
+   which court leads the portrait. Ties fall to the earlier court: upper → middle → lower. */
+var COURT_SCORE = {
+  forehead:{ wide:4, balanced:3, high:5, narrow:2 },
+  brows:   { soft:2, straight:3, strong:5, arched:4, thin:1 },
+  eyes:    { calm:3, bright:4, sharp:5, soft:2, narrow:3 },
+  nose:    { straight:4, round:3, long:5, short:2 },
+  jaw:     { soft:3, defined:4, square:5, pointed:2 },
+  mouth:   { smile:4, calm:3, lips:3, firm:5, serene:2 }
+};
+var COURT_AFFINITY = {
+  wood:{ upper:0.6, middle:0.2, lower:0.2 },
+  fire:{ upper:0.2, middle:0.6, lower:0.2 },
+  earth:{ upper:0.2, middle:0.2, lower:0.6 },
+  metal:{ upper:0.3, middle:0.5, lower:0.2 },
+  water:{ upper:0.6, middle:0.2, lower:0.2 }
+};
+/* 15 core roles: element × leading court. EN / KO names + one-line MBTI-style read. */
+var ROLES = {
+  wood: {
+    upper: { en:'Dawn Architect',  ko:'새벽의 설계자',
+      descEn:'Sketches the plan before sunrise — and the whole day quietly lines up to match.',
+      descKo:'해 뜨기 전에 밑그림을 그리면, 하루 전체가 그 계획대로 줄을 선다.' },
+    middle:{ en:'Trellis Guide',   ko:'시렁의 길잡이',
+      descEn:'The quiet frame that lets everyone around you grow in their own direction.',
+      descKo:'곁의 사람들이 제 방향으로 자라도록 받쳐 주는 조용한 시렁.' },
+    lower: { en:'Root Artisan',    ko:'뿌리의 장인',
+      descEn:'Plants slow, steady work and trusts the roots more than the applause.',
+      descKo:'느리지만 단단한 일을 심고, 박수보다 뿌리를 믿는다.' }
+  },
+  fire: {
+    upper: { en:'Ember Dreamer',    ko:'불씨의 몽상가',
+      descEn:'Lights the first spark in the group chat and dreams the plan out loud.',
+      descKo:'단톡방에 첫 불씨를 지피고, 계획을 소리 내어 꿈꾼다.' },
+    middle:{ en:'Lantern Mediator', ko:'등불의 조율자',
+      descEn:'Warms the room first, then finds the words that let everyone nod along.',
+      descKo:'방의 온기를 먼저 올리고, 다들 고개 끄덕일 말을 찾아 준다.' },
+    lower: { en:'Hearth Storyteller', ko:'화로의 이야기꾼',
+      descEn:'Turns one small evening into a story people retell for years.',
+      descKo:'작은 저녁 한 번을 몇 해고 회자될 이야기로 만든다.' }
+  },
+  earth: {
+    upper: { en:'Ridge Surveyor', ko:'능선의 측량가',
+      descEn:'Sees the long road in calm measures and never rushes the turning.',
+      descKo:'먼 길을 차분한 눈금으로 재고, 갈림길에서 서두르지 않는다.' },
+    middle:{ en:'Well Companion',  ko:'샘가의 벗',
+      descEn:'Steady company that makes a hard day feel shared and lighter.',
+      descKo:'힘든 하루가 나눠진 것처럼 가벼워지는, 묵직한 곁.' },
+    lower: { en:'Steady Keeper',   ko:'굳건한 정원사',
+      descEn:'Tends the same garden year after year — and it quietly becomes a forest.',
+      descKo:'같은 정원을 몇 해고 가꿔, 어느새 작은 숲으로 만든다.' }
+  },
+  metal: {
+    upper: { en:'Silver Scholar', ko:'은빛의 학자',
+      descEn:'Sorts the noisy details into clean lines the mind can breathe in.',
+      descKo:'어지러운 디테일을 맑은 선으로 정리해 머리를 쉬게 한다.' },
+    middle:{ en:'Clear Arbiter',  ko:'맑은 감식가',
+      descEn:'Sees what a thing really is — and says so kindly, once, and it lands.',
+      descKo:'본질을 꿰뚫어 보고, 한 번 다정하게 말하면 그대로 남는다.' },
+    lower: { en:'Anvil Warden',   ko:'모루의 수호자',
+      descEn:'Keeps the standard when nobody is watching; finishes what others abandon.',
+      descKo:'아무도 안 볼 때도 기준을 지키고, 남이 놓은 일을 끝맺는다.' }
+  },
+  water: {
+    upper: { en:'Quiet Thinker', ko:'고요한 사유자',
+      descEn:'Stares at the ceiling until an idea quietly arrives, then offers it softly.',
+      descKo:'천장을 한참 바라보다 찾아온 생각을 조용히 내어놓는다.' },
+    middle:{ en:'Tide Listener', ko:'물결의 경청자',
+      descEn:'Hears what is not said and answers it before you ask.',
+      descKo:'하지 않은 말까지 듣고, 묻기 전에 먼저 답한다.' },
+    lower: { en:'Deep Ferryman', ko:'심연의 뱃사공',
+      descEn:'Carries people across rough water without making it about himself.',
+      descKo:'거친 물결도 자기 이야기로 만들지 않고 건네 준다.' }
+  }
+};
+/* 4 aura modifiers (one per gichaek / aura part) */
+var AURA_IDS = ['halo','rings','sparkle','mist'];
+var AURA_MODS = {
+  halo:   { en:'Warm',     ko:'따뜻한' },
+  rings:  { en:'Luminous', ko:'빛나는' },
+  sparkle:{ en:'Restless', ko:'들뜬' },
+  mist:   { en:'Deep',     ko:'깊은' }
+};
+function courtScores(parts, element){
+  var aff = COURT_AFFINITY[element] || { upper:0, middle:0, lower:0 }, out = {};
+  COURT_IDS.forEach(function(c){
+    var s = 0;
+    COURT_PARTS[c].forEach(function(k){ s += (COURT_SCORE[k] && COURT_SCORE[k][parts[k]]) || 0; });
+    out[c] = s + (aff[c] || 0);
+  });
+  return out;
+}
+function dominantCourt(parts, element){
+  var sc = courtScores(parts, element), best = 'upper';
+  for (var i = 1; i < COURT_IDS.length; i++){
+    var c = COURT_IDS[i];
+    if (sc[c] > sc[best] + 1e-9) best = c;
+  }
+  return best;
+}
+function archetypeOf(st){
+  var el = st.element, parts = st.parts || {};
+  var court = dominantCourt(parts, el);
+  var auraId = (AURA_MODS[parts.aura]) ? parts.aura : 'halo';
+  var role = ROLES[el][court], mod = AURA_MODS[auraId];
+  var elIdx = ELEMENT_IDS.indexOf(el), cIdx = COURT_IDS.indexOf(court), aIdx = AURA_IDS.indexOf(auraId);
+  var index = elIdx * 12 + cIdx * 4 + aIdx + 1;
+  return {
+    element: el, court: court, aura: auraId, index: index, total: 60,
+    roleEn: role.en, roleKo: role.ko, modEn: mod.en, modKo: mod.ko,
+    titleEn: 'The ' + mod.en + ' ' + role.en,
+    titleKo: mod.ko + ' ' + role.ko,
+    descEn: role.descEn, descKo: role.descKo
+  };
+}
+
+/* ================================================================
+   1c. v0.4 — Today's K-Mood: generic K-culture vibes (no brands, no real people)
+   ================================================================ */
+var KMOOD = {
+  wood: {
+    matchEn:'Iced matcha · Dawn Han River walk · Indie leader energy',
+    matchKo:'말차 라떼 · 새벽 한강 산책 · 인디 밴드 리더상',
+    avoidEn:'Unanswered group chats · Rushed lukewarm coffee',
+    avoidKo:'답장 없는 단톡방 · 급하게 마신 미지근한 커피'
+  },
+  fire: {
+    matchEn:'Fiery stir-fry ramyeon · Midnight noraebang · Main dancer spark',
+    matchKo:'매운 볶음면 · 심야 노래방 · 센터 댄서 바이브',
+    avoidEn:'Flat soda · Awkward elevator silence',
+    avoidKo:'김 빠진 탄산 · 침묵이 길어진 엘리베이터'
+  },
+  earth: {
+    matchEn:'Hot kimchi stew & rice · Ceramic/knitting night · Reliable eldest vibe',
+    matchKo:'뜨끈한 김치찌개 · 도자기/뜨개질 밤 · 든든한 맏이 바이브',
+    avoidEn:'No-plan spontaneous trips · 3% phone battery',
+    avoidKo:'계획 없는 번개 여행 · 배터리 3%'
+  },
+  metal: {
+    matchEn:'Iced Americano in winter · Crisp desk notes · Chic rapper aura',
+    matchKo:'얼죽아 · 칼각 노트 정리 · 시크한 랩 포지션상',
+    avoidEn:'99+ unread notifications · Crooked picture frames',
+    avoidKo:'안 읽음 99+ 알림 · 삐뚤어진 액자'
+  },
+  water: {
+    matchEn:'Rainy-day savory pancake · Late-night radio · Dreamy vocal mood',
+    matchKo:'비 오는 날 파전 · 심야 라디오 · 몽환적 보컬 바이브',
+    avoidEn:'Noon queues in harsh sun · Harsh fluorescent lights',
+    avoidKo:'땡볕 줄 서기 · 눈 시린 형광등'
+  }
+};
+function kmoodOf(st){
+  var k = KMOOD[st.element] || KMOOD.wood, ko = st.lang === 'ko';
+  return { match: ko ? k.matchKo : k.matchEn, avoid: ko ? k.avoidKo : k.avoidEn };
+}
+
+var UI = {
+  en: {
+    docTitle:'ORETHUM — Five Element Face Studio',
+    brandSub:'Five Element Face Studio · working title',
+    eyebrow:'ORETHUM · Five Element Face Studio',
+    h1:'A portrait of your elements.',
+    lede:'Compose a hanji-and-ink profile portrait from the five elements and the Three Courts — meet your MBTI-style archetype title, then download it at full size. No photo upload, no account: everything stays in this browser.',
+    mock:'Mockup v0.4 · working title',
+    tabSquare:'Portrait · 1:1', tabCard:'Share card · 4:5',
+    expSquare:'Download 1:1 PNG', expCard:'Download 4:5 card', save:'Save to gallery', saveDone:'Saved',
+    sec1:'Your element', elHint:'Pick the element that sets the palette, typeface and harmonious features.',
+    gen:'Generate New', genSub:'One tap: a new element and a harmonious face.',
+    sec2:'Three Courts', elCardEyebrow:'Element card',
+    archEyebrow:'Archetype title · 5 elements × 3 courts × 4 auras = 60',
+    archCombo:'{i} / 60 combinations',
+    kmoodEyebrow:'Today’s K-Mood', kmYes:'✓ Match', kmNo:'× Avoid', kmoodKicker:'TODAY’S K-MOOD',
+    rarityEyebrow:'Archetype rarity', rarityFreqLabel:'Estimated frequency',
+    rarityNote:'Calculated from design weights — not live user data.',
+    court1:'Upper Court · Forehead & Brows', court2:'Middle Court · Eyes & Nose', court3:'Lower Court · Jaw & Mouth',
+    readsNote:'ORETHUM · For self-expression & design, not predictive advice.',
+    sec3:'Style & seal', themeLabel:'Theme', sealLabel:'Red seal · 1–2 chars',
+    sealHint:'Initials, a word, or one of 木 火 土 金 水. Leave empty to use the element character.',
+    sec4:'Fine-tune the face', sec5:'My gallery',
+    galCount:'{n} / 5 saved on this device',
+    galEmpty:'Nothing saved yet. Press “Save to gallery” and up to five portraits stay here, on this device only.',
+    galRemove:'Remove',
+    footK1:'Privacy by design', footK2:'Naming · working note',
+    footPrivacy:'0-PII · No photo upload · No account · No network requests — nothing leaves this device.',
+    footRarity:'Rarity badges are theoretical estimates computed from the design weights — not live user statistics.',
+    footDisc:'A design toy for self-expression — not fortune-telling, medical, employment, or legal advice, and not affiliated with any real person or celebrity.',
+    footNaming:'Launch naming note (working title only) — global shortlist: OHAENG · FIVE COURTS · ORETHUM ELEMENTS.',
+    toastSaved:'Saved to gallery', toastFull:'Gallery is full (5) — remove one first', toastPng:'PNG saved', toastRemoved:'Removed from gallery', toastLoading:'Rendering PNG…',
+    capSeal:'Red seal', captionName:'{n} · {k}', elSub:{wood:'Growth · Vision', fire:'Expression · Warmth', earth:'Steadiness · Trust', metal:'Clarity · Principle', water:'Insight · Flow'},
+    cardKicker:'ORETHUM  ·  FIVE ELEMENT FACE STUDIO', cardFoot:'ORETHUM · For self-expression & design, not predictive advice.',
+    cardK:['UPPER COURT','MIDDLE COURT','LOWER COURT'], cardK2:['Forehead & brows','Eyes & nose','Jaw & mouth']
+  },
+  ko: {
+    docTitle:'ORETHUM — 오행 프사 스튜디오 (가칭)',
+    brandSub:'오행 프사 스튜디오 · 가칭',
+    eyebrow:'ORETHUM · 오행 · 삼정 프사 스튜디오',
+    h1:'오행으로 빚는, 나의 얼굴.',
+    lede:'오행형 다섯 가지와 삼정(三停)으로 수묵·한지 프사를 직접 조합하고, MBTI식 아키타입 타이틀을 확인한 뒤 원본 크기로 내려받으세요. 사진 업로드도, 가입도 없습니다 — 모든 조합과 저장은 이 브라우저 안에만 남습니다.',
+    mock:'목업 v0.4 · 가칭',
+    tabSquare:'프사 · 1:1', tabCard:'공유 카드 · 4:5',
+    expSquare:'1:1 PNG 저장', expCard:'4:5 카드 저장', save:'갤러리에 저장', saveDone:'저장됨',
+    sec1:'오행형', elHint:'색과 서체, 어울리는 이목구비를 정하는 오행을 고르세요.',
+    gen:'새로 만들기', genSub:'한 번에 — 새 오행형과 어울리는 얼굴을 짓습니다.',
+    sec2:'삼정(三停) 읽기', elCardEyebrow:'오행 카드',
+    archEyebrow:'아키타입 타이틀 · 오행 5 × 삼정 3 × 기색 4 = 60조합',
+    archCombo:'{i} / 60 조합',
+    kmoodEyebrow:'요즘 결 매칭', kmYes:'✓ 찰떡', kmNo:'× 피할 것', kmoodKicker:'요즘 결 매칭 · TODAY’S K-MOOD',
+    rarityEyebrow:'관상 조합 희소도', rarityFreqLabel:'이론적 출현 빈도',
+    rarityNote:'디자인 조합 가중치로 계산한 이론값이며 실제 사용자 통계는 아닙니다.',
+    court1:'상정 · 이마와 눈썹', court2:'중정 · 눈과 코', court3:'하정 · 턱과 입',
+    readsNote:'ORETHUM · 자기표현과 디자인을 위한 것 — 예측·점술 조언이 아닙니다.',
+    sec3:'테마와 낙관', themeLabel:'테마', sealLabel:'붉은 낙관 · 1~2글자',
+    sealHint:'이니셜, 단어, 또는 木 火 土 金 水. 비우면 오행 글자가 찍힙니다.',
+    sec4:'파츠 조정', sec5:'내 갤러리',
+    galCount:'이 기기에 {n} / 5 저장됨',
+    galEmpty:'아직 저장한 프사가 없습니다. ‘갤러리에 저장’을 누르면 다섯 개까지 이 기기에만 남습니다.',
+    galRemove:'삭제',
+    footK1:'처음부터 프라이버시', footK2:'네이밍 · 가칭 메모',
+    footPrivacy:'0-PII · 사진 업로드 없음 · 가입 없음 · 외부 요청 없음 — 어떤 데이터도 기기를 떠나지 않습니다.',
+    footRarity:'희소도 배지는 디자인 조합 가중치로 계산한 이론값이며, 실제 사용자 통계가 아닙니다.',
+    footDisc:'자기표현을 위한 디자인 도구이며, 점술·의료·채용·법률 조언이 아닙니다. 실존 인물·연예인과 무관합니다.',
+    footNaming:'해외 출시용 가칭 메모 — 후보: OHAENG(오행) · FIVE COURTS · ORETHUM ELEMENTS.',
+    toastSaved:'갤러리에 저장했습니다', toastFull:'갤러리가 가득 찼습니다(5개) — 하나를 지우세요', toastPng:'PNG를 저장했습니다', toastRemoved:'갤러리에서 지웠습니다', toastLoading:'PNG를 그리고 있습니다…',
+    capSeal:'붉은 낙관', captionName:'{n} · {k}',
+    elSub:{wood:'성장 · 기획', fire:'표현 · 온기', earth:'안정 · 신뢰', metal:'결단 · 정돈', water:'지혜 · 흐름'},
+    cardKicker:'ORETHUM  ·  오행 프사 스튜디오', cardFoot:'ORETHUM · 자기표현과 디자인을 위한 것 — 예측·조언이 아닙니다.',
+    cardK:['상정','중정','하정'], cardK2:['이마와 눈썹','눈과 코','턱과 입']
+  }
+};
+function t(key){
+  var d = UI[state.lang] || UI.en;
+  return (d[key] != null) ? d[key] : UI.en[key];
+}
+function lbl(obj){ return obj ? (obj[state.lang] || obj.en) : ''; }
+
+/* ================================================================
+   2. harmony weights & presets
+   ================================================================ */
+var HARMONY = {
+  shape: {
+    wood:{oval:3, round:1, square:1, slender:4, angular:1, long:3}, fire:{oval:3, round:3, square:1, slender:2, angular:2, long:1},
+    earth:{oval:2, round:3, square:4, slender:1, angular:1, long:1}, metal:{oval:2, round:1, square:4, slender:1, angular:3, long:1}, water:{oval:3, round:3, square:1, slender:2, angular:1, long:2} },
+  forehead: {
+    wood:{wide:4, balanced:2, high:3, narrow:1}, fire:{wide:2, balanced:2, high:3, narrow:3}, earth:{wide:3, balanced:4, high:1, narrow:1}, metal:{wide:3, balanced:3, high:2, narrow:1}, water:{wide:2, balanced:3, high:3, narrow:2} },
+  jaw: {
+    wood:{soft:3, defined:2, square:1, pointed:3}, fire:{soft:3, defined:1, square:1, pointed:4}, earth:{soft:3, defined:2, square:4, pointed:1}, metal:{soft:1, defined:4, square:3, pointed:1}, water:{soft:4, defined:2, square:1, pointed:2} },
+  eyes: {
+    wood:{calm:3, bright:3, sharp:2, soft:2, narrow:1}, fire:{calm:1, bright:4, sharp:3, soft:2, narrow:1}, earth:{calm:4, bright:1, sharp:1, soft:3, narrow:1}, metal:{calm:3, bright:1, sharp:4, soft:1, narrow:2}, water:{calm:3, bright:1, sharp:1, soft:4, narrow:2} },
+  brows: {
+    wood:{soft:2, straight:3, strong:1, arched:3, thin:2}, fire:{soft:1, straight:1, strong:3, arched:4, thin:1}, earth:{soft:2, straight:3, strong:4, arched:1, thin:1}, metal:{soft:1, straight:3, strong:4, arched:2, thin:1}, water:{soft:4, straight:2, strong:1, arched:1, thin:3} },
+  nose: {
+    wood:{straight:3, round:2, long:4, short:1}, fire:{straight:2, round:3, long:2, short:2}, earth:{straight:2, round:4, long:1, short:2}, metal:{straight:4, round:2, long:2, short:1}, water:{straight:2, round:3, long:2, short:2} },
+  mouth: {
+    wood:{smile:3, calm:2, lips:1, firm:1, serene:3}, fire:{smile:4, calm:1, lips:3, firm:1, serene:1}, earth:{smile:2, calm:3, lips:1, firm:3, serene:2}, metal:{smile:1, calm:3, lips:1, firm:4, serene:1}, water:{smile:2, calm:3, lips:1, firm:1, serene:4} },
+  hair: {
+    wood:{crop:2, sidepart:3, flow:3, bob:1, long:2, bun:1, pony:2, wave:2, curly:2, coily:1.5, braids:1.5, fade:2, buzz:1.5, bald:1},
+    fire:{crop:2, sidepart:1, flow:1, bob:2, long:1, bun:3, pony:3, wave:3, curly:2.5, coily:2, braids:2, fade:1.5, buzz:0.6, bald:0.4},
+    earth:{crop:3, sidepart:2, flow:2, bob:2, long:1, bun:3, pony:1, wave:1, curly:2, coily:2.5, braids:2.5, fade:2.5, buzz:1.4, bald:1.2},
+    metal:{crop:3, sidepart:4, flow:2, bob:2, long:1, bun:1, pony:1, wave:1, curly:1.2, coily:1.2, braids:1, fade:3, buzz:2.4, bald:2},
+    water:{crop:1, sidepart:1, flow:3, bob:2, long:3, bun:1, pony:2, wave:3, curly:2.4, coily:1.6, braids:1.6, fade:1, buzz:0.6, bald:0.6} },
+  hairColor: {
+    wood:{ink:3, espresso:3, auburn:2, blonde:1.2, silver:0.5}, fire:{ink:2.5, espresso:2.5, auburn:3, blonde:2, silver:0.6},
+    earth:{ink:3, espresso:3.4, auburn:1.6, blonde:1.2, silver:0.8}, metal:{ink:3, espresso:2, auburn:1.2, blonde:1.6, silver:2},
+    water:{ink:2.6, espresso:2.6, auburn:1.8, blonde:1.8, silver:1.4} },
+  skin: {
+    wood:{porcelain:3, fair:3, olive:2, tan:1.5, amber:1.2, umber:1}, fire:{porcelain:2, fair:3, olive:3, tan:2, amber:1.6, umber:1.2},
+    earth:{porcelain:1.5, fair:2, olive:3, tan:3, amber:2.4, umber:2}, metal:{porcelain:3, fair:3, olive:2, tan:1.2, amber:1, umber:1},
+    water:{porcelain:2, fair:2.5, olive:2.5, tan:2.2, amber:1.8, umber:1.5} },
+  eyeColor: {
+    wood:{obsidian:3, umber:3, hazel:2, sage:2, slate:1.2}, fire:{obsidian:2, umber:2.5, hazel:3, sage:1.6, slate:1.4},
+    earth:{obsidian:2.5, umber:3.4, hazel:2.4, sage:1.2, slate:1}, metal:{obsidian:3, umber:1.6, hazel:1.4, sage:1.6, slate:3},
+    water:{obsidian:2, umber:1.8, hazel:1.6, sage:2.6, slate:3} },
+  glasses: {
+    wood:{none:5, round:1.6, square:1}, fire:{none:5, round:1.4, square:1.2}, earth:{none:4.5, round:1.2, square:1.8},
+    metal:{none:4, round:1.8, square:1.8}, water:{none:5, round:1.8, square:0.8} },
+  beard: {
+    wood:{none:6, stubble:1.4, short:0.8, mustache:0.5}, fire:{none:6, stubble:1.6, short:1, mustache:0.8}, earth:{none:5, stubble:2, short:1.8, mustache:0.8},
+    metal:{none:5.5, stubble:1.4, short:1.4, mustache:0.6}, water:{none:6, stubble:1.6, short:0.8, mustache:0.6} },
+  mark: {
+    wood:{none:4, mole:2, browDot:1, freckles:2, dimples:1.5, blush:1}, fire:{none:3, mole:2, browDot:1, freckles:2, dimples:2, blush:4}, earth:{none:4, mole:2, browDot:1, freckles:3, dimples:1.5, blush:1}, metal:{none:5, mole:2, browDot:2, freckles:1, dimples:1, blush:1}, water:{none:3, mole:3, browDot:2, freckles:1, dimples:1.5, blush:2} },
+  build: {
+    wood:{slim:4, regular:3, broad:1}, fire:{slim:3, regular:4, broad:2}, earth:{slim:1, regular:4, broad:4}, metal:{slim:1, regular:3, broad:4}, water:{slim:3, regular:4, broad:2} },
+  aura: {
+    wood:{halo:4, rings:2, mist:1, sparkle:3}, fire:{halo:3, rings:3, mist:1, sparkle:4}, earth:{halo:4, rings:4, mist:2, sparkle:1}, metal:{halo:3, rings:4, mist:1, sparkle:2}, water:{halo:3, rings:2, mist:4, sparkle:1} }
+};
+var PRESET_BIAS = {
+  male: {
+    hair:{crop:3, sidepart:2.6, buzz:1.8, fade:3, flow:1.4, curly:1.2, coily:1.2, braids:0.8, bob:0.12, long:0.12, bun:0.1, pony:0.12, wave:0.35, bald:1.4},
+    jaw:{square:1.8, defined:1.6, soft:0.7, pointed:0.5},
+    brows:{strong:1.8, straight:1.5, arched:0.8, soft:0.6, thin:0.4},
+    eyes:{sharp:1.2, calm:1.2, soft:0.7, bright:0.9, narrow:1.1},
+    mouth:{firm:1.4, calm:1.3, smile:1, lips:0.4, serene:0.8},
+    beard:{none:3, stubble:2.4, short:2, mustache:1.4},
+    build:{broad:1.9, regular:1.4, slim:0.5}
+  },
+  female: {
+    hair:{bob:1.8, long:1.8, bun:1.4, pony:1.8, wave:1.8, curly:1.6, coily:1.5, braids:1.8, flow:1.1, sidepart:0.9, crop:0.25, fade:0.15, buzz:0.05, bald:0.04},
+    jaw:{soft:1.8, pointed:1.6, defined:0.8, square:0.4},
+    brows:{soft:1.6, arched:1.5, thin:1.4, straight:0.9, strong:0.4},
+    eyes:{soft:1.4, bright:1.3, calm:1.1, sharp:0.8, narrow:0.7},
+    mouth:{smile:1.5, lips:1.6, serene:1.2, calm:0.8, firm:0.5},
+    beard:{none:40, stubble:0.02, short:0.01, mustache:0.01},
+    build:{slim:1.7, regular:1.5, broad:0.4}
+  }
+};
+
+/* ================================================================
+   2b. theoretical archetype rarity (design weights only — no live stats)
+   ================================================================ */
+var RARITY_PARTS = ['shape','forehead','jaw','eyes','brows','nose','mouth','hair','mark'];
+var RARITY_TIERS = [
+  { key:'everyday', maxZ:-0.55, en:'Everyday Classic', ko:'친근한 결', shortEn:'Classic', shortKo:'친근',
+    descEn:'A familiar, well-loved balance — the kind of face that feels at home anywhere.',
+    descKo:'어디서나 편안하게 만나는, 익숙하고 반가운 균형.' },
+  { key:'uncommon', maxZ:0.50, en:'Uncommon Balance', ko:'드문 결', shortEn:'Uncommon', shortKo:'드문',
+    descEn:'A considered mix that turns up less often than the everyday classics.',
+    descKo:'흔한 얼굴은 아니지만, 한 번 보면 기억에 남는 균형.' },
+  { key:'rare', maxZ:1.65, en:'Rare Harmony', ko:'희귀한 결', shortEn:'Rare', shortKo:'희귀',
+    descEn:'A rarer alignment of features — several less-common notes landing together.',
+    descKo:'여러 결이 고르게 맞아떨어진, 좀처럼 보기 드문 조합.' },
+  { key:'signature', maxZ:Infinity, en:'Signature One', ko:'독특한 결', shortEn:'Signature', shortKo:'독특',
+    descEn:'A singular combination near the far edge of the design weights.',
+    descKo:'디자인 가능성의 가장자리에 선, 독특한 조합.' }
+];
+function partLogStats(weights){
+  var ks = Object.keys(weights), tot = 0, i, mu = 0, va = 0;
+  for (i = 0; i < ks.length; i++) tot += weights[ks[i]];
+  for (i = 0; i < ks.length; i++){
+    var p = weights[ks[i]] / tot, l = Math.log(p);
+    mu += p * l; va += p * l * l;
+  }
+  return { tot:tot, mu:mu, va:va - mu*mu };
+}
+var RARITY_STATS = {};
+ELEMENT_IDS.forEach(function(el){
+  var mu = Math.log(1/5), va = 0;
+  RARITY_PARTS.forEach(function(k){
+    var st = partLogStats(HARMONY[k][el]);
+    mu += st.mu; va += st.va;
+  });
+  RARITY_STATS[el] = { mu:mu, sd:Math.sqrt(va) || 1 };
+});
+function niceRarityN(n){
+  if (n < 100) return Math.max(15, Math.round(n/5)*5);
+  if (n < 1000) return Math.round(n/10)*10;
+  if (n < 10000) return Math.round(n/50)*50;
+  return Math.round(n/100)*100;
+}
+function fmtNum(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function fmtPct(p){
+  if (p >= 1) return (Math.round(p*10)/10).toFixed(1);
+  if (p >= 0.1) return p.toFixed(2);
+  return p.toFixed(3);
+}
+function rarityOf(st){
+  var el = st.element, parts = st.parts, stat = RARITY_STATS[el] || RARITY_STATS.wood;
+  var lp = Math.log(1/5), i, k, w, o, tot;
+  for (i = 0; i < RARITY_PARTS.length; i++){
+    k = RARITY_PARTS[i]; w = HARMONY[k][el]; o = parts[k];
+    tot = 0;
+    Object.keys(w).forEach(function(x){ tot += w[x]; });
+    lp += Math.log((w[o] != null ? w[o] : 1) / tot);
+  }
+  // z > 0 = rarer than the average archetype under the design weights
+  var z = (stat.mu - lp) / stat.sd;
+  var zc = Math.max(-4, Math.min(4, z));
+  var tier = RARITY_TIERS[RARITY_TIERS.length - 1];
+  for (i = 0; i < RARITY_TIERS.length; i++){
+    if (z < RARITY_TIERS[i].maxZ){ tier = RARITY_TIERS[i]; break; }
+  }
+  // Normalised frequency index (1 in N): the median archetype reads ~1 in 400;
+  // each +1σ of rarity multiplies N by e^0.8 (~2.2). Not live user data.
+  var n = niceRarityN(400 * Math.exp(0.8 * zc));
+  return { z: Math.round(z*100)/100, n:n, pct:100/n, tier:tier.key,
+    tierEn:tier.en, tierKo:tier.ko, shortEn:tier.shortEn, shortKo:tier.shortKo,
+    descEn:tier.descEn, descKo:tier.descKo, def:tier };
+}
+function rarityText(r, lang){
+  if (lang === 'ko') return r.tierKo + ' · 약 ' + fmtNum(r.n) + '명 중 1명꼴';
+  return r.tierEn + ' · ~1 in ' + fmtNum(r.n);
+}
+
+function pickWeighted(rng, w){
+  var keys = Object.keys(w), total = 0, i, x;
+  for (i = 0; i < keys.length; i++) total += w[keys[i]];
+  x = rng() * total;
+  for (i = 0; i < keys.length; i++) { x -= w[keys[i]]; if (x <= 0) return keys[i]; }
+  return keys[keys.length - 1];
+}
+function harmonize(element, preset, rng){
+  rng = rng || Math.random;
+  var parts = {};
+  PART_KEYS.forEach(function(k){
+    var w = {}, src = HARMONY[k][element], b = PRESET_BIAS[preset] && PRESET_BIAS[preset][k];
+    Object.keys(src).forEach(function(o){ w[o] = src[o] * (b && b[o] != null ? b[o] : 1); });
+    parts[k] = pickWeighted(rng, w);
+  });
+  return parts;
+}
+
+/* ================================================================
+   3. geometry + SVG face engine (400 × 400 tile) — v0.2 ink editorial
+   ================================================================ */
+function xy(x, y){ return n1(x) + ',' + n1(y); }
+
+var SHAPES = {
+  oval:   {chinY:288, H:180, hw:59, jw:42, cw:33},
+  round:  {chinY:286, H:176, hw:65, jw:51, cw:43},
+  square: {chinY:290, H:181, hw:61, jw:52, cw:45},
+  slender:{chinY:290, H:177, hw:54, jw:38, cw:31},
+  angular:{chinY:292, H:180, hw:62, jw:42, cw:29},
+  long:   {chinY:294, H:187, hw:56, jw:39, cw:30}
+};
+var JAW_MOD  = { soft:{jw:1.0, chin:1.06}, defined:{jw:0.94, chin:0.87}, square:{jw:1.06, chin:1.0}, pointed:{jw:0.86, chin:0.66} };
+var FORE_MOD = { wide:{hl:-7, temple:1.04}, balanced:{hl:0, temple:1.0}, high:{hl:-15, temple:1.0}, narrow:{hl:9, temple:0.94} };
+
+var SKIN_TONES = {
+  porcelain:{base:'#F6E6CF', shade:'#E2C8AA', deep:'#C6A786', hl:'#FFF9EF', lip:'#B25A46', lipD:'#93463A', lipL:'#C97F6C', blush:'#E0937F', freckle:'#C69A74'},
+  fair:     {base:'#F0D5B6', shade:'#D9B58F', deep:'#BE9772', hl:'#FBEFDC', lip:'#A9523E', lipD:'#8A3F30', lipL:'#C07260', blush:'#D48C76', freckle:'#B5825A'},
+  olive:    {base:'#DDB07E', shade:'#C18F5A', deep:'#A17341', hl:'#F1D3A8', lip:'#9C4A39', lipD:'#7E392D', lipL:'#B56852', blush:'#C57C60', freckle:'#9A6B40'},
+  tan:      {base:'#C48D5B', shade:'#A67040', deep:'#86552C', hl:'#DCB084', lip:'#8B3E2F', lipD:'#6E2F25', lipL:'#A55A44', blush:'#AC6A4D', freckle:'#7C4E2A'},
+  amber:    {base:'#9E6B42', shade:'#7F512C', deep:'#603A1D', hl:'#BD8D61', lip:'#723128', lipD:'#5A2620', lipL:'#8C4B3B', blush:'#92503A', freckle:'#5C381D'},
+  umber:    {base:'#6C4930', shade:'#53341F', deep:'#382012', hl:'#8D6545', lip:'#5C2921', lipD:'#481F1A', lipL:'#783C30', blush:'#7A412D', freckle:'#402716'}
+};
+var HAIR_COLORS = {
+  ink:     {c:'#231C16', hl:'#51463C', brow:'#1D1712'},
+  espresso:{c:'#3A2416', hl:'#6E4A30', brow:'#2A1A10'},
+  auburn:  {c:'#6B3320', hl:'#9E5839', brow:'#4E2416'},
+  blonde:  {c:'#C39A56', hl:'#E8CB8B', brow:'#7C5E34'},
+  silver:  {c:'#A7A49C', hl:'#E4E1D8', brow:'#68645C'}
+};
+var EYE_COLORS = {
+  obsidian:{i:'#1F1A17', ring:'#0F0C0A', light:'#4A3F38'},
+  umber:   {i:'#4B2F1E', ring:'#2A1A10', light:'#7A5136'},
+  hazel:   {i:'#7C5A2C', ring:'#4A3417', light:'#A9834A'},
+  sage:    {i:'#506B53', ring:'#2F4534', light:'#7A967C'},
+  slate:   {i:'#3D5A78', ring:'#24384F', light:'#6284A6'}
+};
+
+function geomOf(p){
+  var sh = SHAPES[p.shape] || SHAPES.oval, jm = JAW_MOD[p.jaw] || JAW_MOD.soft, fm = FORE_MOD[p.forehead] || FORE_MOD.balanced;
+  var chinY = sh.chinY, H = sh.H, top = chinY - H;
+  var hw = sh.hw * fm.temple, jw = sh.jw * jm.jw, cw = sh.cw * jm.chin;
+  return { cx:200, chinY:chinY, top:top, H:H, hw:hw, jw:jw, cw:cw,
+    eyeY:chinY - H*0.495, browY:chinY - H*0.495 - H*0.115, noseBase:chinY - H*0.31, mouthY:chinY - H*0.205,
+    hl:top + H*0.238 + fm.hl, sp:hw*0.45, ew:hw*0.245,
+    ckY:top + H*0.42, jY:top + H*0.74 };
+}
+function faceD(g){
+  var cx=g.cx, top=g.top, hw=g.hw, jw=g.jw, cw=g.cw, chinY=g.chinY, H=g.H, ckY=g.ckY, jY=g.jY;
+  return 'M' + xy(cx, top)
+    + ' C' + xy(cx+hw*0.56, top) + ' ' + xy(cx+hw, top+H*0.13) + ' ' + xy(cx+hw, ckY)
+    + ' C' + xy(cx+hw, ckY+H*0.14) + ' ' + xy(cx+jw+(hw-jw)*0.34, jY-H*0.07) + ' ' + xy(cx+jw, jY)
+    + ' C' + xy(cx+jw*0.97, jY+H*0.07) + ' ' + xy(cx+cw*1.06, chinY-H*0.04) + ' ' + xy(cx+cw*0.62, chinY-1.6)
+    + ' Q' + xy(cx, chinY+2.6) + ' ' + xy(cx-cw*0.62, chinY-1.6)
+    + ' C' + xy(cx-cw*1.06, chinY-H*0.04) + ' ' + xy(cx-jw*0.97, jY+H*0.07) + ' ' + xy(cx-jw, jY)
+    + ' C' + xy(cx-jw-(hw-jw)*0.34, jY-H*0.07) + ' ' + xy(cx-hw, ckY+H*0.14) + ' ' + xy(cx-hw, ckY)
+    + ' C' + xy(cx-hw, top+H*0.13) + ' ' + xy(cx-hw*0.56, top) + ' ' + xy(cx, top) + ' Z';
+}
+
+/* ---------- eyes ---------- */
+var EYE_STYLES = {
+  calm:  {top:0.50, bot:0.36, out:-0.10, inn:0.10, iris:0.50},
+  bright:{top:0.60, bot:0.44, out:-0.02, inn:0.04, iris:0.54},
+  sharp: {top:0.48, bot:0.24, out:-0.26, inn:0.16, iris:0.48},
+  soft:  {top:0.44, bot:0.42, out:0.12,  inn:0.00, iris:0.50},
+  narrow:{top:0.30, bot:0.20, out:-0.08, inn:0.06, iris:0.42}
+};
+function eyeD(ex, y, s, ew, S){
+  var ox = ex + s*ew, ix = ex - s*ew;
+  var oy = y + ew*S.out, iy = y + ew*S.inn;
+  var top = y - ew*S.top, bot = y + ew*S.bot;
+  return 'M' + xy(ox, oy)
+    + ' C' + xy(ex+s*ew*0.78, y-ew*S.top*0.72) + ' ' + xy(ex+s*ew*0.34, top-0.8) + ' ' + xy(ex+s*ew*0.02, top)
+    + ' C' + xy(ex-s*ew*0.30, top+0.6) + ' ' + xy(ex-s*ew*0.74, y-ew*S.top*0.22) + ' ' + xy(ix, iy)
+    + ' C' + xy(ex-s*ew*0.60, y+ew*S.bot*0.66) + ' ' + xy(ex-s*ew*0.08, bot+0.4) + ' ' + xy(ex+s*ew*0.26, bot)
+    + ' C' + xy(ex+s*ew*0.60, bot-0.2) + ' ' + xy(ex+s*ew*0.86, y+ew*S.bot*0.42) + ' ' + xy(ox, oy) + ' Z';
+}
+function eyesS(ctx){
+  var g=ctx.g, pt=ctx.parts, th=ctx.th, sk=ctx.sk, ec=ctx.ec, u=ctx.u;
+  var S = EYE_STYLES[pt.eyes] || EYE_STYLES.calm;
+  var y = g.eyeY, ew = g.ew, out = '', i, s, ex;
+  for (i = 0; i < 2; i++){
+    s = i ? 1 : -1;
+    ex = g.cx + s*g.sp;
+    var d = eyeD(ex, y, s, ew, S);
+    var cid = u + 'e' + i;
+    var ir = ew * S.iris;
+    var cyI = y + 0.6;
+    var ox = ex + s*ew, oy = y + ew*S.out, ix = ex - s*ew, iy = y + ew*S.inn;
+    var top = y - ew*S.top, bot = y + ew*S.bot;
+    out += '<clipPath id="' + cid + '"><path d="' + d + '"/></clipPath>';
+    out += '<path d="' + d + '" fill="#FAF4E9"/>';
+    out += '<g clip-path="url(#' + cid + ')">';
+    // lid shadow on sclera
+    out += '<ellipse cx="' + n1(ex) + '" cy="' + n1(y - ew*0.42) + '" rx="' + n1(ew*1.15) + '" ry="' + n1(ew*0.34) + '" fill="' + sk.shade + '" opacity=".45"/>';
+    // iris
+    out += '<circle cx="' + n1(ex) + '" cy="' + n1(cyI) + '" r="' + n1(ir) + '" fill="' + ec.i + '"/>';
+    out += '<circle cx="' + n1(ex) + '" cy="' + n1(cyI) + '" r="' + n1(ir) + '" fill="none" stroke="' + ec.ring + '" stroke-width="' + n1(Math.max(1.2, ir*0.2)) + '"/>';
+    out += '<path d="M' + xy(ex-ir*0.60, cyI+ir*0.26) + ' Q' + xy(ex, cyI+ir*0.92) + ' ' + xy(ex+ir*0.60, cyI+ir*0.26) + '" fill="none" stroke="' + ec.light + '" stroke-width="' + n1(Math.max(1.2, ir*0.30)) + '" stroke-linecap="round" opacity=".85"/>';
+    out += '<circle cx="' + n1(ex) + '" cy="' + n1(cyI) + '" r="' + n1(ir*0.42) + '" fill="#120E0C"/>';
+    out += '<circle cx="' + n1(ex-ir*0.32) + '" cy="' + n1(cyI-ir*0.34) + '" r="' + n1(Math.max(1.0, ir*0.20)) + '" fill="#FFFFFF" opacity=".92"/>';
+    out += '</g>';
+    // upper lash line
+    var upper = 'M' + xy(ox, oy)
+      + ' C' + xy(ex+s*ew*0.78, y-ew*S.top*0.72) + ' ' + xy(ex+s*ew*0.34, top-0.8) + ' ' + xy(ex+s*ew*0.02, top)
+      + ' C' + xy(ex-s*ew*0.30, top+0.6) + ' ' + xy(ex-s*ew*0.74, y-ew*S.top*0.22) + ' ' + xy(ix, iy);
+    out += '<path d="' + upper + '" fill="none" stroke="' + th.line + '" stroke-width="2.0" stroke-linecap="round"/>';
+    // outer lash accent
+    out += '<path d="M' + xy(ox - s*ew*0.30, oy - 0.4) + ' Q' + xy(ox + s*ew*0.08, oy - 1.0) + ' ' + xy(ox + s*ew*0.20, oy - 2.2) + '" fill="none" stroke="' + th.line + '" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>';
+    // lower lid (outer part)
+    out += '<path d="M' + xy(ex + s*ew*0.26, bot) + ' C' + xy(ex+s*ew*0.60, bot-0.2) + ' ' + xy(ex+s*ew*0.86, y+ew*S.bot*0.42) + ' ' + xy(ox, oy) + '" fill="none" stroke="' + th.line + '" stroke-width="1.1" stroke-linecap="round" opacity=".42"/>';
+    // eyelid crease
+    out += '<path d="M' + xy(ix + s*1.6, iy - ew*0.52) + ' Q' + xy(ex, top - ew*0.42) + ' ' + xy(ox - s*2.0, oy - ew*0.40) + '" fill="none" stroke="' + sk.deep + '" stroke-width="1.0" stroke-linecap="round" opacity=".5"/>';
+  }
+  return out;
+}
+
+/* ---------- brows ---------- */
+var BROW_STYLE = {
+  soft:    {w:3.4, arch:5.0, tilt:2.0, len:1.00},
+  straight:{w:3.8, arch:2.2, tilt:0.8, len:1.04},
+  strong:  {w:5.6, arch:4.2, tilt:1.2, len:1.08},
+  arched:  {w:3.2, arch:8.5, tilt:2.6, len:1.02},
+  thin:    {w:2.0, arch:6.0, tilt:1.4, len:1.00}
+};
+function browPath(g, s, B){
+  var cx=g.cx, sp=g.sp, ew=g.ew, y=g.browY;
+  var inx = cx + s*(sp - ew*0.90);
+  var outx = cx + s*(sp + ew*1.12*B.len);
+  var n = 12, top = [], bot = [], i;
+  for (i = 0; i <= n; i++){
+    var t = i/n;
+    var x = inx + (outx-inx)*t;
+    var cy = y + B.tilt*t*t - B.arch*Math.sin(Math.PI*Math.pow(t, 0.82));
+    var th_ = B.w * (0.36 + 0.64*Math.sin(Math.PI*Math.min(1, 0.10+0.82*t))) * (1 - 0.68*Math.pow(t, 3));
+    top.push(xy(x, cy - th_*0.5));
+    bot.push(xy(x, cy + th_*0.5));
+  }
+  return 'M' + top.join(' L') + ' L' + bot.reverse().join(' L') + ' Z';
+}
+function browsS(ctx){
+  var g=ctx.g, hc=ctx.hc, B = BROW_STYLE[ctx.parts.brows] || BROW_STYLE.soft;
+  return '<path d="' + browPath(g, -1, B) + '" fill="' + hc.brow + '" opacity=".94"/>'
+       + '<path d="' + browPath(g, 1, B) + '" fill="' + hc.brow + '" opacity=".94"/>';
+}
+
+/* ---------- nose ---------- */
+function noseS(ctx){
+  var g=ctx.g, sk=ctx.sk, th=ctx.th, style=ctx.parts.nose, u=ctx.u;
+  var cx=g.cx, e=g.eyeY, b=g.noseBase + ({straight:0, round:2, long:5, short:-5}[style] || 0);
+  var k = {straight:1.0, round:1.14, long:0.95, short:1.06}[style] || 1;
+  var out = '';
+  // soft bridge side shadow (right of the ridge, light from upper-left)
+  out += '<path d="M' + xy(cx+1.2, e+12)
+    + ' C' + xy(cx+4.2*k, e+24) + ' ' + xy(cx+6.8*k, b-18) + ' ' + xy(cx+8.2*k, b-5)
+    + ' C' + xy(cx+8.6*k, b+0.4) + ' ' + xy(cx+4.6*k, b+2.0) + ' ' + xy(cx+1.6, b+1.0)
+    + ' C' + xy(cx+3.0, b-12) + ' ' + xy(cx+2.2, e+28) + ' ' + xy(cx+1.2, e+12) + ' Z" fill="url(#' + u + 'ng)" opacity=".85"/>';
+  // faint ridge line (left edge) — short and soft
+  out += '<path d="M' + xy(cx-2.2*k, e+26) + ' C' + xy(cx-3.4*k, e+40) + ' ' + xy(cx-4.6*k, b-24) + ' ' + xy(cx-4.8*k, b-10)
+    + '" fill="none" stroke="' + th.line + '" stroke-width="1.25" stroke-linecap="round" opacity=".38"/>';
+  // tip / base contour — shallow, with soft wings
+  out += '<path d="M' + xy(cx-6.2*k, b-3.2)
+    + ' C' + xy(cx-5.6*k, b+0.8) + ' ' + xy(cx-3.0*k, b+1.6) + ' ' + xy(cx-0.6, b+1.6)
+    + ' C' + xy(cx+2.6*k, b+1.6) + ' ' + xy(cx+5.6*k, b+1.0) + ' ' + xy(cx+6.4*k, b-3.0)
+    + '" fill="none" stroke="' + th.line + '" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".78"/>';
+  // nostrils
+  out += '<ellipse cx="' + n1(cx-3.6*k) + '" cy="' + n1(b-0.6) + '" rx="' + n1(1.7*k) + '" ry=".95" fill="' + th.line + '" opacity=".6" transform="rotate(16 ' + n1(cx-3.6*k) + ' ' + n1(b-0.6) + ')"/>';
+  out += '<ellipse cx="' + n1(cx+3.9*k) + '" cy="' + n1(b-0.6) + '" rx="' + n1(1.7*k) + '" ry=".95" fill="' + th.line + '" opacity=".6" transform="rotate(-16 ' + n1(cx+3.9*k) + ' ' + n1(b-0.6) + ')"/>';
+  // tip highlight
+  out += '<ellipse cx="' + n1(cx-1.2) + '" cy="' + n1(b-8.6) + '" rx="2.2" ry="' + n1(3.2*k) + '" fill="#FFFFFF" opacity=".18"/>';
+  // under-nose shadow
+  out += '<ellipse cx="' + cx + '" cy="' + n1(b+4.4) + '" rx="' + n1(6.6*k) + '" ry="1.9" fill="' + sk.deep + '" opacity=".3"/>';
+  if (style === 'round' || style === 'short'){
+    out += '<path d="M' + xy(cx-8.6*k, b-3.0) + ' Q' + xy(cx-9.8*k, b+0.6) + ' ' + xy(cx-6.6*k, b+1.4) + '" fill="none" stroke="' + th.line + '" stroke-width="1.3" stroke-linecap="round" opacity=".45"/>';
+    out += '<path d="M' + xy(cx+8.8*k, b-2.8) + ' Q' + xy(cx+10*k, b+0.6) + ' ' + xy(cx+6.8*k, b+1.3) + '" fill="none" stroke="' + th.line + '" stroke-width="1.3" stroke-linecap="round" opacity=".45"/>';
+  }
+  return out;
+}
+
+/* ---------- mouth ---------- */
+var MOUTH_STYLE = {
+  smile: {w:1.05, corner:-3.6, lipT:4.0, lipB:5.0, sag:1.8},
+  calm:  {w:0.92, corner:-0.4, lipT:3.4, lipB:4.4, sag:0.6},
+  lips:  {w:0.98, corner:-1.4, lipT:5.6, lipB:6.8, sag:1.0},
+  firm:  {w:0.94, corner:0.2,  lipT:3.2, lipB:4.2, sag:0.2},
+  serene:{w:0.98, corner:-1.8, lipT:3.8, lipB:5.0, sag:1.0}
+};
+function mouthW(g, mouthStyle){
+  var M = MOUTH_STYLE[mouthStyle] || MOUTH_STYLE.calm;
+  return Math.max(13, g.cw*0.58) * M.w;
+}
+function mouthS(ctx){
+  var g=ctx.g, sk=ctx.sk, style=ctx.parts.mouth;
+  var M = MOUTH_STYLE[style] || MOUTH_STYLE.calm;
+  var cx=g.cx, y=g.mouthY, w=mouthW(g, style);
+  var yc = y + M.corner;
+  var ymid = y + M.sag;
+  var ctrlY = 2*ymid - yc;
+  var lipTop = y - M.lipT;
+  var lipBot = y + M.lipB;
+  var line = 'M' + xy(cx-w, yc) + ' Q' + xy(cx, ctrlY) + ' ' + xy(cx+w, yc);
+  var upPath = 'M' + xy(cx-w, yc)
+    + ' C' + xy(cx-w*0.70, yc-1.2) + ' ' + xy(cx-w*0.46, lipTop-0.8) + ' ' + xy(cx-w*0.28, lipTop)
+    + ' Q' + xy(cx-w*0.12, lipTop+0.5) + ' ' + xy(cx, lipTop + M.lipT*0.55)
+    + ' Q' + xy(cx+w*0.12, lipTop+0.5) + ' ' + xy(cx+w*0.28, lipTop)
+    + ' C' + xy(cx+w*0.46, lipTop-0.8) + ' ' + xy(cx+w*0.70, yc-1.2) + ' ' + xy(cx+w, yc)
+    + ' Q' + xy(cx, ctrlY) + ' ' + xy(cx-w, yc) + ' Z';
+  var loPath = 'M' + xy(cx-w, yc) + ' Q' + xy(cx, ctrlY) + ' ' + xy(cx+w, yc)
+    + ' C' + xy(cx+w*0.72, yc+2.6) + ' ' + xy(cx+w*0.44, lipBot+1.0) + ' ' + xy(cx+w*0.16, lipBot)
+    + ' Q' + xy(cx, lipBot+0.8) + ' ' + xy(cx-w*0.16, lipBot)
+    + ' C' + xy(cx-w*0.44, lipBot+1.0) + ' ' + xy(cx-w*0.72, yc+2.6) + ' ' + xy(cx-w, yc) + ' Z';
+  var out = '';
+  // under-lip shadow
+  out += '<path d="M' + xy(cx-w*0.62, lipBot+3.6) + ' Q' + xy(cx, lipBot+5.8) + ' ' + xy(cx+w*0.62, lipBot+3.6) + '" fill="none" stroke="' + sk.deep + '" stroke-width="1.8" stroke-linecap="round" opacity=".42"/>';
+  out += '<path d="' + loPath + '" fill="' + sk.lip + '" opacity=".95"/>';
+  out += '<path d="' + upPath + '" fill="' + sk.lipD + '" opacity=".95"/>';
+  // lower lip highlight
+  out += '<ellipse cx="' + n1(cx-1.2) + '" cy="' + n1(yc + M.lipB*0.50 + (ymid-yc)*0.3) + '" rx="' + n1(w*0.28) + '" ry="' + n1(M.lipB*0.24) + '" fill="' + sk.lipL + '" opacity=".75"/>';
+  // mouth line
+  out += '<path d="' + line + '" fill="none" stroke="#3B1B15" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>';
+  return out;
+}
+
+/* ---------- marks ---------- */
+function marksS(ctx){
+  var g=ctx.g, sk=ctx.sk, th=ctx.th, style=ctx.parts.mark;
+  var cx=g.cx, sp=g.sp, ew=g.ew, eyeY=g.eyeY, s = '', i;
+  if (style === 'mole'){
+    s += '<circle cx="' + n1(cx + sp + ew*0.62) + '" cy="' + n1(eyeY + ew*1.72) + '" r="1.9" fill="' + th.line + '" opacity=".85"/>';
+  } else if (style === 'browDot'){
+    s += '<circle cx="' + n1(cx + sp*0.45) + '" cy="' + n1(g.browY - 10) + '" r="1.8" fill="' + th.line + '" opacity=".8"/>';
+  } else if (style === 'freckles'){
+    var pts = [[-1.22,1.18],[-0.98,1.46],[-0.78,1.12],[-0.56,1.50],[-0.32,1.24],[-0.10,1.36],[0.12,1.16],[0.34,1.42],[0.58,1.10],[0.80,1.44],[1.04,1.08],[1.24,1.40],[-0.44,0.76],[0.46,0.74],[-0.16,0.66],[0.20,0.68]];
+    for (i = 0; i < pts.length; i++){
+      s += '<circle cx="' + n1(cx + pts[i][0]*sp) + '" cy="' + n1(eyeY + pts[i][1]*ew) + '" r="' + (i%3 === 0 ? 1.05 : 0.85) + '" fill="' + sk.freckle + '" opacity="' + (0.42 + (i%2)*0.16) + '"/>';
+    }
+  } else if (style === 'dimples'){
+    var M = MOUTH_STYLE[ctx.parts.mouth] || MOUTH_STYLE.calm;
+    var w = mouthW(g, ctx.parts.mouth), yc = g.mouthY + M.corner;
+    s += '<path d="M' + xy(cx-w-3.6, yc+0.6) + ' Q' + xy(cx-w-2.4, yc+3.4) + ' ' + xy(cx-w-0.6, yc+4.6) + '" fill="none" stroke="' + th.line + '" stroke-width="1.5" stroke-linecap="round" opacity=".45"/>';
+    s += '<path d="M' + xy(cx+w+3.6, yc+0.6) + ' Q' + xy(cx+w+2.4, yc+3.4) + ' ' + xy(cx+w+0.6, yc+4.6) + '" fill="none" stroke="' + th.line + '" stroke-width="1.5" stroke-linecap="round" opacity=".45"/>';
+  } else if (style === 'blush'){
+    s += '<ellipse cx="' + n1(cx - sp*1.06) + '" cy="' + n1(eyeY + ew*1.5) + '" rx="' + n1(ew*1.45) + '" ry="' + n1(ew*0.72) + '" fill="' + sk.blush + '" opacity=".34"/>';
+    s += '<ellipse cx="' + n1(cx + sp*1.06) + '" cy="' + n1(eyeY + ew*1.5) + '" rx="' + n1(ew*1.45) + '" ry="' + n1(ew*0.72) + '" fill="' + sk.blush + '" opacity=".34"/>';
+  }
+  return s;
+}
+
+/* ---------- beard ---------- */
+function beardBackS(ctx, w){
+  var g=ctx.g, hc=ctx.hc, th=ctx.th, style=ctx.parts.beard, u=ctx.u;
+  if (style === 'none' || style === 'mustache') return '';
+  var cx=g.cx, hw=g.hw, jw=g.jw, cw=g.cw, chinY=g.chinY, eyeY=g.eyeY, ew=g.ew, mouthY=g.mouthY;
+  var top1 = eyeY + ew*2.3;
+  var grow = style === 'short' ? 2 : 0;
+  var innerY = mouthY - 2.5;
+  var rim = th.hairRim ? ' stroke="' + th.hairRim + '" stroke-opacity=".25" stroke-width="1"' : '';
+  var d = 'M' + xy(cx-hw*0.95, top1)
+    + ' C' + xy(cx-hw*0.96, eyeY+ew*3.6) + ' ' + xy(cx-jw*1.05, g.jY-8) + ' ' + xy(cx-jw*0.86, g.jY+7+grow)
+    + ' C' + xy(cx-cw*1.15, chinY-2+grow) + ' ' + xy(cx, chinY+10+grow) + ' ' + xy(cx+cw*1.15, chinY-2+grow)
+    + ' C' + xy(cx+jw*0.86, g.jY+7+grow) + ' ' + xy(cx+jw*1.05, g.jY-8) + ' ' + xy(cx+hw*0.95, top1)
+    + ' C' + xy(cx+hw*0.84, eyeY+ew*3.4) + ' ' + xy(cx+hw*0.52, mouthY-16) + ' ' + xy(cx+w*1.04, innerY)
+    + ' L' + xy(cx-w*1.04, innerY)
+    + ' C' + xy(cx-hw*0.52, mouthY-16) + ' ' + xy(cx-hw*0.84, eyeY+ew*3.4) + ' ' + xy(cx-hw*0.95, top1) + ' Z';
+  var open = '<g clip-path="url(#' + u + 'f)">', close = '</g>';
+  if (style === 'stubble'){
+    return open + '<path d="' + d + '" fill="url(#' + u + 'st)" opacity=".85"/><path d="' + d + '" fill="' + hc.c + '" opacity=".10"/>' + close;
+  }
+  var s = open + '<path d="' + d + '" fill="' + hc.c + '" opacity=".93"' + rim + '/>';
+  s += '<path d="M' + xy(cx-cw*0.7, chinY-4) + ' Q' + xy(cx, chinY+4) + ' ' + xy(cx+cw*0.7, chinY-4) + '" fill="none" stroke="' + hc.hl + '" stroke-width="1.4" opacity=".28"/>';
+  s += '<path d="M' + xy(cx-jw*0.78, g.jY+2) + ' Q' + xy(cx-jw*0.4, g.jY+10) + ' ' + xy(cx-cw*0.4, chinY-2) + '" fill="none" stroke="' + hc.hl + '" stroke-width="1.2" opacity=".22"/>';
+  return s + close;
+}
+function beardFrontS(ctx, w){
+  var style = ctx.parts.beard;
+  if (style !== 'mustache') return '';
+  var g=ctx.g, hc=ctx.hc, th=ctx.th;
+  var cx=g.cx, y=g.mouthY, M = MOUTH_STYLE[ctx.parts.mouth] || MOUTH_STYLE.calm;
+  var yc = y + M.corner, topY = y - M.lipT;
+  var d = 'M' + xy(cx-w*1.18, yc+0.5)
+    + ' C' + xy(cx-w*0.92, topY-6.4) + ' ' + xy(cx-w*0.36, topY-5.8) + ' ' + xy(cx, topY-2.2)
+    + ' C' + xy(cx+w*0.36, topY-5.8) + ' ' + xy(cx+w*0.92, topY-6.4) + ' ' + xy(cx+w*1.18, yc+0.5)
+    + ' C' + xy(cx+w*0.64, yc-4.8) + ' ' + xy(cx+w*0.26, topY+0.8) + ' ' + xy(cx, topY+1.4)
+    + ' C' + xy(cx-w*0.26, topY+0.8) + ' ' + xy(cx-w*0.64, yc-4.8) + ' ' + xy(cx-w*1.18, yc+0.5) + ' Z';
+  return '<path d="' + d + '" fill="' + hc.c + '" opacity=".92"/>';
+}
+
+/* ---------- hair helpers ---------- */
+function rimAttr(th){ return th.hairRim ? ' stroke="' + th.hairRim + '" stroke-opacity=".16" stroke-width="1"' : ''; }
+function capPath(g, hlY, lift, sideY, ow){
+  ow = (ow == null) ? 6 : ow;
+  var cx=g.cx, top=g.top, hw=g.hw;
+  var L = cx - hw - ow, R = cx + hw + ow, oL = hw + ow + 1.5;
+  return 'M' + xy(L, sideY)
+    + ' C' + xy(L-0.5, top+16) + ' ' + xy(cx-oL*0.80, top-lift) + ' ' + xy(cx, top-lift)
+    + ' C' + xy(cx+oL*0.80, top-lift) + ' ' + xy(R+0.5, top+16) + ' ' + xy(R, sideY)
+    + ' C' + xy(R-1.5, sideY-9) + ' ' + xy(R-4, hlY+4) + ' ' + xy(cx+hw*0.72, hlY-1)
+    + ' C' + xy(cx+hw*0.40, hlY-4) + ' ' + xy(cx-hw*0.40, hlY-4) + ' ' + xy(cx-hw*0.72, hlY-1)
+    + ' C' + xy(L+4, hlY+4) + ' ' + xy(L+1.5, sideY-9) + ' ' + xy(L, sideY) + ' Z';
+}
+function hairBack(ctx){
+  var g=ctx.g, hc=ctx.hc, th=ctx.th, style=ctx.parts.hair, rim=rimAttr(th);
+  var cx=g.cx, top=g.top, hw=g.hw, chinY=g.chinY, H=g.H; var C=hc.c, s='', i, a;
+  if (style === 'long'){
+    var wo = hw + 23;
+    s += '<path d="M' + xy(cx-wo, 404)
+      + ' C' + xy(cx-wo-4, 330) + ' ' + xy(cx-hw-12, top+96) + ' ' + xy(cx-hw-11, top+42)
+      + ' C' + xy(cx-hw-10, top+2) + ' ' + xy(cx-hw*0.55, top-20) + ' ' + xy(cx, top-20)
+      + ' C' + xy(cx+hw*0.55, top-20) + ' ' + xy(cx+hw+10, top+2) + ' ' + xy(cx+hw+11, top+42)
+      + ' C' + xy(cx+hw+12, top+96) + ' ' + xy(cx+wo+4, 330) + ' ' + xy(cx+wo, 404) + ' Z" fill="' + C + '"' + rim + '/>';
+  } else if (style === 'bob'){
+    var wb = hw + 16, e = chinY - 2;
+    s += '<path d="M' + xy(cx-wb, e)
+      + ' C' + xy(cx-wb-3, e-52) + ' ' + xy(cx-hw-12, top+70) + ' ' + xy(cx-hw-11, top+38)
+      + ' C' + xy(cx-hw-10, top-2) + ' ' + xy(cx-hw*0.55, top-19) + ' ' + xy(cx, top-19)
+      + ' C' + xy(cx+hw*0.55, top-19) + ' ' + xy(cx+hw+10, top-2) + ' ' + xy(cx+hw+11, top+38)
+      + ' C' + xy(cx+hw+12, top+70) + ' ' + xy(cx+wb+3, e-52) + ' ' + xy(cx+wb, e)
+      + ' Q' + xy(cx, e+18) + ' ' + xy(cx-wb, e) + ' Z" fill="' + C + '"' + rim + '/>';
+  } else if (style === 'flow' || style === 'wave'){
+    var wf = hw + (style === 'wave' ? 26 : 20), ef = chinY - (style === 'wave' ? 8 : 14);
+    s += '<path d="M' + xy(cx-wf, ef)
+      + ' C' + xy(cx-wf-4, ef-56) + ' ' + xy(cx-hw-12, top+92) + ' ' + xy(cx-hw-10, top+44)
+      + ' C' + xy(cx-hw-9, top+4) + ' ' + xy(cx-hw*0.55, top-19) + ' ' + xy(cx, top-19)
+      + ' C' + xy(cx+hw*0.55, top-19) + ' ' + xy(cx+hw+9, top+4) + ' ' + xy(cx+hw+10, top+44)
+      + ' C' + xy(cx+hw+12, top+92) + ' ' + xy(cx+wf+4, ef-56) + ' ' + xy(cx+wf, ef);
+    if (style === 'wave'){
+      s += ' C' + xy(cx+wf+2, ef+13) + ' ' + xy(cx+wf*0.78, ef+17) + ' ' + xy(cx+wf*0.56, ef+6)
+        + ' Q' + xy(cx+wf*0.28, ef+20) + ' ' + xy(cx, ef+7)
+        + ' Q' + xy(cx-wf*0.28, ef+20) + ' ' + xy(cx-wf*0.56, ef+6)
+        + ' C' + xy(cx-wf*0.78, ef+17) + ' ' + xy(cx-wf-2, ef+13) + ' ' + xy(cx-wf, ef) + ' Z" fill="' + C + '"' + rim + '/>';
+    } else {
+      s += ' C' + xy(cx+wf+2, ef+11) + ' ' + xy(cx+wf*0.80, ef+15) + ' ' + xy(cx+wf*0.52, ef+8)
+        + ' Q' + xy(cx+wf*0.24, ef+19) + ' ' + xy(cx, ef+10)
+        + ' Q' + xy(cx-wf*0.30, ef+19) + ' ' + xy(cx-wf*0.52, ef+8)
+        + ' C' + xy(cx-wf*0.80, ef+15) + ' ' + xy(cx-wf-2, ef+11) + ' ' + xy(cx-wf, ef) + ' Z" fill="' + C + '"' + rim + '/>';
+    }
+  } else if (style === 'curly' || style === 'coily'){
+    var isCoily = style === 'coily';
+    var ccy = top + H*0.41, rx = hw + (isCoily ? 34 : 24), ry = H*(isCoily ? 0.60 : 0.55);
+    var a0 = isCoily ? -46 : -32, a1 = isCoily ? 226 : 212, step = isCoily ? 10.2 : 13.2;
+    var seed = 7, k = 0;
+    function rrnd(){ seed = (seed*1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    s += '<ellipse cx="' + cx + '" cy="' + n1(ccy) + '" rx="' + n1(rx-4) + '" ry="' + n1(ry-4) + '" fill="' + C + '"' + rim + '/>';
+    for (a = a0; a <= a1; a += step){
+      var rad = (a + (rrnd()-0.5)*6)*Math.PI/180;
+      var jr = 1 + (rrnd()-0.5)*0.10;
+      var cxx = cx + rx*jr*Math.cos(rad), cyy = ccy - ry*jr*Math.sin(rad);
+      var rr = (isCoily ? 14.5 : 11.5) + rrnd()*3.4;
+      s += '<circle cx="' + n1(cxx) + '" cy="' + n1(cyy) + '" r="' + n1(rr) + '" fill="' + C + '"' + rim + '/>';
+      if (k % 2 === 0){
+        s += '<path d="M' + xy(cxx-rr*0.50, cyy+rr*0.14) + ' Q' + xy(cxx-rr*0.05, cyy-rr*0.58) + ' ' + xy(cxx+rr*0.50, cyy+rr*0.06) + '" fill="none" stroke="' + hc.hl + '" stroke-width="1.4" stroke-linecap="round" opacity="' + (isCoily ? 0.3 : 0.42) + '"/>';
+        if (isCoily) s += '<path d="M' + xy(cxx-rr*0.30, cyy+rr*0.44) + ' Q' + xy(cxx+rr*0.14, cyy+rr*0.62) + ' ' + xy(cxx+rr*0.48, cyy+rr*0.30) + '" fill="none" stroke="' + hc.hl + '" stroke-width="1.2" stroke-linecap="round" opacity=".22"/>';
+      }
+      k++;
+    }
+  }
+  return s;
+}
+function hairFront(ctx){
+  var g=ctx.g, hc=ctx.hc, th=ctx.th, sk=ctx.sk, el=ctx.el, style=ctx.parts.hair, rim=rimAttr(th), u=ctx.u;
+  var cx=g.cx, top=g.top, hw=g.hw, hl=g.hl, chinY=g.chinY, eyeY=g.eyeY, ew=g.ew, jw=g.jw;
+  var C=hc.c, Lc=hc.hl, s='', i;
+  function hi(d, w, op){ return '<path d="' + d + '" fill="none" stroke="' + Lc + '" stroke-width="' + (w||1.8) + '" stroke-linecap="round" opacity="' + (op||0.5) + '"/>'; }
+  if (style === 'bald') return '';
+  if (style === 'buzz'){
+    return '<path d="' + capPath(g, hl+3, 5, eyeY-ew*1.05, 4) + '" fill="' + C + '" opacity=".92"' + rim + '/>';
+  }
+  if (style === 'fade'){
+    var sideF = eyeY - ew*1.55;
+    s += '<path d="' + capPath(g, hl-1, 12, sideF, 5) + '" fill="' + C + '"' + rim + '/>';
+    s += '<g clip-path="url(#' + u + 'f)">';
+    [-1,1].forEach(function(sg){
+      var x0 = cx + sg*(hw - 0.5);
+      s += '<path d="M' + xy(x0+sg*4, sideF-6) + ' L' + xy(x0-sg*6, sideF-4) + ' C' + xy(x0-sg*5, eyeY-ew*0.6) + ' ' + xy(x0-sg*3.2, eyeY+ew*0.3) + ' ' + xy(x0-sg*2.4, eyeY+ew*1.3)
+        + ' C' + xy(x0+sg*0.6, eyeY+ew*0.5) + ' ' + xy(x0+sg*3.4, sideF-6) + ' ' + xy(x0+sg*4, sideF-6) + ' Z" fill="url(#' + u + 'fd)"/>';
+    });
+    s += '</g>';
+    s += hi('M' + xy(cx-18, top+7) + ' Q' + xy(cx-4, top-4) + ' ' + xy(cx+12, top-5), 2.0, .45);
+    return s;
+  }
+  if (style === 'crop'){
+    s += '<path d="' + capPath(g, hl, 17, eyeY-ew*1.05, 6) + '" fill="' + C + '"' + rim + '/>';
+    s += hi('M' + xy(cx-22, top+6) + ' Q' + xy(cx-12, top-6) + ' ' + xy(cx+2, top-7), 2.2, .5);
+    s += hi('M' + xy(cx-8, top+10) + ' Q' + xy(cx+6, top+0) + ' ' + xy(cx+18, top-2), 2.0, .45);
+    s += hi('M' + xy(cx-30, hl-10) + ' Q' + xy(cx-32, hl-20) + ' ' + xy(cx-26, top+8), 1.6, .35);
+    s += hi('M' + xy(cx+30, hl-10) + ' Q' + xy(cx+32, hl-20) + ' ' + xy(cx+26, top+8), 1.6, .35);
+    return s;
+  }
+  if (style === 'sidepart'){
+    var px = cx + hw*0.36;
+    s += '<path d="' + capPath(g, hl-4, 21, eyeY-ew*1.05, 6) + '" fill="' + C + '"' + rim + '/>';
+    s += '<path d="M' + xy(px, hl-6)
+      + ' C' + xy(px-8, hl-26) + ' ' + xy(cx-hw*0.5, hl-30) + ' ' + xy(cx-hw-5, hl+6)
+      + ' C' + xy(cx-hw-2, hl+16) + ' ' + xy(cx-hw*0.5, hl+14) + ' ' + xy(cx-hw*0.30, hl+6)
+      + ' C' + xy(cx-hw*0.05, hl-2) + ' ' + xy(px-16, hl-10) + ' ' + xy(px, hl-6) + ' Z" fill="' + C + '"' + rim + '/>';
+    s += '<path d="M' + xy(px+1, hl-4) + ' Q' + xy(px+3, top+12) + ' ' + xy(px+1, top-8) + '" fill="none" stroke="' + sk.shade + '" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>';
+    s += hi('M' + xy(px-4, hl-18) + ' C' + xy(px-18, hl-28) + ' ' + xy(cx-hw*0.66, hl-22) + ' ' + xy(cx-hw-2, hl-2), 2.2, .5);
+    return s;
+  }
+  if (style === 'flow'){
+    s += '<path d="' + capPath(g, hl-9, 23, eyeY-ew*0.85, 7) + '" fill="' + C + '"' + rim + '/>';
+    s += '<path d="M' + xy(cx+hw*0.52, hl-16) + ' C' + xy(cx+hw*0.10, hl-4) + ' ' + xy(cx-hw*0.30, hl-4) + ' ' + xy(cx-hw*0.98, hl+10)
+      + ' C' + xy(cx-hw*0.55, hl-14) + ' ' + xy(cx+hw*0.10, hl-30) + ' ' + xy(cx+hw*0.52, hl-16) + ' Z" fill="' + C + '"' + rim + '/>';
+    s += hi('M' + xy(cx+hw*0.36, hl-15) + ' C' + xy(cx+hw*0.0, hl-11) + ' ' + xy(cx-hw*0.4, hl-9) + ' ' + xy(cx-hw*0.80, hl+1), 1.8, .45);
+    return s;
+  }
+  if (style === 'bob'){
+    s += '<path d="' + capPath(g, hl-6, 21, eyeY-ew*0.5, 7) + '" fill="' + C + '"' + rim + '/>';
+    s += '<path d="M' + xy(cx-hw*0.90, hl-18) + ' Q' + xy(cx, hl-26) + ' ' + xy(cx+hw*0.90, hl-18)
+      + ' L' + xy(cx+hw*0.84, hl+1) + ' Q' + xy(cx, hl+7) + ' ' + xy(cx-hw*0.84, hl+1) + ' Z" fill="' + C + '"' + rim + '/>';
+    [-1,1].forEach(function(sg){
+      s += '<path d="M' + xy(cx+sg*(hw+0.5), hl-16)
+        + ' C' + xy(cx+sg*(hw+10), eyeY-ew*2) + ' ' + xy(cx+sg*(hw+12), chinY-30) + ' ' + xy(cx+sg*(hw+6), chinY+6)
+        + ' Q' + xy(cx+sg*(hw-5), chinY+14) + ' ' + xy(cx+sg*(hw-9), chinY+6)
+        + ' C' + xy(cx+sg*(hw-4), chinY-36) + ' ' + xy(cx+sg*(hw-2), eyeY) + ' ' + xy(cx+sg*(hw+0.5), hl-16) + ' Z" fill="' + C + '"' + rim + '/>';
+    });
+    s += hi('M' + xy(cx-hw*0.70, hl-10) + ' Q' + xy(cx, hl-17) + ' ' + xy(cx+hw*0.70, hl-10), 2.4, .42);
+    return s;
+  }
+  if (style === 'long'){
+    s += '<path d="' + capPath(g, hl-9, 23, eyeY-ew*0.85, 6) + '" fill="' + C + '"' + rim + '/>';
+    [-1,1].forEach(function(sg){
+      var w = hw + 4;
+      s += '<path d="M' + xy(cx+sg*(w-2), hl-14)
+        + ' C' + xy(cx+sg*(w+10), hl+20) + ' ' + xy(cx+sg*(w+16), chinY-10) + ' ' + xy(cx+sg*(w+12), 382)
+        + ' L' + xy(cx+sg*(jw+5), 382)
+        + ' C' + xy(cx+sg*(jw+2), chinY+4) + ' ' + xy(cx+sg*(hw-3), chinY-26) + ' ' + xy(cx+sg*(hw-2), eyeY+10)
+        + ' C' + xy(cx+sg*(hw-1), hl+22) + ' ' + xy(cx+sg*(hw*0.86), hl-2) + ' ' + xy(cx+sg*(hw*0.60), hl-11)
+        + ' Q' + xy(cx+sg*(hw*0.82), hl-21) + ' ' + xy(cx+sg*(w-2), hl-14) + ' Z" fill="' + C + '"' + rim + '/>';
+      s += hi('M' + xy(cx+sg*(w+3), hl+8) + ' C' + xy(cx+sg*(w+8), eyeY+6) + ' ' + xy(cx+sg*(w+8), chinY-30) + ' ' + xy(cx+sg*(w+6), 360), 1.8, .4);
+    });
+    s += hi('M' + xy(cx+hw*0.40, hl-16) + ' C' + xy(cx+hw*0.05, hl-16) + ' ' + xy(cx-hw*0.32, hl-16) + ' ' + xy(cx-hw*0.66, hl-12), 1.6, .38);
+    return s;
+  }
+  if (style === 'bun'){
+    s += '<path d="' + capPath(g, hl-2, 14, eyeY-ew*1.1, 5) + '" fill="' + C + '"' + rim + '/>';
+    s += '<circle cx="' + cx + '" cy="' + n1(top-20) + '" r="16" fill="' + C + '"' + rim + '/>';
+    s += '<path d="M' + xy(cx-10, top-26) + ' Q' + xy(cx, top-34) + ' ' + xy(cx+10, top-24) + ' Q' + xy(cx+2, top-18) + ' ' + xy(cx-9, top-20) + '" fill="none" stroke="' + Lc + '" stroke-width="1.8" opacity=".5"/>';
+    s += '<line x1="' + n1(cx-26) + '" y1="' + n1(top-12) + '" x2="' + n1(cx+26) + '" y2="' + n1(top-30) + '" stroke="' + el.c + '" stroke-width="2" stroke-linecap="round"/>';
+    s += '<circle cx="' + n1(cx+26) + '" cy="' + n1(top-30) + '" r="2.6" fill="' + el.c + '"/>';
+    s += hi('M' + xy(cx-32, hl-6) + ' Q' + xy(cx-20, top+18) + ' ' + xy(cx-6, top-4), 1.8, .4);
+    return s;
+  }
+  if (style === 'pony'){
+    s += '<path d="' + capPath(g, hl, 17, eyeY-ew*1.1, 5) + '" fill="' + C + '"' + rim + '/>';
+    s += '<path d="M' + xy(cx+hw+2, top+24)
+      + ' C' + xy(cx+hw+26, top+10) + ' ' + xy(cx+hw+46, top+52) + ' ' + xy(cx+hw+42, top+110)
+      + ' C' + xy(cx+hw+40, top+156) + ' ' + xy(cx+hw+30, top+190) + ' ' + xy(cx+hw+16, top+206)
+      + ' C' + xy(cx+hw+24, top+168) + ' ' + xy(cx+hw+24, top+114) + ' ' + xy(cx+hw+8, top+78)
+      + ' C' + xy(cx+hw+2, top+62) + ' ' + xy(cx+hw-4, top+42) + ' ' + xy(cx+hw+2, top+24) + ' Z" fill="' + C + '"' + rim + '/>';
+    s += '<ellipse cx="' + n1(cx+hw+6) + '" cy="' + n1(top+32) + '" rx="5" ry="11" fill="' + el.c + '" transform="rotate(-24 ' + n1(cx+hw+6) + ' ' + n1(top+32) + ')"/>';
+    s += hi('M' + xy(cx+hw+26, top+44) + ' C' + xy(cx+hw+38, top+80) + ' ' + xy(cx+hw+34, top+140) + ' ' + xy(cx+hw+22, top+180), 1.8, .4);
+    s += hi('M' + xy(cx-14, top+4) + ' Q' + xy(cx+2, top-6) + ' ' + xy(cx+18, top-1), 2.0, .45);
+    return s;
+  }
+  if (style === 'wave'){
+    s += '<path d="' + capPath(g, hl-9, 24, eyeY-ew*0.8, 7) + '" fill="' + C + '"' + rim + '/>';
+    s += '<path d="M' + xy(cx+hw*0.50, hl-16) + ' C' + xy(cx+hw*0.10, hl-4) + ' ' + xy(cx-hw*0.30, hl-4) + ' ' + xy(cx-hw*0.98, hl+10)
+      + ' C' + xy(cx-hw*0.55, hl-14) + ' ' + xy(cx+hw*0.10, hl-30) + ' ' + xy(cx+hw*0.50, hl-16) + ' Z" fill="' + C + '"' + rim + '/>';
+    [-1,1].forEach(function(sg){
+      var w = hw + 6;
+      s += '<path d="M' + xy(cx+sg*(w-3), hl-14)
+        + ' C' + xy(cx+sg*(w+12), hl+22) + ' ' + xy(cx+sg*(w+14), eyeY+10) + ' ' + xy(cx+sg*(w+4), eyeY+34)
+        + ' C' + xy(cx+sg*(w-6), eyeY+56) + ' ' + xy(cx+sg*(w+10), chinY-34) + ' ' + xy(cx+sg*(w+2), chinY+2)
+        + ' C' + xy(cx+sg*(w-8), chinY+16) + ' ' + xy(cx+sg*(w-18), chinY+10) + ' ' + xy(cx+sg*(jw+2), chinY+4)
+        + ' C' + xy(cx+sg*(jw+0), chinY-26) + ' ' + xy(cx+sg*(hw-3), chinY-30) + ' ' + xy(cx+sg*(hw-2), eyeY+12)
+        + ' C' + xy(cx+sg*(hw-1), hl+22) + ' ' + xy(cx+sg*(hw*0.86), hl-2) + ' ' + xy(cx+sg*(hw*0.60), hl-11)
+        + ' Q' + xy(cx+sg*(hw*0.82), hl-21) + ' ' + xy(cx+sg*(w-3), hl-14) + ' Z" fill="' + C + '"' + rim + '/>';
+    });
+    s += hi('M' + xy(cx+hw*0.36, hl-15) + ' C' + xy(cx+hw*0.0, hl-11) + ' ' + xy(cx-hw*0.4, hl-9) + ' ' + xy(cx-hw*0.80, hl+1), 1.8, .45);
+    return s;
+  }
+  if (style === 'curly'){
+    s += '<path d="' + capPath(g, hl-2, 14, eyeY-ew*3.4, 6) + '" fill="' + C + '"/>';
+    var row = [[-0.86, 0, 7.5],[-0.62, 2, 8.5],[-0.34, 3.5, 9],[0, 4, 9.4],[0.34, 3.5, 9],[0.62, 2, 8.5],[0.86, 0, 7.5]];
+    row.forEach(function(c){
+      var x = cx + c[0]*hw, y = hl - 1 + c[1];
+      s += '<circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="' + c[2] + '" fill="' + C + '"' + rim + '/>';
+      s += '<path d="M' + xy(x-c[2]*0.45, y+1) + ' Q' + xy(x, y-c[2]*0.5) + ' ' + xy(x+c[2]*0.45, y+0.6) + '" fill="none" stroke="' + Lc + '" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>';
+    });
+    [-1,1].forEach(function(sg){
+      [[hw+1, hl+10, 8],[hw+3, hl+27, 9],[hw+4, hl+45, 8.5],[hw+2, hl+62, 7.5]].forEach(function(c){
+        var x = cx + sg*c[0], y = c[1];
+        s += '<circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="' + c[2] + '" fill="' + C + '"' + rim + '/>';
+        s += '<path d="M' + xy(x-c[2]*0.4, y+1) + ' Q' + xy(x, y-c[2]*0.45) + ' ' + xy(x+c[2]*0.4, y+0.6) + '" fill="none" stroke="' + Lc + '" stroke-width="1.3" stroke-linecap="round" opacity=".4"/>';
+      });
+    });
+    return s;
+  }
+  if (style === 'coily'){
+    s += '<path d="' + capPath(g, hl-1, 12, eyeY-ew*1.2, 4) + '" fill="' + C + '"/>';
+    for (i = -6; i <= 6; i++){
+      var x2 = cx + i*hw*0.135, y2 = hl - 2 - 4*(1 - (i/6)*(i/6));
+      s += '<circle cx="' + n1(x2) + '" cy="' + n1(y2) + '" r="6.2" fill="' + C + '"' + rim + '/>';
+    }
+    [-1,1].forEach(function(sg){
+      [[hw-1, hl+15, 6.8],[hw+1, hl+30, 7.4],[hw, hl+45, 7]].forEach(function(c){
+        s += '<circle cx="' + n1(cx + sg*c[0]) + '" cy="' + n1(c[1]) + '" r="' + c[2] + '" fill="' + C + '"' + rim + '/>';
+      });
+    });
+    return s;
+  }
+  if (style === 'braids'){
+    s += '<path d="' + capPath(g, hl-3, 16, eyeY-ew*1.15, 5) + '" fill="' + C + '"' + rim + '/>';
+    s += '<path d="M' + xy(cx, hl-3) + ' L' + xy(cx, top-8) + '" fill="none" stroke="' + sk.shade + '" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>';
+    s += '<path d="M' + xy(cx-hw*0.5, hl-12) + ' Q' + xy(cx-hw*0.2, hl-8) + ' ' + xy(cx-2, hl-5) + '" fill="none" stroke="' + Lc + '" stroke-width="1.8" stroke-linecap="round" opacity=".4"/>';
+    s += '<path d="M' + xy(cx+hw*0.5, hl-12) + ' Q' + xy(cx+hw*0.2, hl-8) + ' ' + xy(cx+2, hl-5) + '" fill="none" stroke="' + Lc + '" stroke-width="1.8" stroke-linecap="round" opacity=".4"/>';
+    [-1,1].forEach(function(sg){
+      var x0 = cx + sg*(hw + 4), y0 = hl + 8;
+      for (var k = 0; k < 12; k++){
+        var yy = y0 + k*15.5;
+        var xx = x0 + sg*(k*1.9 - 1.5);
+        var rot = (k%2 ? 28 : -28)*sg;
+        s += '<ellipse cx="' + n1(xx) + '" cy="' + n1(yy) + '" rx="8.2" ry="10.6" fill="' + C + '"' + rim + ' transform="rotate(' + rot + ' ' + n1(xx) + ' ' + n1(yy) + ')"/>';
+        s += '<path d="M' + xy(xx-4, yy-2) + ' Q' + xy(xx, yy-6) + ' ' + xy(xx+4, yy-3) + '" fill="none" stroke="' + Lc + '" stroke-width="1.3" stroke-linecap="round" opacity=".45"/>';
+      }
+      var ye = y0 + 11*15.5;
+      var xe = x0 + sg*(11*1.9 - 1.5);
+      s += '<ellipse cx="' + n1(xe) + '" cy="' + n1(ye+9) + '" rx="6.4" ry="3.4" fill="' + el.c + '"/>';
+      s += '<path d="M' + xy(xe-4, ye+11) + ' Q' + xy(xe, ye+24) + ' ' + xy(xe+4, ye+11) + ' Z" fill="' + C + '"/>';
+    });
+    return s;
+  }
+  return s;
+}
+
+/* ---------- glasses ---------- */
+function glassesS(ctx){
+  var g=ctx.g, th=ctx.th, style=ctx.parts.glasses;
+  if (style === 'none') return '';
+  var cx=g.cx, ew=g.ew, sp=g.sp, hw=g.hw;
+  var cy = g.eyeY + ew*0.12;
+  var out = '', i, s, ex;
+  if (style === 'round'){
+    var r = ew*1.42, col = '#8B6A33', sw = 1.9;
+    for (i = 0; i < 2; i++){
+      s = i ? 1 : -1; ex = cx + s*sp;
+      out += '<circle cx="' + n1(ex) + '" cy="' + n1(cy) + '" r="' + n1(r) + '" fill="#FFFFFF" opacity=".07"/>';
+      out += '<circle cx="' + n1(ex) + '" cy="' + n1(cy) + '" r="' + n1(r) + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '"/>';
+      out += '<circle cx="' + n1(ex) + '" cy="' + n1(cy) + '" r="' + n1(r-0.8) + '" fill="none" stroke="#FFFFFF" stroke-width=".7" opacity=".35"/>';
+      // shrine/temple arm
+      out += '<path d="M' + xy(ex + s*r*0.98, cy - r*0.20) + ' L' + xy(cx + s*(hw - 0.5), cy - r*0.40) + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
+      // glare
+      out += '<path d="M' + xy(ex - r*0.42, cy - r*0.28) + ' L' + xy(ex - r*0.12, cy - r*0.66) + '" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>';
+    }
+    out += '<path d="M' + xy(cx - sp + r, cy - r*0.12) + ' Q' + xy(cx, cy - r*0.40) + ' ' + xy(cx + sp - r, cy - r*0.12) + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
+    // pads
+    out += '<circle cx="' + n1(cx - sp + r - 1) + '" cy="' + n1(cy + r*0.36) + '" r="1.5" fill="' + col + '" opacity=".75"/>';
+    out += '<circle cx="' + n1(cx + sp - r + 1) + '" cy="' + n1(cy + r*0.36) + '" r="1.5" fill="' + col + '" opacity=".75"/>';
+    return out;
+  }
+  if (style === 'square'){
+    var a = ew*1.42, b = ew*1.10, col2 = th.line, sw2 = 2.5, rr = 4.2;
+    for (i = 0; i < 2; i++){
+      s = i ? 1 : -1; ex = cx + s*sp;
+      out += '<rect x="' + n1(ex-a) + '" y="' + n1(cy-b) + '" width="' + n1(2*a) + '" height="' + n1(2*b) + '" rx="' + rr + '" fill="#FFFFFF" opacity=".06"/>';
+      out += '<rect x="' + n1(ex-a) + '" y="' + n1(cy-b) + '" width="' + n1(2*a) + '" height="' + n1(2*b) + '" rx="' + rr + '" fill="none" stroke="' + col2 + '" stroke-width="' + sw2 + '"/>';
+      out += '<path d="M' + xy(ex + s*a, cy - b*0.42) + ' L' + xy(cx + s*(hw - 0.5), cy - b*0.75) + '" fill="none" stroke="' + col2 + '" stroke-width="' + (sw2-0.6) + '" stroke-linecap="round"/>';
+      out += '<path d="M' + xy(ex - a*0.42, cy - b*0.24) + ' L' + xy(ex - a*0.12, cy - b*0.62) + '" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".4"/>';
+    }
+    out += '<path d="M' + xy(cx - sp + a, cy - b*0.36) + ' Q' + xy(cx, cy - b*0.62) + ' ' + xy(cx + sp - a, cy - b*0.36) + '" fill="none" stroke="' + col2 + '" stroke-width="' + (sw2-0.4) + '" stroke-linecap="round"/>';
+    return out;
+  }
+  return out;
+}
+
+/* ---------- v0.4 minhwa scenes (pure SVG, 400-space, drawn behind the face) ---------- */
+function mwCloud(x, y, s, fill, op){
+  var d = 'M' + n1(x-30*s) + ',' + n1(y+6*s)
+    + ' C' + n1(x-40*s) + ',' + n1(y-2*s) + ' ' + n1(x-31*s) + ',' + n1(y-14*s) + ' ' + n1(x-18*s) + ',' + n1(y-10*s)
+    + ' C' + n1(x-14*s) + ',' + n1(y-24*s) + ' ' + n1(x+8*s) + ',' + n1(y-26*s) + ' ' + n1(x+14*s) + ',' + n1(y-12*s)
+    + ' C' + n1(x+28*s) + ',' + n1(y-20*s) + ' ' + n1(x+42*s) + ',' + n1(y-4*s) + ' ' + n1(x+30*s) + ',' + n1(y+6*s) + ' Z';
+  var s2 = '<path d="' + d + '" fill="' + fill + '" opacity="' + op + '"/>';
+  s2 += '<path d="M' + n1(x-13*s) + ',' + n1(y-1*s) + ' C' + n1(x-6*s) + ',' + n1(y-8*s) + ' ' + n1(x+4*s) + ',' + n1(y-8*s) + ' ' + n1(x+8*s) + ',' + n1(y-1*s) + '" fill="none" stroke="' + fill + '" stroke-width="' + n1(2.2*s) + '" stroke-linecap="round" opacity=".9"/>';
+  return s2;
+}
+function mwPineFan(x, y, r, col, rot){
+  var s = '<g transform="rotate(' + (rot||0) + ' ' + n1(x) + ' ' + n1(y) + ')">';
+  for (var i = 0; i < 9; i++){
+    var a = (-68 + i * 17) * Math.PI/180;
+    s += '<line x1="' + n1(x) + '" y1="' + n1(y) + '" x2="' + n1(x + Math.sin(a)*r) + '" y2="' + n1(y - Math.cos(a)*r) + '" stroke="' + col + '" stroke-width="2.1" stroke-linecap="round"/>';
+  }
+  s += '<path d="M' + n1(x-r*0.5) + ',' + n1(y-r*0.16) + ' Q' + n1(x) + ',' + n1(y-r*0.5) + ' ' + n1(x+r*0.5) + ',' + n1(y-r*0.16) + '" fill="none" stroke="' + col + '" stroke-width="2.6" stroke-linecap="round"/>';
+  return s + '</g>';
+}
+function mwBlossom(x, y, r, petal, core){
+  var s = '';
+  for (var i = 0; i < 5; i++){
+    var a = (i*72 - 90) * Math.PI/180;
+    s += '<circle cx="' + n1(x + Math.cos(a)*r*0.62) + '" cy="' + n1(y + Math.sin(a)*r*0.62) + '" r="' + n1(r*0.52) + '" fill="' + petal + '"/>';
+  }
+  return s + '<circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="' + n1(r*0.26) + '" fill="' + core + '"/>';
+}
+function mwPeony(x, y, r, c1, c2, c3, core){
+  var s = '', i, a;
+  for (i = 0; i < 8; i++){
+    s += '<ellipse cx="' + n1(x) + '" cy="' + n1(y - r*0.58) + '" rx="' + n1(r*0.40) + '" ry="' + n1(r*0.50) + '" fill="' + c1 + '" transform="rotate(' + (i*45) + ' ' + n1(x) + ' ' + n1(y) + ')"/>';
+  }
+  for (i = 0; i < 6; i++){
+    s += '<ellipse cx="' + n1(x) + '" cy="' + n1(y - r*0.34) + '" rx="' + n1(r*0.30) + '" ry="' + n1(r*0.36) + '" fill="' + c2 + '" transform="rotate(' + (i*60+30) + ' ' + n1(x) + ' ' + n1(y) + ')"/>';
+  }
+  for (i = 0; i < 5; i++){
+    s += '<ellipse cx="' + n1(x) + '" cy="' + n1(y - r*0.16) + '" rx="' + n1(r*0.18) + '" ry="' + n1(r*0.22) + '" fill="' + c3 + '" transform="rotate(' + (i*72) + ' ' + n1(x) + ' ' + n1(y) + ')"/>';
+  }
+  return s + '<circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="' + n1(r*0.16) + '" fill="' + core + '"/>';
+}
+function mwChrys(x, y, r, petal, inner, core){
+  var s = '', i, a;
+  for (i = 0; i < 16; i++){
+    a = i * 22.5 * Math.PI/180;
+    s += '<line x1="' + n1(x + Math.cos(a)*r*0.25) + '" y1="' + n1(y + Math.sin(a)*r*0.25) + '" x2="' + n1(x + Math.cos(a)*r) + '" y2="' + n1(y + Math.sin(a)*r) + '" stroke="' + petal + '" stroke-width="' + n1(r*0.18) + '" stroke-linecap="round"/>';
+  }
+  for (i = 0; i < 10; i++){
+    a = (i * 36 + 18) * Math.PI/180;
+    s += '<line x1="' + n1(x + Math.cos(a)*r*0.18) + '" y1="' + n1(y + Math.sin(a)*r*0.18) + '" x2="' + n1(x + Math.cos(a)*r*0.62) + '" y2="' + n1(y + Math.sin(a)*r*0.62) + '" stroke="' + inner + '" stroke-width="' + n1(r*0.14) + '" stroke-linecap="round"/>';
+  }
+  return s + '<circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="' + n1(r*0.16) + '" fill="' + core + '"/>';
+}
+function mwWaveBand(y0, amp, fill, crest, x0, x1, step, op){
+  var d = 'M' + n1(x0) + ',' + n1(y0 + 220) + ' L' + n1(x0) + ',' + n1(y0), x = x0, nx, mid;
+  while (x < x1){
+    nx = Math.min(x1, x + step); mid = (x + nx)/2;
+    d += ' Q' + n1(mid) + ',' + n1(y0 - amp) + ' ' + n1(nx) + ',' + n1(y0);
+    x = nx;
+  }
+  d += ' L' + n1(x1) + ',' + n1(y0 + 220) + ' Z';
+  var s = '<path d="' + d + '" fill="' + fill + '" opacity="' + (op || 1) + '"/>';
+  x = x0;
+  while (x < x1){
+    nx = Math.min(x1, x + step); mid = (x + nx)/2;
+    s += '<path d="M' + n1(mid - step*0.26) + ',' + n1(y0 - amp*0.34) + ' Q' + n1(mid) + ',' + n1(y0 - amp*0.96) + ' ' + n1(mid + step*0.26) + ',' + n1(y0 - amp*0.34) + '" fill="none" stroke="' + crest + '" stroke-width="2.6" stroke-linecap="round" opacity=".92"/>';
+    s += '<path d="M' + n1(mid - step*0.10) + ',' + n1(y0 - amp*0.10) + ' Q' + n1(mid + step*0.02) + ',' + n1(y0 - amp*0.52) + ' ' + n1(mid + step*0.16) + ',' + n1(y0 - amp*0.14) + '" fill="none" stroke="' + crest + '" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>';
+    x = nx;
+  }
+  return s;
+}
+function mwWood(u){
+  var s = '<rect x="40" y="30" width="320" height="320" fill="url(#' + u + 'mwW)"/>';
+  s += '<defs><linearGradient id="' + u + 'mwW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7F0E2"/><stop offset="1" stop-color="#BED8C8"/></linearGradient><radialGradient id="' + u + 'mwWg" cx="50%" cy="46%" r="60%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".46"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs>';
+  s += '<circle cx="200" cy="186" r="150" fill="url(#' + u + 'mwWg)"/>';
+  // soft celadon cloud ribbons
+  s += mwCloud(108, 66, 0.9, '#8FB9A8', 0.42) + mwCloud(296, 104, 0.8, '#8FB9A8', 0.36) + mwCloud(84, 252, 0.95, '#8FB9A8', 0.34) + mwCloud(318, 250, 0.8, '#8FB9A8', 0.34);
+  // gnarled ink-pine branch (left)
+  s += '<path d="M38,306 C70,262 96,226 82,168 C74,136 96,100 132,84 C150,76 162,62 160,48" fill="none" stroke="#3A2A1B" stroke-width="6.4" stroke-linecap="round"/>';
+  s += '<path d="M86,196 C110,190 124,172 128,150" fill="none" stroke="#3A2A1B" stroke-width="4" stroke-linecap="round"/>';
+  s += '<path d="M82,158 C60,146 56,118 66,98" fill="none" stroke="#3A2A1B" stroke-width="3.4" stroke-linecap="round"/>';
+  s += '<path d="M116,92 C132,110 156,112 168,100" fill="none" stroke="#3A2A1B" stroke-width="3.2" stroke-linecap="round"/>';
+  s += '<circle cx="86" cy="196" r="3.4" fill="#2A1D12"/><circle cx="82" cy="158" r="2.8" fill="#2A1D12"/>';
+  // pine needle fans
+  s += mwPineFan(128, 86, 36, '#14503B', 12) + mwPineFan(158, 52, 30, '#14503B', -8) + mwPineFan(66, 94, 32, '#14503B', -26) + mwPineFan(128, 148, 28, '#1B6349', 34) + mwPineFan(66, 148, 26, '#1B6349', -40);
+  // plum branch (right)
+  s += '<path d="M366,300 C340,262 320,236 330,186 C336,156 318,126 298,104 C288,92 286,78 292,66" fill="none" stroke="#2E1F14" stroke-width="5.2" stroke-linecap="round"/>';
+  s += '<path d="M326,196 C306,190 296,172 294,156" fill="none" stroke="#2E1F14" stroke-width="3.2" stroke-linecap="round"/>';
+  s += '<path d="M314,130 C330,138 350,134 358,120" fill="none" stroke="#2E1F14" stroke-width="3" stroke-linecap="round"/>';
+  // plum blossoms
+  s += mwBlossom(296, 96, 10, '#D64B62', '#F2C24E') + mwBlossom(336, 166, 9, '#E77A8B', '#F2C24E') + mwBlossom(318, 216, 10, '#D64B62', '#F2C24E') + mwBlossom(292, 70, 7, '#E77A8B', '#F2C24E') + mwBlossom(350, 122, 7, '#D64B62', '#F2C24E') + mwBlossom(342, 262, 8, '#E77A8B', '#F2C24E');
+  s += '<circle cx="312" cy="112" r="3.2" fill="#C43A52"/><circle cx="300" cy="150" r="2.8" fill="#C43A52"/><circle cx="328" cy="242" r="2.8" fill="#C43A52"/>';
+  return s;
+}
+function mwFire(u){
+  var s = '<rect x="40" y="30" width="320" height="320" fill="url(#' + u + 'mwF)"/>';
+  s += '<defs><linearGradient id="' + u + 'mwF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAD7AC"/><stop offset="1" stop-color="#EEA97A"/></linearGradient><radialGradient id="' + u + 'mwFr" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F3C24E" stop-opacity=".55"/><stop offset="1" stop-color="#F3C24E" stop-opacity="0"/></radialGradient></defs>';
+  // golden rays
+  var i, a;
+  for (i = 0; i < 28; i++){
+    a = i * (360/28) * Math.PI/180;
+    s += '<line x1="' + n1(200 + Math.cos(a)*98) + '" y1="' + n1(150 + Math.sin(a)*98) + '" x2="' + n1(200 + Math.cos(a)*240) + '" y2="' + n1(150 + Math.sin(a)*240) + '" stroke="#F3C24E" stroke-width="3" opacity=".34"/>';
+  }
+  s += '<circle cx="200" cy="150" r="138" fill="url(#' + u + 'mwFr)"/>';
+  // red sun disc
+  s += '<circle cx="200" cy="150" r="104" fill="#D8452C" opacity=".92"/>';
+  s += '<circle cx="200" cy="150" r="104" fill="none" stroke="#F3C24E" stroke-width="3.4" opacity=".9"/>';
+  s += '<circle cx="200" cy="150" r="92" fill="none" stroke="#F7D98B" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round" opacity=".8"/>';
+  // peony leaves + blooms bottom corners
+  s += '<ellipse cx="72" cy="286" rx="34" ry="16" fill="#1E5B4A" opacity=".85" transform="rotate(-24 72 286)"/><ellipse cx="118" cy="304" rx="30" ry="14" fill="#1E5B4A" opacity=".85" transform="rotate(18 118 304)"/>';
+  s += '<ellipse cx="330" cy="294" rx="34" ry="16" fill="#1E5B4A" opacity=".85" transform="rotate(24 330 294)"/><ellipse cx="286" cy="310" rx="30" ry="14" fill="#1E5B4A" opacity=".85" transform="rotate(-16 286 310)"/>';
+  s += mwPeony(88, 272, 40, '#C92F22', '#E0563F', '#F2997F', '#F3C24E');
+  s += mwPeony(318, 280, 36, '#C92F22', '#E0563F', '#F2997F', '#F3C24E');
+  s += mwPeony(64, 214, 22, '#D8452C', '#EC6E55', '#F6AE96', '#F3C24E');
+  s += mwPeony(340, 210, 20, '#D8452C', '#EC6E55', '#F6AE96', '#F3C24E');
+  s += mwPeony(104, 100, 16, '#E0563F', '#F08B72', '#F9C4B0', '#F3C24E');
+  s += mwPeony(300, 86, 14, '#E0563F', '#F08B72', '#F9C4B0', '#F3C24E');
+  return s;
+}
+function mwEarth(u){
+  var s = '<rect x="40" y="30" width="320" height="320" fill="url(#' + u + 'mwE)"/>';
+  s += '<defs><linearGradient id="' + u + 'mwE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E9CC"/><stop offset="1" stop-color="#E8D1A3"/></linearGradient></defs>';
+  // sun & moon (일월)
+  s += '<circle cx="88" cy="92" r="15" fill="#C9372A"/><circle cx="88" cy="92" r="15" fill="none" stroke="#F3C24E" stroke-width="1.6" opacity=".8"/>';
+  s += '<circle cx="312" cy="92" r="13" fill="#FBF4E2" stroke="#B89A5E" stroke-width="1.4"/>';
+  // five peaks (일월오봉도)
+  s += '<path d="M46,340 Q66,250 92,196 Q118,250 140,340 Z" fill="#4E948C"/>';
+  s += '<path d="M260,340 Q282,250 308,196 Q334,250 354,340 Z" fill="#4E948C"/>';
+  s += '<path d="M92,340 Q118,214 146,128 Q174,214 200,340 Z" fill="#3C7F7A"/>';
+  s += '<path d="M200,340 Q226,214 254,128 Q282,214 308,340 Z" fill="#3C7F7A"/>';
+  s += '<path d="M148,340 Q176,182 200,88 Q224,182 252,340 Z" fill="#2F6B66"/>';
+  // ochre mid-bands
+  s += '<path d="M168,318 Q186,280 200,262 Q214,280 232,318 Z" fill="#C89B4A" opacity=".62"/>';
+  s += '<path d="M108,318 Q122,290 136,274 Q150,290 164,318 Z" fill="#C89B4A" opacity=".5"/>';
+  s += '<path d="M236,318 Q250,290 264,274 Q278,290 292,318 Z" fill="#C89B4A" opacity=".5"/>';
+  // white ridge lines
+  s += '<path d="M200,88 Q182,182 158,330" fill="none" stroke="#F6EEDC" stroke-width="1.8" opacity=".8"/>';
+  s += '<path d="M200,88 Q218,182 242,330" fill="none" stroke="#F6EEDC" stroke-width="1.8" opacity=".8"/>';
+  s += '<path d="M146,128 Q130,220 108,330" fill="none" stroke="#F6EEDC" stroke-width="1.5" opacity=".7"/>';
+  s += '<path d="M254,128 Q270,220 292,330" fill="none" stroke="#F6EEDC" stroke-width="1.5" opacity=".7"/>';
+  s += '<path d="M92,196 Q78,260 64,330" fill="none" stroke="#F6EEDC" stroke-width="1.3" opacity=".65"/>';
+  s += '<path d="M308,196 Q322,260 336,330" fill="none" stroke="#F6EEDC" stroke-width="1.3" opacity=".65"/>';
+  // water lines on the centre peak
+  s += '<path d="M190,168 L186,296" fill="none" stroke="#EAF3F1" stroke-width="1.6" stroke-dasharray="10 6" opacity=".55"/>';
+  s += '<path d="M210,168 L214,296" fill="none" stroke="#EAF3F1" stroke-width="1.6" stroke-dasharray="10 6" opacity=".55"/>';
+  // minhwa white clouds with curls
+  s += mwCloud(86, 148, 0.95, '#FFF9EA', 0.92) + mwCloud(314, 150, 0.95, '#FFF9EA', 0.92);
+  s += mwCloud(116, 238, 1.05, '#FFF9EA', 0.88) + mwCloud(284, 238, 1.05, '#FFF9EA', 0.88);
+  s += mwCloud(200, 58, 0.8, '#FFF9EA', 0.85);
+  // neat bottom band (띠)
+  s += '<rect x="40" y="318" width="320" height="7" fill="#C89B4A" opacity=".88"/>';
+  s += '<rect x="40" y="325" width="320" height="12" fill="#2F6B66" opacity=".92"/>';
+  return s;
+}
+function mwMetal(u){
+  var s = '<rect x="40" y="30" width="320" height="320" fill="url(#' + u + 'mwM)"/>';
+  s += '<defs><linearGradient id="' + u + 'mwM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E3B57"/><stop offset="1" stop-color="#172033"/></linearGradient><radialGradient id="' + u + 'mwMr" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F5EAC9" stop-opacity=".38"/><stop offset="1" stop-color="#F5EAC9" stop-opacity="0"/></radialGradient></defs>';
+  // full moon
+  s += '<circle cx="200" cy="148" r="132" fill="url(#' + u + 'mwMr)"/>';
+  s += '<circle cx="200" cy="148" r="92" fill="#F5EAC9"/>';
+  s += '<circle cx="200" cy="148" r="101" fill="none" stroke="#F5EAC9" stroke-width="1.6" opacity=".4"/>';
+  s += '<circle cx="168" cy="118" r="13" fill="#D9C79B" opacity=".3"/><circle cx="232" cy="168" r="18" fill="#D9C79B" opacity=".26"/><circle cx="186" cy="196" r="9" fill="#D9C79B" opacity=".26"/>';
+  // stars
+  var st = [[70,58],[104,48],[318,52],[336,78],[60,120],[346,112]];
+  for (var i = 0; i < st.length; i++) s += '<circle cx="' + st[i][0] + '" cy="' + st[i][1] + '" r="1.5" fill="#F5EAC9" opacity=".62"/>';
+  // flying geese
+  var gg = [[92,98,1],[120,78,0.9],[300,102,0.95],[324,122,0.8],[142,58,0.8]];
+  for (var j = 0; j < gg.length; j++){
+    var x = gg[j][0], y = gg[j][1], k = gg[j][2];
+    s += '<path d="M' + n1(x-7*k) + ',' + n1(y+2*k) + ' Q' + n1(x-3*k) + ',' + n1(y-4*k) + ' ' + n1(x) + ',' + n1(y+1*k) + ' Q' + n1(x+3*k) + ',' + n1(y-4*k) + ' ' + n1(x+7*k) + ',' + n1(y+2*k) + '" fill="none" stroke="#E8DCBE" stroke-width="2" stroke-linecap="round" opacity=".82"/>';
+  }
+  // silver cloud wisps
+  s += mwCloud(88, 186, 0.9, '#C9D4E4', 0.22) + mwCloud(316, 196, 0.85, '#C9D4E4', 0.22);
+  // chrysanthemum clusters (red & yellow)
+  s += '<ellipse cx="70" cy="288" rx="32" ry="14" fill="#1C3B33" opacity=".9" transform="rotate(-22 70 288)"/><ellipse cx="112" cy="304" rx="28" ry="13" fill="#1C3B33" opacity=".9" transform="rotate(18 112 304)"/>';
+  s += '<ellipse cx="332" cy="290" rx="32" ry="14" fill="#1C3B33" opacity=".9" transform="rotate(22 332 290)"/><ellipse cx="290" cy="306" rx="28" ry="13" fill="#1C3B33" opacity=".9" transform="rotate(-16 290 306)"/>';
+  s += mwChrys(84, 276, 36, '#C83A2C', '#E9675A', '#F3C24E');
+  s += mwChrys(60, 232, 20, '#E3B040', '#F2CF72', '#B3431F');
+  s += mwChrys(318, 274, 38, '#E3B040', '#F2CF72', '#B3431F');
+  s += mwChrys(342, 226, 20, '#C83A2C', '#E9675A', '#F3C24E');
+  s += mwChrys(104, 98, 13, '#E3B040', '#F2CF72', '#B3431F');
+  return s;
+}
+function mwWater(u){
+  var s = '<rect x="40" y="30" width="320" height="320" fill="url(#' + u + 'mwWa)"/>';
+  s += '<defs><linearGradient id="' + u + 'mwWa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE8EE"/><stop offset=".42" stop-color="#A9C8DA"/><stop offset=".62" stop-color="#2C6BA6"/><stop offset="1" stop-color="#163F70"/></linearGradient></defs>';
+  // silver moon (right)
+  s += '<circle cx="294" cy="86" r="30" fill="#FBF4E0" opacity=".22"/>';
+  s += '<circle cx="294" cy="86" r="19" fill="#FBF4E0"/>';
+  // fine rain lines
+  var i, x, y;
+  for (i = 0; i < 18; i++){
+    x = 56 + i * 17.5; y = 44 + ((i * 37) % 86);
+    s += '<line x1="' + n1(x) + '" y1="' + n1(y) + '" x2="' + n1(x - 7) + '" y2="' + n1(y + 22) + '" stroke="#FFFFFF" stroke-width="1" opacity=".34" stroke-linecap="round"/>';
+  }
+  // layered indigo minhwa waves
+  s += mwWaveBand(206, 15, '#3A7FB8', '#EAF3F8', 36, 364, 34);
+  s += mwWaveBand(232, 17, '#2A6AA4', '#EAF3F8', 36, 364, 42);
+  s += mwWaveBand(262, 19, '#1F568C', '#F2F8FB', 36, 364, 50);
+  s += mwWaveBand(296, 21, '#164370', '#F2F8FB', 36, 364, 60);
+  // silver moonlight shimmer on the water
+  for (i = 0; i < 9; i++){
+    var w = 26 - i * 1.6, yy = 180 + i * 15;
+    s += '<rect x="' + n1(294 - w/2) + '" y="' + yy + '" width="' + n1(w) + '" height="3.4" rx="1.7" fill="#FBF4E0" opacity="' + (0.62 - i*0.05).toFixed(2) + '"/>';
+  }
+  return s;
+}
+function bgMinhwa(ctx){
+  var id = ctx.elId;
+  if (id === 'wood')  return mwWood(ctx.u);
+  if (id === 'fire')  return mwFire(ctx.u);
+  if (id === 'earth') return mwEarth(ctx.u);
+  if (id === 'metal') return mwMetal(ctx.u);
+  return mwWater(ctx.u);
+}
+
+/* ---------- background / aura ---------- */
+function star(x, y, s, c){
+  return '<path d="M' + x + ',' + (y-s) + ' Q' + x + ',' + y + ' ' + (x+s) + ',' + y + ' Q' + x + ',' + y + ' ' + x + ',' + (y+s) + ' Q' + x + ',' + y + ' ' + (x-s) + ',' + y + ' Q' + x + ',' + y + ' ' + x + ',' + (y-s) + ' Z" fill="' + c + '"/>';
+}
+function bgInside(ctx){
+  if (ctx.th && ctx.th.hwatu) return bgMinhwa(ctx);
+  var el=ctx.el, u=ctx.u, pt=ctx.parts;
+  var s = '<circle cx="200" cy="186" r="150" fill="' + el.w + '"/>';
+  s += '<circle cx="200" cy="186" r="150" fill="url(#' + u + 'hl)"/>';
+  s += '<circle cx="128" cy="252" r="96" fill="url(#' + u + 'w1)"/>';
+  s += '<circle cx="276" cy="126" r="88" fill="url(#' + u + 'w2)"/>';
+  s += '<ellipse cx="206" cy="304" rx="122" ry="62" fill="url(#' + u + 'w1)" opacity=".5"/>';
+  if (pt.aura === 'mist'){
+    s += '<circle cx="150" cy="236" r="62" fill="' + el.c + '" opacity=".10"/>';
+    s += '<circle cx="256" cy="150" r="54" fill="' + el.c + '" opacity=".10"/>';
+  }
+  if (pt.aura === 'sparkle'){
+    var st = [[262,46,4.2],[138,46,3.8],[316,88,5],[84,88,4],[349,148,3.2],[51,148,3.6],[292,64,2.4],[108,64,2.2]];
+    for (var i = 0; i < st.length; i++) s += star(st[i][0], st[i][1], st[i][2], el.c);
+    var dots = [[236,40],[164,40],[340,118],[60,118]];
+    for (var j = 0; j < dots.length; j++) s += '<circle cx="' + dots[j][0] + '" cy="' + dots[j][1] + '" r="1.6" fill="' + el.c + '" opacity=".7"/>';
+  }
+  s += '<circle cx="200" cy="186" r="148.5" fill="none" stroke="' + el.d + '" stroke-opacity=".16" stroke-width="2.4"/>';
+  return s;
+}
+function auraRings(aura, el, u){
+  var c = el.c, cy = 186, out = '';
+  if (aura === 'halo'){
+    out += '<circle cx="200" cy="' + cy + '" r="150" fill="none" stroke="' + c + '" stroke-width="2.4"/>';
+    out += '<circle cx="200" cy="' + cy + '" r="143.5" fill="none" stroke="' + c + '" stroke-width="1" opacity=".5"/>';
+    out += '<circle cx="200" cy="' + cy + '" r="146.5" fill="none" stroke="' + c + '" stroke-width="5" opacity=".13" stroke-dasharray="150 84 36 118" stroke-linecap="round" transform="rotate(-42 200 ' + cy + ')"/>';
+  } else if (aura === 'rings'){
+    out += '<circle cx="200" cy="' + cy + '" r="150" fill="none" stroke="' + c + '" stroke-width="2.2"/>';
+    out += '<circle cx="200" cy="' + cy + '" r="141" fill="none" stroke="' + c + '" stroke-width="2.0" stroke-dasharray="1.4 7" stroke-linecap="round" opacity=".9"/>';
+    out += '<circle cx="200" cy="' + cy + '" r="159" fill="none" stroke="' + c + '" stroke-width="1.4" stroke-dasharray="1 6" stroke-linecap="round" opacity=".55"/>';
+  } else if (aura === 'mist'){
+    out += '<circle cx="200" cy="' + cy + '" r="150" fill="none" stroke="' + c + '" stroke-width="1.6" opacity=".45"/>';
+    out += '<circle cx="200" cy="' + cy + '" r="155" fill="none" stroke="' + c + '" stroke-width="5" opacity=".08" stroke-dasharray="90 60 30 80" stroke-linecap="round"/>';
+  } else if (aura === 'sparkle'){
+    out += '<circle cx="200" cy="' + cy + '" r="150" fill="none" stroke="' + c + '" stroke-width="1.8" opacity=".8"/>';
+    var st = [[316,88,5],[84,88,4],[349,148,3.2],[51,148,3.6],[300,272,4],[100,270,3.6]];
+    for (var i = 0; i < st.length; i++) out += star(st[i][0], st[i][1], st[i][2], c);
+  }
+  return out;
+}
+
+/* ---------- seal (stone-carved) ---------- */
+function sealSVG(cxs, cys, h, text, th, rot, sid, fontFam){
+  var sFont = fontFam || SERIF;
+  var cs = Array.from(String(text || '')).slice(0, 2);
+  if (!cs.length) cs = ['五'];
+  var half = h/2, i, all = cs.join(''), seed = 0;
+  for (i = 0; i < all.length; i++) seed = (seed*31 + all.charCodeAt(i)) >>> 0;
+  function rnd(){ seed = (seed*1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+  var r = h*0.07;
+  var j1 = (rnd()-0.5)*h*0.03, j2 = (rnd()-0.5)*h*0.03, j3 = (rnd()-0.5)*h*0.03;
+  // slightly hand-cut square
+  var d = 'M' + n1(r) + ',' + n1(1.2+j1)
+    + ' L' + n1(half) + ',' + n1(0.8+j2)
+    + ' L' + n1(h-r) + ',' + n1(1.1+j3)
+    + ' Q' + n1(h-1.2) + ',' + n1(1.2) + ' ' + n1(h-1.1+j2) + ',' + n1(r)
+    + ' L' + n1(h-0.9+j1) + ',' + n1(half)
+    + ' L' + n1(h-1.1+j3) + ',' + n1(h-r)
+    + ' Q' + n1(h-1.2) + ',' + n1(h-1.2) + ' ' + n1(h-r) + ',' + n1(h-1.1+j2)
+    + ' L' + n1(half) + ',' + n1(h-0.8+j1)
+    + ' L' + n1(r) + ',' + n1(h-1.2+j3)
+    + ' Q' + n1(1.2) + ',' + n1(h-1.2) + ' ' + n1(1.1+j2) + ',' + n1(h-r)
+    + ' L' + n1(0.9+j3) + ',' + n1(half)
+    + ' L' + n1(1.1+j1) + ',' + n1(r)
+    + ' Q' + n1(1.2) + ',' + n1(1.2) + ' ' + n1(r) + ',' + n1(1.2+j1) + ' Z';
+  var fs = cs.length === 1 ? h*0.52 : h*0.40;
+  var g = '<g transform="translate(' + n1(cxs) + ',' + n1(cys) + ') rotate(' + rot + ') translate(' + (-half) + ',' + (-half) + ')">';
+  g += '<path d="' + d + '" fill="' + th.seal + '"/>';
+  // carved inner border (double)
+  g += '<rect x="' + n1(h*0.105) + '" y="' + n1(h*0.105) + '" width="' + n1(h*0.79) + '" height="' + n1(h*0.79) + '" rx="' + n1(h*0.045) + '" fill="none" stroke="' + th.sealT + '" stroke-width="' + n1(h*0.030) + '" opacity=".58"/>';
+  g += '<rect x="' + n1(h*0.155) + '" y="' + n1(h*0.155) + '" width="' + n1(h*0.69) + '" height="' + n1(h*0.69) + '" rx="' + n1(h*0.03) + '" fill="none" stroke="' + th.sealT + '" stroke-width="' + n1(h*0.012) + '" opacity=".30"/>';
+  if (cs.length === 1){
+    g += '<text x="' + n1(half) + '" y="' + n1(half + fs*0.355) + '" text-anchor="middle" font-family="' + sFont + '" font-weight="700" font-size="' + n1(fs) + '" fill="' + th.sealT + '">' + esc(cs[0]) + '</text>';
+  } else {
+    g += '<text x="' + n1(half) + '" y="' + n1(half - h*0.055) + '" text-anchor="middle" font-family="' + sFont + '" font-weight="700" font-size="' + n1(fs) + '" fill="' + th.sealT + '">' + esc(cs[0]) + '</text>';
+    g += '<text x="' + n1(half) + '" y="' + n1(half + fs*0.90) + '" text-anchor="middle" font-family="' + sFont + '" font-weight="700" font-size="' + n1(fs) + '" fill="' + th.sealT + '">' + esc(cs[1]) + '</text>';
+  }
+  // worn ink specks (border-biased) + edge chips
+  for (i = 0; i < 7; i++){
+    var sx, sy, k;
+    if (i < 4){
+      // near an edge
+      var side = Math.floor(rnd()*4), tpos = h*0.15 + rnd()*h*0.70, inset = h*(0.02 + rnd()*0.05);
+      if (side === 0){ sx = tpos; sy = inset; }
+      else if (side === 1){ sx = h - inset; sy = tpos; }
+      else if (side === 2){ sx = tpos; sy = h - inset; }
+      else { sx = inset; sy = tpos; }
+      k = h*(0.014 + rnd()*0.014);
+    } else {
+      sx = h*0.14 + rnd()*h*0.72; sy = h*0.14 + rnd()*h*0.72;
+      k = h*(0.008 + rnd()*0.008);
+    }
+    g += '<circle cx="' + n1(sx) + '" cy="' + n1(sy) + '" r="' + n1(k) + '" fill="' + th.sealT + '" opacity="' + (0.26 + rnd()*0.2).toFixed(2) + '"/>';
+  }
+  for (i = 0; i < 3; i++){
+    var cx2 = i === 0 ? 1 : (i === 1 ? h-1 : h*0.30 + rnd()*h*0.4);
+    var cy2 = i === 0 ? h*0.32 + rnd()*h*0.36 : (i === 1 ? h*0.6 + rnd()*h*0.3 : (rnd() < 0.5 ? 0.6 : h-0.6));
+    g += '<circle cx="' + n1(cx2) + '" cy="' + n1(cy2) + '" r="' + n1(h*(0.018 + rnd()*0.016)) + '" fill="' + th.tile1 + '" opacity=".9"/>';
+  }
+  g += '</g>';
+  return g;
+}
+
+/* ---------- face shading ---------- */
+function faceShadeS(ctx){
+  var g=ctx.g, sk=ctx.sk, u=ctx.u, pt=ctx.parts;
+  var cx=g.cx, top=g.top, hw=g.hw, chinY=g.chinY, H=g.H;
+  var s = '<g clip-path="url(#' + u + 'f)">';
+  // right-side form shadow (light from upper-left) — soft radial falloff
+  s += '<ellipse cx="' + n1(cx+hw*0.98) + '" cy="' + n1(top+H*0.56) + '" rx="' + n1(hw*0.92) + '" ry="' + n1(H*0.60) + '" fill="url(#' + u + 'sh)" opacity=".8"/>';
+  // left edge bounce (very light)
+  s += '<ellipse cx="' + n1(cx-hw*0.96) + '" cy="' + n1(top+H*0.62) + '" rx="' + n1(hw*0.34) + '" ry="' + n1(H*0.34) + '" fill="url(#' + u + 'sh)" opacity=".3"/>';
+  // chin underside
+  s += '<ellipse cx="' + cx + '" cy="' + n1(chinY-2) + '" rx="' + n1(g.cw*1.4) + '" ry="10" fill="url(#' + u + 'dk)" opacity=".5"/>';
+  // key light (upper-left) — broad, barely-there lift so no patch edge shows
+  s += '<ellipse cx="' + n1(cx-hw*0.30) + '" cy="' + n1(top+H*0.34) + '" rx="' + n1(hw*1.00) + '" ry="' + n1(H*0.40) + '" fill="url(#' + u + 'kl)" opacity=".10"/>';
+  // eye sockets (soft)
+  s += '<ellipse cx="' + n1(cx-g.sp) + '" cy="' + n1(g.browY+9) + '" rx="' + n1(g.ew*1.7) + '" ry="' + n1(g.ew*0.95) + '" fill="url(#' + u + 'sh)" opacity=".42"/>';
+  s += '<ellipse cx="' + n1(cx+g.sp) + '" cy="' + n1(g.browY+9) + '" rx="' + n1(g.ew*1.7) + '" ry="' + n1(g.ew*0.95) + '" fill="url(#' + u + 'sh)" opacity=".5"/>';
+  // cheek hollows (soft)
+  s += '<ellipse cx="' + n1(cx-hw*0.58) + '" cy="' + n1(g.noseBase+2) + '" rx="' + n1(hw*0.26) + '" ry="' + n1(H*0.12) + '" fill="url(#' + u + 'sh)" opacity=".34"/>';
+  s += '<ellipse cx="' + n1(cx+hw*0.60) + '" cy="' + n1(g.noseBase+2) + '" rx="' + n1(hw*0.28) + '" ry="' + n1(H*0.13) + '" fill="url(#' + u + 'sh)" opacity=".5"/>';
+  // light hatch strokes on the right jaw (print texture)
+  var hx0 = cx + hw*0.64, hy0 = g.jY - 8;
+  for (var i = 0; i < 4; i++){
+    s += '<line x1="' + n1(hx0+i*5) + '" y1="' + n1(hy0+i*2.2) + '" x2="' + n1(hx0+i*5-8) + '" y2="' + n1(hy0+i*2.2+11) + '" stroke="' + sk.deep + '" stroke-width="1" opacity=".2" stroke-linecap="round"/>';
+  }
+  s += '</g>';
+  return s;
+}
+
+/* ---------- ears + neck + robe ---------- */
+function earsS(ctx){
+  var g=ctx.g, sk=ctx.sk, th=ctx.th;
+  var cx=g.cx, hw=g.hw, ey=g.eyeY + g.ew*0.55, s = '';
+  [-1,1].forEach(function(sg){
+    var ex = cx + sg*(hw+1);
+    s += '<path d="M' + xy(ex, ey-13) + ' C' + xy(ex+sg*7.5, ey-14.5) + ' ' + xy(ex+sg*10, ey-4) + ' ' + xy(ex+sg*8.4, ey+4) + ' C' + xy(ex+sg*7.4, ey+10.5) + ' ' + xy(ex+sg*3.6, ey+15) + ' ' + xy(ex, ey+13.5) + ' Z" fill="' + sk.base + '" stroke="' + th.line + '" stroke-width="1.9" stroke-linejoin="round"/>';
+    s += '<path d="M' + xy(ex+sg*1.2, ey-7.5) + ' C' + xy(ex+sg*5.2, ey-7.5) + ' ' + xy(ex+sg*6.2, ey-1.5) + ' ' + xy(ex+sg*4.2, ey+3.2) + '" fill="none" stroke="' + th.line + '" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>';
+    s += '<path d="M' + xy(ex+sg*1.5, ey+7) + ' Q' + xy(ex+sg*3.5, ey+6) + ' ' + xy(ex+sg*4.2, ey+3.2) + '" fill="none" stroke="' + sk.shade + '" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>';
+  });
+  return s;
+}
+function neckRobeS(ctx, bw){
+  var g=ctx.g, sk=ctx.sk, th=ctx.th, el=ctx.el, u=ctx.u;
+  var cx=g.cx, chinY=g.chinY, shTop = chinY + 13, s = '';
+  // neck
+  s += '<path d="M' + xy(cx-16, chinY-22) + ' C' + xy(cx-15, chinY-6) + ' ' + xy(cx-17, chinY+4) + ' ' + xy(cx-19, shTop+4) + ' L' + xy(cx+19, shTop+4) + ' C' + xy(cx+17, chinY+4) + ' ' + xy(cx+15, chinY-6) + ' ' + xy(cx+16, chinY-22) + ' Z" fill="' + sk.base + '"/>';
+  // neck side shading
+  s += '<path d="M' + xy(cx+5, chinY-12) + ' C' + xy(cx+7, chinY+2) + ' ' + xy(cx+9, shTop-8) + ' ' + xy(cx+13, shTop+2) + ' L' + xy(cx+19, shTop+4) + ' C' + xy(cx+17, chinY+4) + ' ' + xy(cx+15, chinY-6) + ' ' + xy(cx+16, chinY-22) + ' Z" fill="' + sk.shade + '" opacity=".62"/>';
+  // jaw cast shadow
+  s += '<ellipse cx="' + cx + '" cy="' + n1(chinY+3) + '" rx="19" ry="10" fill="' + sk.deep + '" opacity=".5"/>';
+  // shoulders / robe
+  var shd = 'M' + xy(cx-152*bw, 404)
+    + ' C' + xy(cx-136*bw, shTop+40) + ' ' + xy(cx-86*bw, shTop+16) + ' ' + xy(cx-30*bw, shTop+8)
+    + ' L' + xy(cx-29*bw, shTop+1) + ' L' + xy(cx+29*bw, shTop+1) + ' L' + xy(cx+30*bw, shTop+8)
+    + ' C' + xy(cx+86*bw, shTop+16) + ' ' + xy(cx+136*bw, shTop+40) + ' ' + xy(cx+152*bw, 404) + ' Z';
+  s += '<path d="' + shd + '" fill="' + el.d + '"/>';
+  s += '<path d="' + shd + '" fill="url(#' + u + 'rbc)"/>';
+  // wrap collars
+  s += '<path d="M' + xy(cx-30*bw, shTop+3) + ' Q' + xy(cx-12, shTop+30) + ' ' + xy(cx+2, shTop+62) + '" fill="none" stroke="' + el.w + '" stroke-width="4.2" stroke-linecap="round" opacity=".88"/>';
+  s += '<path d="M' + xy(cx+30*bw, shTop+3) + ' Q' + xy(cx+10, shTop+26) + ' ' + xy(cx-13, shTop+56) + '" fill="none" stroke="' + el.w + '" stroke-width="4.2" stroke-linecap="round" opacity=".88"/>';
+  // fold hints
+  s += '<path d="M' + xy(cx-56*bw, shTop+17) + ' Q' + xy(cx-46*bw, shTop+26) + ' ' + xy(cx-38*bw, shTop+42) + '" fill="none" stroke="' + el.w + '" stroke-width="1.4" opacity=".32"/>';
+  s += '<path d="M' + xy(cx+56*bw, shTop+17) + ' Q' + xy(cx+46*bw, shTop+26) + ' ' + xy(cx+38*bw, shTop+42) + '" fill="none" stroke="' + el.w + '" stroke-width="1.4" opacity=".32"/>';
+  return s;
+}
+
+/* ---------- seal text ---------- */
+function sealTextOf(st){
+  var raw = st.seal ? String(st.seal).trim() : '';
+  return raw ? Array.from(raw).slice(0, 2).join('') : ELEMENT_META[st.element].kanji;
+}
+
+/* ---------- assembled avatar (400 × 400 coordinates) ---------- */
+function avatarGroup(st, u){
+  var th = THEMES[st.theme], el = th.el[st.element], pt = st.parts, g = geomOf(pt);
+  var sk = SKIN_TONES[pt.skin] || SKIN_TONES.fair;
+  var hc = HAIR_COLORS[pt.hairColor] || HAIR_COLORS.ink;
+  var ec = EYE_COLORS[pt.eyeColor] || EYE_COLORS.obsidian;
+  var ctx = { th:th, el:el, parts:pt, g:g, sk:sk, hc:hc, ec:ec, u:u, elId:st.element };
+  var cx=g.cx, top=g.top, hw=g.hw, chinY=g.chinY;
+  var cid = u + 'c', fid = u + 'f';
+  var bw = ({slim:0.9, regular:1.0, broad:1.14})[pt.build] || 1;
+  var mw = mouthW(g, pt.mouth);
+  var s = '';
+  s += '<defs>'
+    + '<clipPath id="' + cid + '"><circle cx="200" cy="186" r="150"/></clipPath>'
+    + '<clipPath id="' + fid + '"><path d="' + faceD(g) + '"/></clipPath>'
+    + '<radialGradient id="' + u + 'hl" cx="50%" cy="40%" r="62%"><stop offset="0" stop-color="#FFFFFF" stop-opacity="' + th.hl + '"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>'
+    + '<radialGradient id="' + u + 'w1"><stop offset="0" stop-color="' + el.c + '" stop-opacity=".34"/><stop offset=".6" stop-color="' + el.c + '" stop-opacity=".14"/><stop offset="1" stop-color="' + el.c + '" stop-opacity="0"/></radialGradient>'
+    + '<radialGradient id="' + u + 'w2"><stop offset="0" stop-color="' + el.d + '" stop-opacity=".22"/><stop offset="1" stop-color="' + el.d + '" stop-opacity="0"/></radialGradient>'
+    + '<linearGradient id="' + u + 'sk" x1="0" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="' + sk.base + '"/><stop offset=".62" stop-color="' + sk.base + '"/><stop offset="1" stop-color="' + sk.shade + '"/></linearGradient>'
+    + '<linearGradient id="' + u + 'ng" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + sk.shade + '" stop-opacity="0"/><stop offset="1" stop-color="' + sk.shade + '" stop-opacity=".72"/></linearGradient>'
+    + '<radialGradient id="' + u + 'sh"><stop offset="0" stop-color="' + sk.shade + '" stop-opacity=".62"/><stop offset="1" stop-color="' + sk.shade + '" stop-opacity="0"/></radialGradient>'
+    + '<radialGradient id="' + u + 'dk"><stop offset="0" stop-color="' + sk.deep + '" stop-opacity=".5"/><stop offset="1" stop-color="' + sk.deep + '" stop-opacity="0"/></radialGradient>'
+    + '<radialGradient id="' + u + 'kl"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>'
+    + '<linearGradient id="' + u + 'fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + hc.c + '" stop-opacity=".9"/><stop offset="1" stop-color="' + hc.c + '" stop-opacity="0"/></linearGradient>'
+    + '<pattern id="' + u + 'st" width="3.4" height="3.4" patternUnits="userSpaceOnUse"><circle cx="1.1" cy="1.2" r=".62" fill="' + hc.c + '" opacity=".6"/><circle cx="2.6" cy="2.7" r=".5" fill="' + hc.c + '" opacity=".5"/></pattern>'
+    + '<linearGradient id="' + u + 'rbc" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="' + el.c + '" stop-opacity=".38"/><stop offset="1" stop-color="' + el.d + '" stop-opacity="0"/></linearGradient>'
+    + '</defs>';
+  s += '<g clip-path="url(#' + cid + ')">';
+  s += bgInside(ctx);
+  s += earsS(ctx);
+  s += hairBack(ctx);
+  s += neckRobeS(ctx, bw);
+  s += '<path d="' + faceD(g) + '" fill="url(#' + u + 'sk)"/>';
+  s += faceShadeS(ctx);
+  s += '<path d="' + faceD(g) + '" fill="none" stroke="' + th.line + '" stroke-width="2.3" stroke-linejoin="round" stroke-opacity=".92"/>';
+  s += marksS(ctx);
+  s += browsS(ctx);
+  s += eyesS(ctx);
+  s += noseS(ctx);
+  s += beardBackS(ctx, mw);
+  s += mouthS(ctx);
+  s += beardFrontS(ctx, mw);
+  s += hairFront(ctx);
+  s += glassesS(ctx);
+  s += '</g>';
+  s += auraRings(pt.aura, el, u);
+  s += sealSVG(298, 302, 52, sealTextOf(st), th, -4, u + 's', (ELEMENT_TYPE[st.element] || ELEMENT_TYPE.wood).stack);
+  return s;
+}
+
+
+function noiseSVG(th, u, w, h){
+  var c = th.noiseRGB;
+  return '<filter id="'+u+'n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.86" numOctaves="2" seed="7" stitchTiles="stitch"/>'
+    + '<feColorMatrix type="matrix" values="0 0 0 0 '+c[0]+'  0 0 0 0 '+c[1]+'  0 0 0 0 '+c[2]+'  0 0 0 0.6 0"/></filter>'
+    + '<rect width="'+w+'" height="'+h+'" filter="url(#'+u+'n)" opacity="'+th.noiseOp+'"/>';
+}
+
+/* ---------- v0.4 hwatu card frame (minhwa theme) ---------- */
+function hwatuCorner(x, y, r, gold, crimson){
+  var s = '', i, a;
+  for (i = 0; i < 4; i++){
+    a = i * 90 * Math.PI/180;
+    s += '<circle cx="' + n1(x + Math.cos(a)*r*0.56) + '" cy="' + n1(y + Math.sin(a)*r*0.56) + '" r="' + n1(r*0.40) + '" fill="' + gold + '"/>';
+  }
+  return s + '<circle cx="' + n1(x) + '" cy="' + n1(y) + '" r="' + n1(r*0.30) + '" fill="' + crimson + '"/>';
+}
+function hwatuFrame(W, H, th, u, variant){
+  var hw = th.hwatu, c = hw.crimson, g = hw.gold, ink = th.ink, s = '';
+  var sq = variant === 'square';
+  var band = sq ? 16 : 18, inset = sq ? 8 : 10;
+  var gIn = sq ? 26 : 30, iIn = sq ? 33 : 39, cr = sq ? 50 : 56, crr = sq ? 11 : 12;
+  s += '<rect x="' + inset + '" y="' + inset + '" width="' + (W - inset*2) + '" height="' + (H - inset*2) + '" fill="none" stroke="' + c + '" stroke-width="' + band + '"/>';
+  s += '<rect x="' + gIn + '" y="' + gIn + '" width="' + (W - gIn*2) + '" height="' + (H - gIn*2) + '" fill="none" stroke="' + g + '" stroke-width="' + (sq ? 2.6 : 3) + '"/>';
+  s += '<rect x="' + iIn + '" y="' + iIn + '" width="' + (W - iIn*2) + '" height="' + (H - iIn*2) + '" fill="none" stroke="' + ink + '" stroke-opacity=".38" stroke-width="1.2"/>';
+  s += hwatuCorner(cr, cr, crr, g, c) + hwatuCorner(W - cr, cr, crr, g, c) + hwatuCorner(cr, H - cr, crr, g, c) + hwatuCorner(W - cr, H - cr, crr, g, c);
+  return s;
+}
+
+/* ---------- 1:1 export tile (1024 × 1024) ---------- */
+function squareSVG(st){
+  var th = THEMES[st.theme], el = th.el[st.element], meta = ELEMENT_META[st.element], u = uidc();
+  var e = meta[st.lang] || meta.en;
+  var tp = ELEMENT_TYPE[st.element] || ELEMENT_TYPE.wood;
+  var rar = rarityOf(st), arch = archetypeOf(st);
+  var ko = st.lang === 'ko', hw = !!th.hwatu;
+  var title = ko ? arch.titleKo : arch.titleEn;
+  var topTxt = (ko ? e.name + ' ' : e.name.toUpperCase() + ' ') + '· ' + meta.kanji;
+  var tierTxt = ko ? rar.tierKo : rar.tierEn.toUpperCase();
+  var freqTxt = ko ? ('약 ' + fmtNum(rar.n) + '명 중 1명꼴 (이론)') : ('~1 IN ' + fmtNum(rar.n) + ' (THEORETICAL)');
+  var styleP = tp.style === 'italic' ? 'italic' : '';
+  var topY = hw ? 68 : 46;
+  var tY = hw ? 900 : 912, rY = hw ? 934 : 950, oY = hw ? 966 : 992;
+  var tLs = n1(tp.svg.head * 0.8);
+  var tFit = fitTracked(title, 860, styleP, tp.fw, tp.stack, hw ? 34 : 38, 22, tLs);
+  var aria = 'ORETHUM five element face portrait — ' + e.name + ' (' + meta.kanji + '), ' + arch.titleEn + ', ' + rar.tierEn + ', ~1 in ' + rar.n;
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="'+esc(aria)+'">';
+  s += '<defs><radialGradient id="'+u+'bg" cx="50%" cy="44%" r="78%"><stop offset="0" stop-color="'+th.tile1+'"/><stop offset="1" stop-color="'+th.tile2+'"/></radialGradient></defs>';
+  s += '<rect width="1024" height="1024" fill="url(#'+u+'bg)"/>';
+  s += '<g transform="scale(2.56)">' + avatarGroup(st, u) + '</g>';
+  s += '<text x="512" y="'+topY+'" text-anchor="middle" font-family="'+tp.stack+'" font-style="'+tp.style+'" font-weight="'+tp.fw+'" font-size="'+((hw ? 17 : 19))+'" letter-spacing="'+tp.svg.top+'" fill="'+el.c+'" opacity=".95">'+esc(topTxt)+'</text>';
+  s += '<text x="512" y="'+tY+'" text-anchor="middle" font-family="'+tp.stack+'" font-style="'+tp.style+'" font-weight="'+tp.fw+'" font-size="'+tFit.size+'" letter-spacing="'+tLs+'" fill="'+th.ink+'">'+esc(title)+'</text>';
+  s += '<text x="512" y="'+rY+'" text-anchor="middle" font-family="'+tp.stack+'" font-style="'+tp.style+'" font-weight="'+tp.fw+'" font-size="14" letter-spacing="'+tp.svg.rarity+'" fill="'+th.ink2+'" opacity=".9"><tspan fill="'+el.c+'">'+esc(tierTxt)+'</tspan> · '+esc(freqTxt)+'</text>';
+  s += '<text x="512" y="'+oY+'" text-anchor="middle" font-family="'+tp.stack+'" font-style="'+tp.style+'" font-weight="'+tp.fw+'" font-size="16" letter-spacing="'+tp.svg.bottom+'" fill="'+el.c+'" opacity=".82">ORETHUM</text>';
+  if (hw) s += hwatuFrame(1024, 1024, th, u, 'square');
+  s += noiseSVG(th, u, 1024, 1024);
+  if (!hw) s += '<rect x="11" y="11" width="1002" height="1002" fill="none" stroke="'+th.ink+'" stroke-opacity=".16" stroke-width="2"/>';
+  s += '</svg>';
+  return s;
+}
+
+/* ---------- text measure / wrap ---------- */
+function measureW(text, font){ _mc.font = font; return _mc.measureText(text).width; }
+function wrapText(text, maxW, font){
+  _mc.font = font;
+  var words = String(text).split(/\s+/).filter(Boolean), lines = [], cur = '', i, j;
+  function addWord(w){
+    var test = cur ? cur + ' ' + w : w;
+    if (_mc.measureText(test).width <= maxW){ cur = test; return; }
+    if (cur){ lines.push(cur); cur = ''; }
+    if (_mc.measureText(w).width <= maxW){ cur = w; return; }
+    var seg = '', chars = Array.from(w);
+    for (j = 0; j < chars.length; j++){
+      var t2 = seg + chars[j];
+      if (_mc.measureText(t2).width <= maxW) seg = t2;
+      else { lines.push(seg); seg = chars[j]; }
+    }
+    cur = seg;
+  }
+  for (i = 0; i < words.length; i++) addWord(words[i]);
+  if (cur) lines.push(cur);
+  return lines;
+}
+function fitBlock(text, maxW, maxLines, weightStyle, family, start, min){
+  var sz, font, lines;
+  for (sz = start; sz >= min; sz--){
+    font = weightStyle + ' ' + sz + 'px ' + family;
+    lines = wrapText(text, maxW, font);
+    if (lines.length <= maxLines) return {size:sz, font:font, lines:lines};
+  }
+  font = weightStyle + ' ' + min + 'px ' + family;
+  lines = wrapText(text, maxW, font);
+  return {size:min, font:font, lines:lines.slice(0, maxLines)};
+}
+function measureTracked(text, font, ls){
+  return measureW(text, font) + Array.from(String(text)).length * (ls || 0);
+}
+function fitTracked(text, maxW, stylePrefix, weight, family, start, min, ls){
+  var sz, font, w;
+  for (sz = start; sz >= min; sz--){
+    font = (stylePrefix ? stylePrefix + ' ' : '') + weight + ' ' + sz + 'px ' + family;
+    w = measureTracked(text, font, ls);
+    if (w <= maxW) return { size:sz, font:font, w:w };
+  }
+  font = (stylePrefix ? stylePrefix + ' ' : '') + weight + ' ' + min + 'px ' + family;
+  return { size:min, font:font, w:measureTracked(text, font, ls) };
+}
+
+/* ---------- 4:5 share card (1024 × 1280) — v0.4: archetype title + K-mood ---------- */
+function cardSVG(st){
+  var th = THEMES[st.theme], el = th.el[st.element], meta = ELEMENT_META[st.element], u = uidc();
+  var lang = st.lang, e = meta[lang] || meta.en, kanji = meta.kanji;
+  var cl = courtLines(st.parts, lang);
+  var ui = UI[lang] || UI.en;
+  var tp = ELEMENT_TYPE[st.element] || ELEMENT_TYPE.wood;
+  var rar = rarityOf(st), arch = archetypeOf(st), km = kmoodOf(st);
+  var W = 1024, H = 1280, hw = !!th.hwatu;
+  var styleP = tp.style === 'italic' ? 'italic' : '';
+  var fontAttr = 'font-family="'+tp.stack+'" font-style="'+tp.style+'"';
+  var title = lang === 'ko' ? arch.titleKo : arch.titleEn;
+  var s = '';
+  s += '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="'+esc('ORETHUM share card — ' + arch.titleEn)+'">';
+  s += '<defs><radialGradient id="'+u+'bg" cx="50%" cy="38%" r="86%"><stop offset="0" stop-color="'+th.tile1+'"/><stop offset="1" stop-color="'+th.tile2+'"/></radialGradient></defs>';
+  s += '<rect width="'+W+'" height="'+H+'" fill="url(#'+u+'bg)"/>';
+  if (!hw){
+    s += '<rect x="40" y="40" width="'+(W-80)+'" height="'+(H-80)+'" fill="none" stroke="'+th.ink+'" stroke-opacity=".34" stroke-width="1.6"/>';
+    s += '<rect x="52" y="52" width="'+(W-104)+'" height="'+(H-104)+'" fill="none" stroke="'+th.ink+'" stroke-opacity=".12" stroke-width="1"/>';
+  }
+  var kx = 108;
+  // kicker
+  s += '<text x="512" y="98" text-anchor="middle" '+fontAttr+' font-weight="'+tp.fw+'" font-size="14" letter-spacing="'+tp.svg.kicker+'" fill="'+el.c+'" opacity=".92">'+esc(ui.cardKicker)+'</text>';
+  // archetype title — the headline
+  var tLs = n1(tp.svg.head * 0.75);
+  var titleFit = fitTracked(title, 812, styleP, tp.fw, tp.stack, 72, 40, tLs);
+  s += '<text x="512" y="186" text-anchor="middle" '+fontAttr+' font-weight="'+tp.fw+'" font-size="'+titleFit.size+'" letter-spacing="'+tLs+'" fill="'+th.ink+'">'+esc(title)+'</text>';
+  // element line + keywords + index
+  var elLine = (lang === 'ko' ? e.name : e.name.toUpperCase()) + ' ' + kanji + '  ·  ' + e.epithet + '  ·  ' + e.kw.join(' / ') + '  ·  0' + meta.idx + ' — 05';
+  var elFit = fitTracked(elLine, 812, styleP, tp.fw, tp.stack, 16.5, 10, tp.svg.sub);
+  s += '<text x="512" y="220" text-anchor="middle" '+fontAttr+' font-weight="'+tp.fw+'" font-size="'+elFit.size+'" letter-spacing="'+tp.svg.sub+'" fill="'+el.c+'">'+esc(elLine)+'</text>';
+  // one-line archetype description (up to 2 lines, centred)
+  var desc = lang === 'ko' ? arch.descKo : arch.descEn;
+  var dSz = lang === 'ko' ? 19 : 19.5;
+  var dFont = '400 ' + dSz + 'px ' + SANS;
+  var dLines = wrapText(desc, 760, dFont);
+  if (dLines.length > 2){ dSz = 17; dFont = '400 17px ' + SANS; dLines = wrapText(desc, 760, dFont); }
+  for (var dl = 0; dl < Math.min(2, dLines.length); dl++){
+    s += '<text x="512" y="'+(252 + dl*26)+'" text-anchor="middle" font-family="'+SANS+'" font-size="'+dSz+'" fill="'+th.ink2+'">'+esc(dLines[dl])+'</text>';
+  }
+  s += '<line x1="'+kx+'" y1="296" x2="'+(W-108)+'" y2="296" stroke="'+th.ink+'" stroke-opacity=".22" stroke-width="1.2"/>';
+  // avatar medallion
+  var sc = 1.34, av = 400*sc, ax = (W-av)/2, ay = 316;
+  s += '<g transform="translate('+n1(ax)+','+ay+') scale('+sc+')">' + avatarGroup(st, u) + '</g>';
+  // three courts
+  var rows = [
+    {k1: ui.cardK[0], k2: ui.cardK2[0], txt: cl.upper},
+    {k1: ui.cardK[1], k2: ui.cardK2[1], txt: cl.middle},
+    {k1: ui.cardK[2], k2: ui.cardK2[2], txt: cl.lower}
+  ];
+  var rowY = [816, 876, 936];
+  var tx = 344, tw = (W-108) - tx;
+  for (var i = 0; i < rows.length; i++){
+    var fb = fitBlock(rows[i].txt, tw, 2, '400', SANS, 20, 14);
+    s += '<text x="'+kx+'" y="'+(rowY[i]+2)+'" '+fontAttr+' font-weight="'+tp.fw+'" font-size="12.5" letter-spacing="'+tp.svg.courtK+'" fill="'+el.c+'">'+esc(rows[i].k1.toUpperCase())+'</text>';
+    s += '<text x="'+kx+'" y="'+(rowY[i]+21)+'" '+fontAttr+' font-weight="'+tp.fw+'" font-size="13" letter-spacing="'+n1(tp.svg.courtK*0.6)+'" fill="'+th.ink3+'">'+esc(rows[i].k2)+'</text>';
+    for (var j = 0; j < fb.lines.length; j++){
+      s += '<text x="'+tx+'" y="'+(rowY[i]+j*24)+'" font-family="'+SANS+'" font-size="'+fb.size+'" fill="'+th.ink+'">'+esc(fb.lines[j])+'</text>';
+    }
+    if (i < rows.length-1) s += '<line x1="'+kx+'" y1="'+(rowY[i]+44)+'" x2="'+(W-108)+'" y2="'+(rowY[i]+44)+'" stroke="'+th.ink+'" stroke-opacity=".12" stroke-width="1"/>';
+  }
+  // Today's K-Mood — match / avoid
+  s += '<text x="'+kx+'" y="994" '+fontAttr+' font-weight="'+tp.fw+'" font-size="11" letter-spacing="'+tp.svg.courtK+'" fill="'+el.c+'">'+esc(ui.kmoodKicker)+'</text>';
+  s += '<text x="'+(W-108)+'" y="994" text-anchor="end" '+fontAttr+' font-weight="'+tp.fw+'" font-size="11" letter-spacing="'+tp.svg.courtK+'" fill="'+th.ink3+'">'+esc(arch.index + ' / 60')+'</text>';
+  var bx = 100, bw2 = W-200, by = 1004, bh = 92;
+  s += '<rect x="'+bx+'" y="'+by+'" width="'+bw2+'" height="'+bh+'" rx="14" fill="'+(hw ? th.hwatu.paper : '#FFFFFF')+'" fill-opacity=".46" stroke="'+el.c+'" stroke-opacity=".55" stroke-width="1.3"/>';
+  var kmRows = [ {tag: ui.kmYes, txt: km.match, col: el.d}, {tag: ui.kmNo, txt: km.avoid, col: th.ink3} ];
+  for (var m = 0; m < 2; m++){
+    var my = 1036 + m*38;
+    s += '<text x="'+(bx+24)+'" y="'+my+'" font-family="'+SANS+'" font-weight="700" font-size="12" letter-spacing="2" fill="'+kmRows[m].col+'">'+esc(kmRows[m].tag)+'</text>';
+    var kFit = fitTracked(kmRows[m].txt, bw2 - 24 - 98 - 18, '', '600', SANS, 17, 11, 0);
+    s += '<text x="'+(bx+24+98)+'" y="'+my+'" font-family="'+SANS+'" font-weight="600" font-size="'+kFit.size+'" fill="'+th.ink+'">'+esc(kmRows[m].txt)+'</text>';
+  }
+  // archetype rarity band (theoretical — design weights only)
+  var bandTxt = lang === 'ko'
+    ? (rar.tierKo + '  ·  약 ' + fmtNum(rar.n) + '명 중 1명꼴')
+    : (rar.tierEn.toUpperCase() + '  ·  ~1 IN ' + fmtNum(rar.n) + ' COMBINATIONS');
+  var bandFit = fitTracked(bandTxt, W-216-84, styleP, tp.fw, tp.stack, 15, 11, tp.svg.rarity);
+  var bandW = Math.min(W-216, bandFit.w + 84), bandH = 38, bandX = (W - bandW)/2, bandY = 1112;
+  s += '<rect x="'+n1(bandX)+'" y="'+bandY+'" width="'+n1(bandW)+'" height="'+bandH+'" rx="'+(bandH/2)+'" fill="'+el.w+'" stroke="'+el.c+'" stroke-width="1.6"/>';
+  var diaX = bandX + 24, diaY = bandY + bandH/2;
+  s += '<rect x="'+n1(diaX-4.5)+'" y="'+n1(diaY-4.5)+'" width="9" height="9" fill="'+el.c+'" transform="rotate(45 '+n1(diaX)+' '+n1(diaY)+')"/>';
+  s += '<text x="'+n1(bandX + bandW/2 + 9)+'" y="'+(bandY + 24.4)+'" text-anchor="middle" '+fontAttr+' font-weight="'+tp.fw+'" font-size="'+bandFit.size+'" letter-spacing="'+tp.svg.rarity+'" fill="'+el.c+'">'+esc(bandTxt)+'</text>';
+  // honest footnote + footer
+  s += '<text x="512" y="1168" text-anchor="middle" font-family="'+SANS+'" font-size="11.5" letter-spacing=".4" fill="'+th.ink3+'">'+esc(ui.rarityNote)+'</text>';
+  s += '<line x1="'+kx+'" y1="1190" x2="'+(W-108)+'" y2="1190" stroke="'+th.ink+'" stroke-opacity=".2" stroke-width="1"/>';
+  s += '<text x="512" y="1214" text-anchor="middle" '+fontAttr+' font-weight="'+tp.fw+'" font-size="13" letter-spacing="'+n1(tp.svg.label*0.9)+'" fill="'+th.ink3+'">'+esc(ui.cardFoot)+'</text>';
+  if (hw) s += hwatuFrame(W, H, th, u, 'card');
+  s += noiseSVG(th, u, W, H);
+  s += '</svg>';
+  return s;
+}
+
+/* ---------- tiny thumbnail for gallery ---------- */
+function thumbSVG(item){
+  var th = THEMES[item.theme], u = uidc();
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" aria-hidden="true">'
+    + '<defs><radialGradient id="'+u+'tg" cx="50%" cy="44%" r="78%"><stop offset="0" stop-color="'+th.tile1+'"/><stop offset="1" stop-color="'+th.tile2+'"/></radialGradient></defs>'
+    + '<rect width="400" height="400" fill="url(#'+u+'tg)"/>' + avatarGroup(item, u) + '</svg>';
+}
+
+/* ================================================================
+   4. state
+   ================================================================ */
+var STORE_KEY = 'orethum.faceStudio.v1';
+var DEFAULT_STATE = {
+  lang:'en', element:'wood', theme:'hanji', preset:'any', view:'square', seal:'',
+  parts:{ shape:'oval', forehead:'wide', jaw:'soft', eyes:'calm', brows:'arched', nose:'straight', mouth:'serene', hair:'flow', hairColor:'ink', skin:'fair', eyeColor:'obsidian', glasses:'none', beard:'none', mark:'mole', build:'slim', aura:'halo' }
+};
+var state = clone(DEFAULT_STATE);
+var gallery = [];
+
+function normalizeState(src){
+  var out = clone(DEFAULT_STATE), s = src || {};
+  out.lang = (s.lang === 'ko') ? 'ko' : 'en';
+  out.element = ELEMENT_META[s.element] ? s.element : 'wood';
+  out.theme = THEMES[s.theme] ? s.theme : 'hanji';
+  out.preset = (s.preset === 'male' || s.preset === 'female') ? s.preset : 'any';
+  out.view = (s.view === 'card') ? 'card' : 'square';
+  out.seal = typeof s.seal === 'string' ? Array.from(s.seal).slice(0,2).join('') : '';
+  if (s.parts){
+    PART_KEYS.forEach(function(k){
+      if (PART_OPTIONS[k].indexOf(s.parts[k]) >= 0) out.parts[k] = s.parts[k];
+    });
+  }
+  return out;
+}
+function restore(){
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    var o = JSON.parse(raw);
+    if (o && o.state) state = normalizeState(o.state);
+    if (o && Array.isArray(o.gallery)) gallery = o.gallery.slice(0,5).map(normalizeState);
+  } catch (e) {}
+}
+function persist(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify({ v:1, state:state, gallery:gallery })); } catch (e) {}
+}
+restore();
+try {
+  var q = new URLSearchParams(location.search);
+  if (q.get('lang') === 'ko') state.lang = 'ko';
+  if (q.get('lang') === 'en') state.lang = 'en';
+  if (q.get('panel') === 'card') state.view = 'card';
+  if (THEMES[q.get('theme')]) state.theme = q.get('theme');
+  if (ELEMENT_META[q.get('el')]) state.element = q.get('el');
+} catch (e) {}
+
+/* ================================================================
+   5. UI rendering
+   ================================================================ */
+var toastTimer = null;
+function toast(msg){
+  var el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 1900);
+}
+
+function applyThemeToPage(){
+  var th = THEMES[state.theme], el = th.el[state.element];
+  var tp = ELEMENT_TYPE[state.element] || ELEMENT_TYPE.wood;
+  var root = document.documentElement.style;
+  root.setProperty('--el', el.c);
+  root.setProperty('--el-d', el.d);
+  root.setProperty('--el-w', el.w);
+  root.setProperty('--el-font', tp.stack);
+  root.setProperty('--el-font-label', tp.stack);
+  root.setProperty('--el-fstyle', tp.style);
+  root.setProperty('--el-fw', String(tp.fw));
+  root.setProperty('--el-ls', tp.lsHead);
+  root.setProperty('--el-ls-label', tp.lsLabel);
+  root.setProperty('--el-lh', String(tp.lh));
+  root.setProperty('--el-tt', tp.tt);
+  document.documentElement.setAttribute('data-el', state.element);
+  document.documentElement.setAttribute('data-theme', state.theme);
+}
+
+function applyLang(){
+  document.documentElement.lang = state.lang;
+  document.title = t('docTitle');
+  $$('[data-i18n]').forEach(function(node){
+    var k = node.getAttribute('data-i18n');
+    if (UI[state.lang][k] != null) node.textContent = UI[state.lang][k];
+  });
+  $$('[data-act="lang"]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lang') === state.lang); });
+  $$('[data-act="view"]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-view') === state.view); });
+  var lede = $('.lede');
+  if (lede) lede.textContent = t('lede');
+}
+
+function buildStaticControls(){
+  // element pips
+  var pips = '';
+  ELEMENT_IDS.forEach(function(id){
+    var m = ELEMENT_META[id], th = THEMES.hanji.el[id];
+    pips += '<button type="button" class="pip" data-act="el" data-el="'+id+'" aria-pressed="false">'
+      + '<span class="k" style="color:'+th.c+'">'+m.kanji+'</span>'
+      + '<span class="n" data-elname="'+id+'"></span>'
+      + '<span class="s" data-elkj="'+id+'"></span></button>';
+  });
+  $('#pips').innerHTML = pips;
+
+  // theme cards
+  var themes = '';
+  THEME_IDS.forEach(function(id){
+    var th = THEMES[id], els = th.el[state.element];
+    themes += '<button type="button" class="tcard" data-act="theme" data-theme="'+id+'" aria-pressed="false">'
+      + '<span class="sw" data-theme-sw="'+id+'"></span>'
+      + '<span class="tx"><b data-theme-name="'+id+'"></b><span data-theme-sub="'+id+'"></span></span></button>';
+  });
+  $('#themeRow').innerHTML = themes;
+
+  // rarity tier scale (4 steps)
+  var scale = '';
+  RARITY_TIERS.forEach(function(tr){
+    scale += '<li data-tier="'+tr.key+'" data-rarity-lbl="'+tr.key+'"></li>';
+  });
+  var scaleHost = $('#rarityScale');
+  if (scaleHost) scaleHost.innerHTML = scale;
+
+  // preset chips
+  var pr = '';
+  ['any','male','female'].forEach(function(id){
+    pr += '<button type="button" class="chip" data-act="preset" data-preset="'+id+'" aria-pressed="false" data-pre-lbl="'+id+'"></button>';
+  });
+  $('#presetRow').innerHTML = pr;
+
+  // part rows
+  var rows = '';
+  PART_KEYS.forEach(function(k){
+    rows += '<div class="prow"><span class="prow-k" data-row-lbl="'+k+'"></span><div class="chips" data-row="'+k+'" role="group">';
+    PART_OPTIONS[k].forEach(function(o){
+      rows += '<button type="button" class="chip" data-act="part" data-key="'+k+'" data-val="'+o+'" aria-pressed="false" data-opt-lbl="'+k+'.'+o+'"></button>';
+    });
+    rows += '</div></div>';
+  });
+  $('#partRows').innerHTML = rows;
+}
+
+function syncLabels(){
+  var lang = state.lang;
+  ELEMENT_IDS.forEach(function(id){
+    var m = ELEMENT_META[id];
+    $$('[data-elname="'+id+'"]').forEach(function(el){ el.textContent = m[lang].name; });
+    $$('[data-elkj="'+id+'"]').forEach(function(el){ el.textContent = UI[lang].elSub[id]; });
+  });
+  THEME_IDS.forEach(function(id){
+    var th = THEMES[id];
+    $$('[data-theme-name="'+id+'"]').forEach(function(el){ el.textContent = th.name[lang]; });
+    $$('[data-theme-sub="'+id+'"]').forEach(function(el){ el.textContent = th.sub[lang]; });
+  });
+  $$('[data-pre-lbl]').forEach(function(el){ el.textContent = PRESET_LABELS[el.getAttribute('data-pre-lbl')][lang]; });
+  $$('[data-row-lbl]').forEach(function(el){ el.textContent = ROW_LABELS[el.getAttribute('data-row-lbl')][lang]; });
+  $$('[data-opt-lbl]').forEach(function(el){
+    var parts = el.getAttribute('data-opt-lbl').split('.');
+    el.textContent = PART_LABELS[parts[0]][parts[1]][lang];
+  });
+  $$('[data-rarity-lbl]').forEach(function(el){
+    var id = el.getAttribute('data-rarity-lbl'), i; RARITY_TIERS.forEach(function(tr){ if (tr.key === id) el.textContent = (lang === 'ko') ? tr.shortKo : tr.shortEn; });
+  });
+}
+
+function syncControls(){
+  // per-element color for pips: color follows current theme accent
+  var th = THEMES[state.theme];
+  $$('#pips .pip').forEach(function(b){
+    var id = b.getAttribute('data-el');
+    var on = id === state.element;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var k = $('.k', b);
+    if (k) k.style.color = on ? th.el[id].c : th.el[id].c;
+    b.style.background = on ? th.el[id].w : '';
+  });
+  $$('[data-act="theme"]').forEach(function(b){
+    var on = b.getAttribute('data-theme') === state.theme;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  $$('[data-act="preset"]').forEach(function(b){
+    var on = b.getAttribute('data-preset') === state.preset;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  $$('[data-act="part"]').forEach(function(b){
+    var k = b.getAttribute('data-key'), v = b.getAttribute('data-val');
+    var on = state.parts[k] === v;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var inp = $('#sealInput');
+  if (document.activeElement !== inp && inp.value !== state.seal) inp.value = state.seal;
+}
+
+function renderPreview(pulse){
+  var host = $('#preview');
+  host.innerHTML = state.view === 'card' ? cardSVG(state) : squareSVG(state);
+  if (pulse){
+    var f = $('#frame');
+    f.classList.remove('is-new');
+    void f.offsetWidth;
+    f.classList.add('is-new');
+  }
+}
+
+function renderRarity(){
+  var r = rarityOf(state), lang = state.lang;
+  var tierName = lang === 'ko' ? r.tierKo : r.tierEn;
+  var tierEl = $('#rarityTier');
+  if (tierEl) tierEl.textContent = tierName;
+  var nEl = $('#rarityN');
+  if (nEl) nEl.textContent = lang === 'ko' ? ('약 ' + fmtNum(r.n) + '명 중 1명꼴') : ('~1 in ' + fmtNum(r.n));
+  var pEl = $('#rarityPct');
+  if (pEl) pEl.textContent = '≈ ' + fmtPct(r.pct) + '%';
+  var dEl = $('#rarityDesc');
+  if (dEl) dEl.textContent = lang === 'ko' ? r.descKo : r.descEn;
+  var scale = $('#rarityScale');
+  if (scale) $$('li', scale).forEach(function(li){ li.classList.toggle('on', li.getAttribute('data-tier') === r.tier); });
+  var cap = $('#captionRarityTxt');
+  if (cap) {
+    var em = ELEMENT_META[state.element], ee = em[lang] || em.en;
+    cap.textContent = ee.name + ' ' + em.kanji + ' · ' + rarityText(r, lang);
+  }
+}
+
+function renderReading(){
+  var lang = state.lang, id = state.element, m = ELEMENT_META[id], e = m[lang];
+  var th = THEMES[state.theme], el = th.el[id];
+  var ko = lang === 'ko';
+  // v0.4 archetype title card (MBTI-style: element × leading court × aura)
+  var arch = archetypeOf(state);
+  var aTitle = $('#archTitle');
+  if (aTitle) aTitle.textContent = ko ? arch.titleKo : arch.titleEn;
+  var aSub = $('#archSub');
+  if (aSub){ aSub.textContent = ko ? arch.titleEn : arch.titleKo; aSub.setAttribute('lang', ko ? 'en' : 'ko'); }
+  var aDesc = $('#archDesc');
+  if (aDesc) aDesc.textContent = ko ? arch.descKo : arch.descEn;
+  var aTags = $('#archTags');
+  if (aTags){
+    var courtLbl = ko ? COURT_NAMES[arch.court].ko : COURT_NAMES[arch.court].en;
+    var auraLbl = (ko ? AURA_MODS[arch.aura].ko : AURA_MODS[arch.aura].en) + (ko ? ' 기색' : ' aura');
+    aTags.innerHTML = '<span class="kw">' + esc(e.name + ' ' + m.kanji) + '</span>'
+      + '<span class="kw">' + esc(courtLbl) + '</span>'
+      + '<span class="kw">' + esc(auraLbl) + '</span>'
+      + '<span class="kw">' + esc(t('archCombo').replace('{i}', arch.index)) + '</span>';
+  }
+  // v0.4 Today's K-Mood
+  var km = kmoodOf(state);
+  var kmM = $('#kmMatch'), kmA = $('#kmAvoid');
+  if (kmM) kmM.textContent = km.match;
+  if (kmA) kmA.textContent = km.avoid;
+  var kmY = $('#kmYesTag'), kmN = $('#kmNoTag');
+  if (kmY) kmY.textContent = t('kmYes');
+  if (kmN) kmN.textContent = t('kmNo');
+  $('#elGlyph').textContent = m.kanji;
+  $('#elGlyph').style.background = el.w;
+  $('#elGlyph').style.color = el.d;
+  $('#elName').textContent = e.name;
+  $('#elEpithet').textContent = '· ' + e.epithet;
+  $('#elLine').textContent = e.line;
+  $('#elKw').innerHTML = e.kw.map(function(k){ return '<span class="kw">'+esc(k)+'</span>'; }).join('');
+  var cl = courtLines(state.parts, lang);
+  $('#courtUpper').textContent = cl.upper;
+  $('#courtMiddle').textContent = cl.middle;
+  $('#courtLower').textContent = cl.lower;
+  // caption — archetype title leads, element + rarity sit below
+  $('#captionMain').textContent = ko ? arch.titleKo : arch.titleEn;
+  var stx = sealTextOf(state);
+  $('#sealDot').textContent = stx;
+  $('#captionSeal').textContent = t('capSeal');
+  $('#sealPrev').textContent = stx;
+  renderRarity();
+}
+
+function renderGallery(){
+  var host = $('#gal');
+  var cnt = $('#saveCnt');
+  if (cnt) cnt.textContent = gallery.length + ' / 5';
+  $('#galCount').textContent = t('galCount').replace('{n}', gallery.length);
+  if (!gallery.length){
+    host.innerHTML = '';
+    $('#galEmpty').style.display = '';
+    return;
+  }
+  $('#galEmpty').style.display = 'none';
+  host.innerHTML = gallery.map(function(g, i){
+    return '<button type="button" class="gitem" data-act="gal-load" data-i="'+i+'" aria-label="'+esc('Load saved portrait '+(i+1))+'">'
+      + thumbSVG(g)
+      + '<span class="del" role="button" tabindex="0" data-act="gal-del" data-i="'+i+'" aria-label="'+esc(t('galRemove'))+'">×</span></button>';
+  }).join('');
+}
+
+function renderThemeSwatches(){
+  THEME_IDS.forEach(function(id){
+    var host = $('[data-theme-sw="'+id+'"]');
+    if (!host) return;
+    var th = THEMES[id], st = clone(state), u = uidc();
+    st.theme = id;
+    host.innerHTML = '<svg viewBox="34 40 332 332" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+      + '<defs><radialGradient id="'+u+'ts" cx="50%" cy="44%" r="78%"><stop offset="0" stop-color="'+th.tile1+'"/><stop offset="1" stop-color="'+th.tile2+'"/></radialGradient></defs>'
+      + '<rect x="0" y="0" width="400" height="400" fill="url(#'+u+'ts)"/>' + avatarGroup(st, u) + '</svg>';
+  });
+}
+
+function render(pulse){
+  applyThemeToPage();
+  applyLang();
+  syncLabels();
+  syncControls();
+  renderThemeSwatches();
+  renderPreview(pulse);
+  renderReading();
+  renderGallery();
+  persist();
+}
+
+/* ================================================================
+   6. actions
+   ================================================================ */
+function pulseFrame(){
+  var f = $('#frame');
+  f.classList.remove('is-new');
+  void f.offsetWidth;
+  f.classList.add('is-new');
+}
+function setElement(id){
+  if (!ELEMENT_META[id]) return;
+  state.element = id;
+  state.parts = harmonize(id, state.preset, Math.random);
+  render(true);
+}
+function generateNew(){
+  var others = ELEMENT_IDS.filter(function(e){ return e !== state.element; });
+  state.element = others[Math.floor(Math.random() * others.length)];
+  state.parts = harmonize(state.element, state.preset, Math.random);
+  render(true);
+}
+function setPreset(p){
+  if (p !== 'any' && p !== 'male' && p !== 'female') return;
+  state.preset = p;
+  state.parts = harmonize(state.element, p, Math.random);
+  render(true);
+}
+function setTheme(id){
+  if (!THEMES[id]) return;
+  state.theme = id;
+  render(false);
+}
+function setPart(k, v){
+  if (PART_OPTIONS[k] && PART_OPTIONS[k].indexOf(v) >= 0){
+    state.parts[k] = v;
+    render(false);
+  }
+}
+function setSeal(raw){
+  var v = Array.from(String(raw || '')).slice(0, 2).join('');
+  state.seal = v;
+  renderReading();
+  renderPreview(false);
+  persist();
+}
+function saveToGallery(){
+  if (gallery.length >= 5){ toast(t('toastFull')); return; }
+  gallery.push(normalizeState(state));
+  renderGallery();
+  persist();
+  toast(t('toastSaved'));
+}
+function removeFromGallery(i){
+  if (i >= 0 && i < gallery.length){
+    gallery.splice(i, 1);
+    renderGallery();
+    persist();
+    toast(t('toastRemoved'));
+  }
+}
+function loadFromGallery(i){
+  if (i < 0 || i >= gallery.length) return;
+  var keepLang = state.lang;
+  state = normalizeState(gallery[i]);
+  state.lang = keepLang;
+  render(true);
+}
+
+/* ---------- PNG export ---------- */
+function svgToCanvas(svg, w, h){
+  return new Promise(function(resolve, reject){
+    var blob = new Blob([svg], { type:'image/svg+xml;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        var ctx = cv.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        resolve(cv);
+      } catch (err){ URL.revokeObjectURL(url); reject(err); }
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('svg raster failed')); };
+    img.src = url;
+  });
+}
+function canvasToBlob(cv){
+  return new Promise(function(resolve){ cv.toBlob(function(b){ resolve(b); }, 'image/png'); });
+}
+function triggerDownload(blob, filename){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ a.remove(); URL.revokeObjectURL(url); }, 2500);
+}
+function exportName(kind){
+  var s = sealTextOf(state).replace(/[^\w\u4e00-\u9fff\uac00-\ud7a3-]/g, '');
+  return 'orethum-' + state.element + (s ? '-' + s : '') + '-' + (kind === 'square' ? '1x1-1024' : '4x5-1024x1280') + '.png';
+}
+function downloadSquare(){
+  var svg = squareSVG(state);
+  return svgToCanvas(svg, 1024, 1024).then(canvasToBlob).then(function(blob){
+    triggerDownload(blob, exportName('square'));
+    toast(t('toastPng'));
+    return true;
+  });
+}
+function downloadCard(){
+  var svg = cardSVG(state);
+  return svgToCanvas(svg, 1024, 1280).then(canvasToBlob).then(function(blob){
+    triggerDownload(blob, exportName('card'));
+    toast(t('toastPng'));
+    return true;
+  });
+}
+function dataURLFor(kind, st){
+  var s = st || state;
+  if (kind === 'square'){
+    return svgToCanvas(squareSVG(s), 1024, 1024).then(function(cv){ return cv.toDataURL('image/png'); });
+  }
+  return svgToCanvas(cardSVG(s), 1024, 1280).then(function(cv){ return cv.toDataURL('image/png'); });
+}
+
+/* ================================================================
+   7. event wiring
+   ================================================================ */
+document.addEventListener('click', function(ev){
+  var tgt = ev.target.closest ? ev.target.closest('[data-act]') : null;
+  if (!tgt) return;
+  var act = tgt.getAttribute('data-act');
+  if (act === 'lang'){
+    var l = tgt.getAttribute('data-lang');
+    if (l === state.lang) return;
+    state.lang = l;
+    render(false);
+    return;
+  }
+  if (act === 'view'){
+    var v = tgt.getAttribute('data-view');
+    if (v === state.view) return;
+    state.view = (v === 'card') ? 'card' : 'square';
+    render(false);
+    return;
+  }
+  if (act === 'el'){ setElement(tgt.getAttribute('data-el')); return; }
+  if (act === 'gen'){ generateNew(); return; }
+  if (act === 'theme'){ setTheme(tgt.getAttribute('data-theme')); return; }
+  if (act === 'preset'){ setPreset(tgt.getAttribute('data-preset')); return; }
+  if (act === 'part'){ setPart(tgt.getAttribute('data-key'), tgt.getAttribute('data-val')); return; }
+  if (act === 'save'){ saveToGallery(); return; }
+  if (act === 'gal-del'){
+    ev.stopPropagation();
+    removeFromGallery(parseInt(tgt.getAttribute('data-i'), 10));
+    return;
+  }
+  if (act === 'gal-load'){ loadFromGallery(parseInt(tgt.getAttribute('data-i'), 10)); return; }
+  if (act === 'dl-square'){
+    tgt.setAttribute('disabled', '');
+    downloadSquare().catch(function(e){ console.error(e); }).then(function(){ tgt.removeAttribute('disabled'); });
+    return;
+  }
+  if (act === 'dl-card'){
+    tgt.setAttribute('disabled', '');
+    downloadCard().catch(function(e){ console.error(e); }).then(function(){ tgt.removeAttribute('disabled'); });
+    return;
+  }
+});
+document.addEventListener('keydown', function(ev){
+  if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.getAttribute && ev.target.getAttribute('data-act') === 'gal-del'){
+    ev.preventDefault();
+    ev.stopPropagation();
+    removeFromGallery(parseInt(ev.target.getAttribute('data-i'), 10));
+  }
+});
+$('#sealInput').addEventListener('input', function(){
+  var v = Array.from(this.value).slice(0, 2).join('');
+  if (this.value !== v) this.value = v;
+  setSeal(v);
+});
+$('#sealInput').addEventListener('keydown', function(ev){
+  if (ev.key === 'Enter'){ ev.preventDefault(); this.blur(); }
+});
+
+/* ================================================================
+   8. boot + SW
+   ================================================================ */
+buildStaticControls();
+render(false);
+
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){ /* offline shell is optional */ });
+  });
+}
+
+/* debug / QA hook */
+window.FAS = {
+  get state(){ return state; },
+  get gallery(){ return gallery; },
+  setElement: setElement, generateNew: generateNew, setPreset: setPreset, setTheme: setTheme, setPart: setPart,
+  setSeal: function(v){ var inp = $('#sealInput'); inp.value = v; setSeal(v); },
+  saveToGallery: saveToGallery, loadFromGallery: loadFromGallery, removeFromGallery: removeFromGallery,
+  setLang: function(l){ state.lang = l; render(false); },
+  setView: function(v){ state.view = v; render(false); },
+  downloadSquare: downloadSquare, downloadCard: downloadCard,
+  dataURLFor: dataURLFor,
+  squareSVG: squareSVG, cardSVG: cardSVG, avatarGroup: avatarGroup, harmonize: harmonize,
+  rarityOf: rarityOf, rarityOfCurrent: function(){ return rarityOf(state); }, rarityText: rarityText,
+  ELEMENT_TYPE: ELEMENT_TYPE, RARITY_TIERS: RARITY_TIERS, RARITY_PARTS: RARITY_PARTS,
+  archetypeOf: archetypeOf, archetypeOfCurrent: function(){ return archetypeOf(state); },
+  courtScores: courtScores, dominantCourt: dominantCourt, kmoodOf: kmoodOf,
+  ROLES: ROLES, AURA_MODS: AURA_MODS, AURA_IDS: AURA_IDS, KMOOD: KMOOD, COURT_IDS: COURT_IDS, COURT_NAMES: COURT_NAMES,
+  reset: function(){ state = clone(DEFAULT_STATE); gallery = []; persist(); render(false); }
+};
+})();
+</script>
+</body>
+</html>
